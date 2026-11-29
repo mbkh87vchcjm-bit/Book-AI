@@ -418,8 +418,10 @@ function parseMavenPom(text) {
       continue;
     }
     const parent = stack[stack.length - 1];
-    const blocked = stack.some(frame => frame.name === 'dependencymanagement');
-    const candidate = name === 'dependency' && parent && parent.name === 'dependencies' && !blocked;
+    const dependencyOwner = parent && stack.length > 1 ? stack[stack.length - 2] : null;
+    const allowedDependencySection = parent && parent.name === 'dependencies' && dependencyOwner &&
+      (dependencyOwner.name === 'project' || dependencyOwner.name === 'profile');
+    const candidate = name === 'dependency' && allowedDependencySection;
     const inherited = parent ? parent.dependency : null;
     const dependency = candidate ? {groupid:'',artifactid:'',version:'',scope:'',optional:'',profile:stack.some(frame=>frame.name==='profile')} : inherited;
     const frame = {name,text:'',dependency,candidate};

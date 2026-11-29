@@ -264,6 +264,9 @@ test('Maven parser skips dependencyManagement and exclusions, handles namespaces
     '   <m:exclusions><m:exclusion><m:groupId>org.excluded</m:groupId><m:artifactId>transitive-lib</m:artifactId></m:exclusion></m:exclusions>',
     '  </m:dependency>',
     ' </m:dependencies>',
+    ' <m:build><m:plugins><m:plugin><m:groupId>org.apache.maven.plugins</m:groupId><m:artifactId>maven-compiler-plugin</m:artifactId><m:dependencies>',
+    '  <m:dependency><m:groupId>org.plugin</m:groupId><m:artifactId>plugin-only-lib</m:artifactId><m:version>1.0</m:version></m:dependency>',
+    ' </m:dependencies></m:plugin></m:plugins></m:build>',
     ' <m:profiles><m:profile><m:id>optional-profile</m:id><m:dependencies>',
     '  <m:dependency><m:groupId>org.profile</m:groupId><m:artifactId>profile-lib</m:artifactId><m:version>2.0</m:version></m:dependency>',
     ' </m:dependencies></m:profile></m:profiles>',
@@ -273,4 +276,5 @@ test('Maven parser skips dependencyManagement and exclusions, handles namespaces
   assert.ok(pom.packages.some(pkg => pkg.name === 'org.profile:profile-lib' && pkg.relationship === 'profile-declared'));
   assert.ok(!pom.packages.some(pkg => pkg.name.includes('parent-only')));
   assert.ok(!pom.packages.some(pkg => pkg.name.includes('transitive-lib')));
+  assert.ok(!pom.packages.some(pkg => pkg.name.includes('plugin-only-lib')));
 });
