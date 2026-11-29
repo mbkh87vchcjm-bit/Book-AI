@@ -133,7 +133,8 @@ test('Learning Scenario 5: Term extraction returns structured table and provenan
 
   const res = Answer.answer({ documents: doc, question: 'استخرج المصطلحات', mode: 'strict' });
   assert.equal(res.origin, 'source');
-  assert.match(res.text, /<div class="table-container">/);
+  assert.match(res.text, /^\| المصطلح/m);
+  assert.match(res.text, /^\| --- \|/m);
   assert.match(res.text, /TCP/);
   assert.match(res.text, /DNS/);
   assert.equal(res.references.length, 2);

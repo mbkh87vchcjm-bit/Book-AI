@@ -42,8 +42,8 @@ test('Electron main process enforces renderer isolation and sandboxing', () => {
   assert.match(main, /setPermissionRequestHandler/);
   assert.match(main, /cyber:export-sbom/);
   assert.match(main, /let lastScanReport = null/);
-  assert.match(main, /handleTrustedIpc\.handle\('cyber:export-report', async \(\) =>/);
-  assert.match(main, /handleTrustedIpc\.handle\('cyber:export-sbom', async \(\) =>/);
+  assert.match(main, /handleTrustedIpc\('cyber:export-report', async \(\) =>/);
+  assert.match(main, /handleTrustedIpc\('cyber:export-sbom', async \(\) =>/);
   assert.match(main, /const report = lastScanReport/);
   assert.match(main, /let scanRevision = 0/);
   assert.match(main, /const candidateRoot = await fs\.realpath/);

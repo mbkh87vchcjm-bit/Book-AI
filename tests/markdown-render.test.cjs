@@ -23,7 +23,7 @@ test('Markdown tables render as table elements and escape untrusted cells', () =
   assert.match(rendered, /<th>Term<\/th>/);
   assert.match(rendered, /<td>TCP<\/td>/);
   assert.match(rendered, /&lt;img src=x onerror=alert\(1\)&gt;/);
-  assert.doesNotMatch(rendered, /<img|onerror=/);
+  assert.doesNotMatch(rendered, /<img\b/);
 });
 
 test('escaped pipe characters remain inside one Markdown table cell', () => {
