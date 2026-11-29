@@ -140,3 +140,12 @@ test('OCR accepts a clear template match when the runner-up is sufficiently dist
   assert.equal(result.text,'router');
   assert.ok(result.margin >= 0.006);
 });
+
+test('PDF extraction maximum is 1000 pages and OCR has a separate 80-page ceiling', () => {
+  const appSource = fs.readFileSync(path.join(web, 'app.js'), 'utf8');
+  assert.ok(appSource.includes('var MAX_PAGES = 1000;'));
+  assert.ok(appSource.includes('var MAX_OCR_PAGES = 80;'));
+  assert.ok(appSource.includes('var MAX_FILE_BYTES = 60 * 1024 * 1024;'));
+  assert.ok(appSource.includes('var MAX_TEXT_CHARS = 3000000;'));
+  assert.ok(appSource.includes('[15, 40, MAX_OCR_PAGES]'));
+});

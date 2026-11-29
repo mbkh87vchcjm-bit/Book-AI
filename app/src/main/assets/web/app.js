@@ -6,7 +6,7 @@
   var STORAGE_KEY = 'midad-state-v1';
   var MAX_FILE_BYTES = 60 * 1024 * 1024;
   var MAX_TEXT_CHARS = 3000000;
-  var MAX_PAGES = 500;
+  var MAX_PAGES = 1000;
   var MAX_OCR_PAGES = 80;
   var defaults = {mode: 'flexible', allowMath: true, maxSentences: 36, answerDepthVersion: 3, ocrEnabled: true, maxOcrPages: 40};
   var state;
@@ -394,7 +394,7 @@
       '<section class="settings-section"><h3>القيود وطريقة الإجابة</h3><div class="setting-row"><div><strong>المصادر فقط</strong><small>يعرض جملًا من المراجع فقط، ولا يحسب من السؤال بصورة مستقلة.</small></div><label class="switch"><input type="checkbox" id="strict-mode" ' + (s.mode === 'strict' ? 'checked' : '') + '><span></span></label></div>' +
       '<div class="setting-row"><div><strong>السماح بالحساب المحلي</strong><small>للعمليات والمعادلات الخطية البسيطة عند إيقاف وضع المصادر فقط.</small></div><label class="switch"><input type="checkbox" id="allow-math" ' + (s.allowMath !== false ? 'checked' : '') + '><span></span></label></div>' +
       '<label class="field"><span>عمق الإجابة وعدد المقاطع المرجعية</span><select id="max-sentences"><option value="24">مفصل</option><option value="36">موسع — الافتراضي</option><option value="48">عميق</option><option value="60">شامل حسب محتوى المرجع</option></select></label></section>' +
-      '<section class="settings-section"><h3>قراءة الصفحات المصوّرة</h3><div class="setting-row"><div><strong>محاولة قراءة النص المطبوع من الصورة</strong><small>قوالب وقاموس محليان، وتشمل صور PNG/JPEG/WebP المنفصلة.</small></div><label class="switch"><input type="checkbox" id="ocr-enabled" ' + (s.ocrEnabled !== false ? 'checked' : '') + '><span></span></label></div><label class="field"><span>الحد الأقصى لصفحات OCR في كل PDF</span><select id="ocr-page-limit"><option value="15">15 صفحة</option><option value="40">40 صفحة</option><option value="80">80 صفحة</option></select></label><p class="field-help">OCR تجريبي للخطوط المطبوعة الواضحة فقط؛ لا يقرأ الخط اليدوي أو يفهم الرسوم والجداول المعقدة. عند تجاوز الحد تحفظ معاينات الصور للمراجعة اليدوية. نسبة القبول المعجمية ليست نسبة دقة. تُحفظ معاينات الصور ضمن ميزانية تخزين حتى لا يتعطل حفظ بقية الدفتر؛ إذا تجاوزت الحد يحتفظ التطبيق بالنص المتاح ويبلغك بالصفحات التي لا تتوفر لها معاينة.</p></section>' +
+      '<section class="settings-section"><h3>قراءة الصفحات المصوّرة</h3><div class="setting-row"><div><strong>محاولة قراءة النص المطبوع من الصورة</strong><small>قوالب وقاموس محليان، وتشمل صور PNG/JPEG/WebP المنفصلة.</small></div><label class="switch"><input type="checkbox" id="ocr-enabled" ' + (s.ocrEnabled !== false ? 'checked' : '') + '><span></span></label></div><label class="field"><span>الحد الأقصى لصفحات OCR في كل PDF</span><select id="ocr-page-limit"><option value="15">15 صفحة</option><option value="40">40 صفحة</option><option value="80">80 صفحة</option></select></label><p class="field-help">يمكن استخراج النص من PDF حتى 1000 صفحة. حد OCR منفصل: 15 أو 40 أو 80 صفحة لكل ملف؛ رفع حد PDF لا يعني أن OCR سيعالج كل الصفحات. الحد الأقصى لحجم الملف 60 ميغابايت وإجمالي النص المستخرج 3 ملايين حرف. معاينات الصور تخضع لميزانية التخزين، وقد لا تحفظ معاينة كل صفحة. OCR تجريبي للخطوط المطبوعة الواضحة فقط ولا يفهم الخط اليدوي أو الرسوم والجداول المعقدة.</p></section>' +
       '<section class="settings-section"><h3>الخصوصية والتطوير</h3><p>المصادر والمحادثات محلية، ولا يطلب التطبيق صلاحية الإنترنت. البحث والتلخيص اقتباسيان، ولا يتعامل المحرك مع كل أنواع الأسئلة.</p><p style="margin-top:8px;font-size:0.85em;color:var(--text-secondary)">المطور محمد الفقيه</p></section>';
     openModal(modalShell('الإعدادات والتحكم', 'اضبط القيود المناسبة لك.', content, '<button class="button-secondary" id="cancel-settings">إلغاء</button><button class="button-primary" id="save-settings">حفظ الإعدادات</button>'), 'settings');
     $('max-sentences').value = String(s.maxSentences || 36);
@@ -442,7 +442,7 @@
   }
   function selectedOcrPageLimit() {
     var value = Number(state && state.settings && state.settings.maxOcrPages) || 40;
-    return [15, 40, 80].indexOf(value) >= 0 ? value : 40;
+    return [15, 40, MAX_OCR_PAGES].indexOf(value) >= 0 ? Math.min(value, MAX_OCR_PAGES) : 40;
   }
 
   function storedPreviewChars() {
@@ -683,7 +683,8 @@
     if (limited) warnings.push('وصل OCR إلى حد ٣٥٠ كلمة في ' + fmt(limited) + ' صفحة.');
     if (state.settings.ocrEnabled === false) warnings.push('فعّل قراءة الصور من الإعدادات إذا كنت تريد محاولة OCR للصفحات المصوّرة.');
     if (skipped) warnings.push('لم تتم محاولة OCR في ' + fmt(skipped) + ' صفحة بسبب الإعداد أو حد ' + fmt(maxOcrPages) + ' صفحة لكل ملف؛ بقيت معاينات الصفحات للمراجعة اليدوية.');
-    if (totalPages > MAX_PAGES || truncated) warnings.push('لم تُعالج كل الصفحات؛ عولجت ' + fmt(pages.length) + ' صفحة من ' + fmt(totalPages) + ' بسبب حدود الصفحات أو النص.');
+    if (totalPages > MAX_PAGES) warnings.push('تجاوز الملف حد المعالجة البالغ ' + fmt(MAX_PAGES) + ' صفحة؛ عولجت ' + fmt(pages.length) + ' صفحة من أصل ' + fmt(totalPages) + '.');
+    if (truncated) warnings.push('توقف استخراج النص بعد بلوغ حد ٣ ملايين حرف؛ عولجت ' + fmt(pages.length) + ' صفحة من أصل ' + fmt(totalPages) + '.');
     var extraction = {totalPages: totalPages, processedPages: pages.length, textLayerPages: textLayerPages, imagePages: imagePages, ocrAttemptedPages: ocrCount, skippedOcrPages: skipped, ocrFailedPages: ocrFailed, lowConfidenceOcrPages: lowRecognitionPages, nativeTextFallbackPages: nativeTextFallbackPages, excludedLowConfidenceOcrPages: excludedLowRecognitionPages, previewOmittedPages: previewOmittedPages, emptyPages: empty, recognizedWords: recognized, uncertainWords: uncertain, ocrPageLimit: maxOcrPages, pageLimitReached: totalPages > MAX_PAGES, textLimitReached: truncated, warnings: warnings};
     return {doc: {id: uid(), name: file.name, type: 'pdf', pages: pages, totalPages: totalPages, extraction: extraction}, warning: warnings.join(' ')};
   }
