@@ -269,8 +269,8 @@ test('Maven parser skips dependencyManagement and exclusions, handles namespaces
     ' </m:dependencies></m:profile></m:profiles>',
     '</m:project>'
   ].join('\n'));
-  assert.ok(manifest.packages.some(pkg => pkg.name === 'org.runtime:runtime-lib' && pkg.version === '1.2.3.RELEASE'));
-  assert.ok(manifest.packages.some(pkg => pkg.name === 'org.profile:profile-lib' && pkg.relationship === 'profile-declared'));
-  assert.ok(!manifest.packages.some(pkg => pkg.name.includes('parent-only')));
-  assert.ok(!manifest.packages.some(pkg => pkg.name.includes('transitive-lib')));
+  assert.ok(pom.packages.some(pkg => pkg.name === 'org.runtime:runtime-lib' && pkg.version === '1.2.3.RELEASE'));
+  assert.ok(pom.packages.some(pkg => pkg.name === 'org.profile:profile-lib' && pkg.relationship === 'profile-declared'));
+  assert.ok(!pom.packages.some(pkg => pkg.name.includes('parent-only')));
+  assert.ok(!pom.packages.some(pkg => pkg.name.includes('transitive-lib')));
 });
