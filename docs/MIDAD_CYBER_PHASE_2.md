@@ -69,11 +69,19 @@ These tests do not prove that a particular installed LLM will always answer corr
 ## Engineering corrections — 29 November 2026
 
 - Static text heuristics are suppressed only when an equivalent AST finding was actually emitted on the same source line. Parse failures and partial AST coverage retain the text-rule fallback.
-- All Electron IPC channels are registered through one trusted-main-frame gate that checks the sending WebContents, exact main-frame identity, and local \`file://\` URL.
+- All Electron IPC channels are registered through one trusted-main-frame gate that checks the sending WebContents, exact main-frame identity, and local `file://` URL.
 - Project-scope path comparisons are case-insensitive on Windows and remain case-sensitive on POSIX.
-- Poetry parsing reads the complete \`[tool.poetry.dependencies]\` table through blank lines and stops at the next TOML section. Composer platform requirements such as \`ext-curl\`, \`lib-curl\`, PHP and Composer runtime APIs are excluded from third-party package counts. Go \`// indirect\` dependency metadata is retained.
+- Poetry parsing reads the complete `[tool.poetry.dependencies]` table through blank lines and stops at the next TOML section. Composer platform requirements such as `ext-curl`, `lib-curl`, PHP and Composer runtime APIs are excluded from third-party package counts. Go `// indirect` dependency metadata is retained.
 - Glossary tables are returned as Markdown data and rendered by a dedicated parser that escapes every cell rather than embedding raw HTML in answer text.
 - PDF text extraction has a 1000-page ceiling. OCR is a separate optional pass, still limited to 15/40/80 pages per PDF (80 maximum). The file-size limit remains 60 MiB, the extracted-text limit remains 3,000,000 characters, and preview images remain subject to the local-storage budget. Any independent limit may stop processing before page 1000.
-- Android reference-assistant and Windows Cyber desktop versions are separate release tracks. There is no Android Gradle version file in this repository. Maven suffixes such as \`1.2.3.RELEASE\` are retained and covered by a regression test.
+- Android reference-assistant and Windows Cyber desktop versions are separate release tracks. There is no Android Gradle version file in this repository. Maven suffixes such as `1.2.3.RELEASE` are retained and covered by a regression test.
 
 Dependency inventory parses manifest declarations; it is not a CVE database lookup or a complete parser for every build-system dialect.
+
+
+## Additional parser, PDF and release corrections — 29 November 2026
+
+- The Python manifest parser distinguishes PEP 621 \`[project].dependencies\` and \`[project.optional-dependencies]\` from unrelated TOML tables, and includes Poetry development groups separately from runtime dependencies.
+- Maven POM extraction excludes \`dependencyManagement\` declarations and nested exclusions from the direct inventory, supports namespace-prefixed XML elements, and marks profile dependencies as conditional rather than active runtime declarations.
+- PDF image detection checks raster-image operators even when a page contains a long native text layer. Mixed scan/text pages retain their native text while also entering the OCR and visual-review path.
+- Android package metadata is aligned to version 2.1.0: the build script output path, CI artifact name, root package metadata and npm lock metadata use that version. Windows Cyber remains a separate 0.1.0 release track.

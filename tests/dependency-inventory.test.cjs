@@ -190,7 +190,7 @@ test('Poetry parser reads full dependency table across blank lines and stops at 
   assert.ok(manifest.packages.some((pkg) => pkg.name === 'requests' && pkg.version === '^2.31'));
   assert.ok(manifest.packages.some((pkg) => pkg.name === 'toml' && pkg.version === '^0.10'));
   assert.ok(manifest.packages.some((pkg) => pkg.name === 'local-lib' && pkg.version === '../local-lib'));
-  assert.ok(!manifest.packages.some((pkg) => pkg.name === 'pytest'));
+  assert.ok(manifest.packages.some((pkg) => pkg.name === 'pytest' && pkg.relationship === 'direct-development'));
   assert.ok(!manifest.packages.some((pkg) => pkg.name === 'python'));
 });
 
@@ -222,4 +222,55 @@ test('Maven version suffixes are retained verbatim', () => {
   const pom = Inventory.parseManifest('pom.xml',
     '<project><dependencies><dependency><groupId>org.example</groupId><artifactId>legacy-lib</artifactId><version>1.2.3.RELEASE</version></dependency></dependencies></project>');
   assert.ok(pom.packages.some((pkg) => pkg.name === 'org.example:legacy-lib' && pkg.version === '1.2.3.RELEASE'));
+});
+
+
+test('PEP 621 multiline arrays are read only from project dependency tables', () => {
+  const manifest = Inventory.parseManifest('pyproject.toml', [
+    '[build-system]',
+    'requires = ["setuptools>=68", "wheel"]',
+    '',
+    '[project]',
+    'name = "sample-app"',
+    'dependencies = [',
+    '  "requests[security]>=2.31; python_version >= \'3.10\'",',
+    '  "toml==0.10.2",',
+    ']',
+    '',
+    '[project.optional-dependencies]',
+    'dev = [',
+    '  "pytest>=8",',
+    ']',
+    '',
+    '[tool.unrelated]',
+    'dependencies = ["not-a-project-dependency>=1"]'
+  ].join('\n'));
+  assert.ok(manifest.packages.some(pkg => pkg.name === 'requests' && pkg.relationship === 'direct-runtime'));
+  assert.ok(manifest.packages.some(pkg => pkg.name === 'toml' && pkg.version === '==0.10.2'));
+  assert.ok(manifest.packages.some(pkg => pkg.name === 'pytest' && pkg.relationship === 'direct-optional'));
+  assert.ok(!manifest.packages.some(pkg => pkg.name === 'setuptools'));
+  assert.ok(!manifest.packages.some(pkg => pkg.name === 'not-a-project-dependency'));
+});
+
+test('Maven parser skips dependencyManagement and exclusions, handles namespaces and profile declarations', () => {
+  const pom = Inventory.parseManifest('pom.xml', [
+    '<?xml version="1.0"?>',
+    '<m:project xmlns:m="http://maven.apache.org/POM/4.0.0">',
+    ' <m:dependencyManagement><m:dependencies>',
+    '  <m:dependency><m:groupId>org.managed</m:groupId><m:artifactId>parent-only</m:artifactId><m:version>1.0</m:version></m:dependency>',
+    ' </m:dependencies></m:dependencyManagement>',
+    ' <m:dependencies>',
+    '  <m:dependency><m:groupId>org.runtime</m:groupId><m:artifactId>runtime-lib</m:artifactId><m:version>1.2.3.RELEASE</m:version>',
+    '   <m:exclusions><m:exclusion><m:groupId>org.excluded</m:groupId><m:artifactId>transitive-lib</m:artifactId></m:exclusion></m:exclusions>',
+    '  </m:dependency>',
+    ' </m:dependencies>',
+    ' <m:profiles><m:profile><m:id>optional-profile</m:id><m:dependencies>',
+    '  <m:dependency><m:groupId>org.profile</m:groupId><m:artifactId>profile-lib</m:artifactId><m:version>2.0</m:version></m:dependency>',
+    ' </m:dependencies></m:profile></m:profiles>',
+    '</m:project>'
+  ].join('\n'));
+  assert.ok(manifest.packages.some(pkg => pkg.name === 'org.runtime:runtime-lib' && pkg.version === '1.2.3.RELEASE'));
+  assert.ok(manifest.packages.some(pkg => pkg.name === 'org.profile:profile-lib' && pkg.relationship === 'profile-declared'));
+  assert.ok(!manifest.packages.some(pkg => pkg.name.includes('parent-only')));
+  assert.ok(!manifest.packages.some(pkg => pkg.name.includes('transitive-lib')));
 });

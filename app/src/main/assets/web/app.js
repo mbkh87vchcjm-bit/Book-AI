@@ -610,10 +610,16 @@
         try {
           var tc = await page.getTextContent({disableCombineTextItems: false});
           var pageText = E.extractPdfText(tc.items), imagePage = !pageText.trim();
-          if (page.getOperatorList && pageText.trim().length < 600) {
+          // Inspect raster operators even when a long native text layer exists.
+          // Mixed scan/text pages still need OCR and a visual-review preview.
+          if (page.getOperatorList) {
             try {
               var ops = await page.getOperatorList();
-              var imageOps = [window.pdfjsLib.OPS.paintImageXObject, window.pdfjsLib.OPS.paintInlineImageXObject, window.pdfjsLib.OPS.paintJpegXObject].filter(function (v) { return v != null; });
+              var imageOps = [window.pdfjsLib.OPS.paintImageXObject, window.pdfjsLib.OPS.paintInlineImageXObject,
+                window.pdfjsLib.OPS.paintJpegXObject, window.pdfjsLib.OPS.paintImageMaskXObject,
+                window.pdfjsLib.OPS.paintImageMaskXObjectGroup, window.pdfjsLib.OPS.paintInlineImageXObjectGroup,
+                window.pdfjsLib.OPS.paintImageXObjectRepeat, window.pdfjsLib.OPS.paintImageMaskXObjectRepeat]
+                .filter(function (v) { return v != null; });
               if (ops && Array.isArray(ops.fnArray) && ops.fnArray.some(function (fn) { return imageOps.indexOf(fn) !== -1; })) imagePage = true;
             } catch (_) { /* Text extraction remains usable if image-operator inspection is unavailable. */ }
           }

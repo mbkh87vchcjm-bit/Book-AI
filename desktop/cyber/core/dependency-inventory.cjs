@@ -183,33 +183,87 @@ function parseRequirements(text, filePath) {
   return result;
 }
 
-function parsePyProject(text) {
-  const result = [];
-  const projectBlock = text.match(/^\s*dependencies\s*=\s*\[([\s\S]*?)\]/m);
-  if (projectBlock) {
-    const pattern = /["']([^"']+)["']/g;
-    let match;
-    while ((match = pattern.exec(projectBlock[1]))) {
-      const dependency = match[1].match(/^([A-Za-z0-9][A-Za-z0-9_.-]*)(?:\[[^\]]+\])?\s*(.*)$/);
-      if (dependency) result.push(entry(dependency[1], dependency[2] || 'unspecified', 'direct-runtime', 'pyproject.toml'));
-    }
-  }
-  let inPoetryDependencies = false;
-  for (const line of String(text).split(/\r?\n/)) {
-    const section = line.match(/^\s*\[([^\]]+)\]\s*(?:#.*)?$/);
-    if (section) {
-      inPoetryDependencies = section[1].trim() === 'tool.poetry.dependencies';
+function isTomlArrayComplete(source) {
+  let depth = 0, quote = '', escaped = false;
+  for (const character of String(source || '')) {
+    if (quote) {
+      if (quote === '"' && escaped) { escaped = false; continue; }
+      if (quote === '"' && character === '\\') { escaped = true; continue; }
+      if (character === quote) quote = '';
       continue;
     }
-    if (!inPoetryDependencies) continue;
-    const assignment = line.match(/^\s*([A-Za-z0-9_.-]+)\s*=\s*(.*?)\s*(?:#.*)?$/);
-    if (!assignment || assignment[1].toLowerCase() === 'python') continue;
-    const value = assignment[2];
-    const versionMatch = value.match(/^['"]([^'"]+)['"]/) ||
-      value.match(/\bversion\s*=\s*['"]([^'"]+)['"]/) ||
-      value.match(/\bpath\s*=\s*['"]([^'"]+)['"]/);
-    result.push(entry(assignment[1], versionMatch ? versionMatch[1] : 'unspecified', 'direct-runtime', 'pyproject.toml'));
+    if (character === '"' || character === "'") { quote = character; continue; }
+    if (character === '[') depth += 1;
+    else if (character === ']') { depth -= 1; if (depth === 0) return true; }
   }
+  return false;
+}
+function tomlArrayValues(source) {
+  const text = String(source || ''), start = text.indexOf('[');
+  if (start < 0) return [];
+  let depth = 0, quote = '', escaped = false, end = -1;
+  for (let i = start; i < text.length; i += 1) {
+    const character = text[i];
+    if (quote) {
+      if (quote === '"' && escaped) { escaped = false; continue; }
+      if (quote === '"' && character === '\\') { escaped = true; continue; }
+      if (character === quote) quote = '';
+      continue;
+    }
+    if (character === '"' || character === "'") { quote = character; continue; }
+    if (character === '[') depth += 1;
+    else if (character === ']') { depth -= 1; if (depth === 0) { end = i; break; } }
+  }
+  if (end < 0) return [];
+  const pattern = /"((?:\\.|[^"\\])*)"|'([^']*)'/g, body = text.slice(start + 1, end), values = [];
+  let match;
+  while ((match = pattern.exec(body))) values.push(match[1] !== undefined ? match[1].replace(/\\(["\\])/g, '$1') : match[2]);
+  return values;
+}
+function dependencyFromPythonSpec(spec, relationship, source) {
+  const match = String(spec || '').trim().match(/^([A-Za-z0-9][A-Za-z0-9_.-]*)(?:\[[^\]]+\])?\s*(.*)$/);
+  return match ? entry(match[1], match[2] || 'unspecified', relationship, source) : null;
+}
+function parsePyProject(text) {
+  const result = [], lines = String(text || '').split(/\r?\n/);
+  let section = '', pendingArray = null;
+  function flushArray() {
+    if (!pendingArray) return;
+    for (const spec of tomlArrayValues(pendingArray.text)) result.push(dependencyFromPythonSpec(spec, pendingArray.relationship, 'pyproject.toml'));
+    pendingArray = null;
+  }
+  for (const line of lines) {
+    const sectionMatch = line.match(/^\s*\[([^\]]+)\]\s*(?:#.*)?$/);
+    if (sectionMatch) { flushArray(); section = sectionMatch[1].trim(); continue; }
+    if (pendingArray) {
+      pendingArray.text += '\n' + line;
+      if (isTomlArrayComplete(pendingArray.text)) flushArray();
+      continue;
+    }
+    let relationship = null;
+    if (section === 'project') relationship = 'direct-runtime';
+    else if (section === 'project.optional-dependencies') relationship = 'direct-optional';
+    else if (section === 'tool.poetry.dependencies') relationship = 'direct-runtime';
+    else if (section === 'tool.poetry.dev-dependencies' || /^tool\.poetry\.group\.[^.]+\.dependencies$/.test(section)) relationship = 'direct-development';
+    if (!relationship) continue;
+    const assignment = line.match(/^\s*([A-Za-z0-9_.-]+)\s*=\s*(\[.*)$/);
+    if (assignment) {
+      const key = assignment[1];
+      if (section === 'project' && key !== 'dependencies') continue;
+      if (section === 'tool.poetry.dependencies' && key.toLowerCase() === 'python') continue;
+      pendingArray = {text: assignment[2], relationship};
+      if (isTomlArrayComplete(pendingArray.text)) flushArray();
+      continue;
+    }
+    if (section === 'tool.poetry.dependencies' || section === 'tool.poetry.dev-dependencies' || /^tool\.poetry\.group\.[^.]+\.dependencies$/.test(section)) {
+      const scalar = line.match(/^\s*([A-Za-z0-9_.-]+)\s*=\s*(.*?)\s*(?:#.*)?$/);
+      if (!scalar || scalar[1].toLowerCase() === 'python') continue;
+      const value = scalar[2];
+      const version = value.match(/^['"]([^'"]+)['"]/) || value.match(/\bversion\s*=\s*['"]([^'"]+)['"]/) || value.match(/\bpath\s*=\s*['"]([^'"]+)['"]/);
+      result.push(entry(scalar[1], version ? version[1] : 'unspecified', relationship, 'pyproject.toml'));
+    }
+  }
+  flushArray();
   return result;
 }
 function parsePoetryLock(text) {
@@ -325,27 +379,58 @@ function parseGemLock(text) {
   return result;
 }
 
+function decodeXmlText(value) {
+  return String(value || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&').trim();
+}
+function xmlLocalName(name) {
+  const value = String(name || '').toLowerCase(), index = value.lastIndexOf(':');
+  return index >= 0 ? value.slice(index + 1) : value;
+}
 function parseMavenPom(text) {
-  const result = [];
-  const blocks = text.match(/<dependency\b[\s\S]*?<\/dependency>/g) || [];
-  for (const block of blocks) {
-    const readTag = (tag) => {
-      const found = block.match(new RegExp('<' + tag + '>\\s*([^<]+)\\s*</' + tag + '>'));
-      return found ? found[1].trim() : '';
-    };
-    const group = readTag('groupId');
-    const artifact = readTag('artifactId');
-    const version = readTag('version');
-    const scope = readTag('scope').toLowerCase();
-    const optional = readTag('optional').toLowerCase() === 'true';
-    let relationship = 'direct-runtime';
-    if (['test', 'provided', 'system'].includes(scope)) relationship = 'development-or-test';
-    else if (optional) relationship = 'direct-optional';
-    if (group && artifact) result.push(entry(group + ':' + artifact, version, relationship, 'pom.xml'));
+  const source = String(text || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<\?[\s\S]*?\?>/g, '');
+  const tokens = source.match(/<\/?[A-Za-z_][\w:.-]*(?:\s+[^<>]*?)?\s*\/?>|[^<]+/g) || [];
+  const stack = [], result = [], fields = new Set(['groupid', 'artifactid', 'version', 'scope', 'optional']);
+  for (const token of tokens) {
+    if (!token.startsWith('<')) { if (stack.length) stack[stack.length - 1].text += token; continue; }
+    if (/^<!/.test(token)) continue;
+    const closing = /^<\//.test(token), selfClosing = /\/>$/.test(token);
+    const nameMatch = token.match(/^<\/?([A-Za-z_][\w:.-]*)/);
+    if (!nameMatch) continue;
+    const name = xmlLocalName(nameMatch[1]);
+    if (closing) {
+      const frame = stack.pop();
+      if (!frame || frame.name !== name) continue;
+      const parent = stack[stack.length - 1];
+      if (frame.dependency && parent && parent.name === 'dependency' && parent.dependency === frame.dependency && fields.has(name)) {
+        frame.dependency[name] = decodeXmlText(frame.text);
+      }
+      if (name === 'dependency' && frame.candidate && frame.dependency) {
+        const d = frame.dependency, group = d.groupid || '', artifact = d.artifactid || '';
+        if (group && artifact) {
+          let relationship = 'direct-runtime';
+          const scope = String(d.scope || '').toLowerCase();
+          if (d.profile) relationship = 'profile-declared';
+          else if (['test', 'provided', 'system'].includes(scope)) relationship = 'development-or-test';
+          else if (d.optional === 'true') relationship = 'direct-optional';
+          result.push(entry(group + ':' + artifact, d.version || 'unspecified', relationship, 'pom.xml'));
+        }
+      }
+      continue;
+    }
+    const parent = stack[stack.length - 1];
+    const blocked = stack.some(frame => frame.name === 'dependencymanagement');
+    const candidate = name === 'dependency' && parent && parent.name === 'dependencies' && !blocked;
+    const inherited = parent ? parent.dependency : null;
+    const dependency = candidate ? {groupid:'',artifactid:'',version:'',scope:'',optional:'',profile:stack.some(frame=>frame.name==='profile')} : inherited;
+    const frame = {name,text:'',dependency,candidate};
+    if (selfClosing) {
+      if (candidate && dependency.groupid && dependency.artifactid) {
+        result.push(entry(dependency.groupid + ':' + dependency.artifactid, dependency.version || 'unspecified', dependency.profile ? 'profile-declared' : 'direct-runtime', 'pom.xml'));
+      }
+    } else stack.push(frame);
   }
   return result;
 }
-
 function parseManifest(filePath, text) {
   const kind = manifestKind(filePath);
   if (!kind) return {recognized: false, manager: null, packages: [], packageCount: 0, truncated: false};

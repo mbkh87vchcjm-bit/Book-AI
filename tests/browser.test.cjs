@@ -96,6 +96,30 @@ function imagePdf(images) {
   chunks.push(str(xref)); return Buffer.concat(chunks);
 }
 
+
+function mixedImageTextPdf(jpeg, nativeText) {
+  const escapePdf = value => String(value).replace(/([\\()])/g, '\\$1');
+  const content = Buffer.from('q\n600 0 0 800 0 0 cm\n/Im0 Do\nQ\nBT /F1 10 Tf 20 760 Td (' + escapePdf(nativeText) + ') Tj ET\n', 'ascii');
+  const objects = new Map();
+  objects.set(1, Buffer.from('<< /Type /Catalog /Pages 2 0 R >>', 'ascii'));
+  objects.set(2, Buffer.from('<< /Type /Pages /Count 1 /Kids [3 0 R] >>', 'ascii'));
+  objects.set(3, Buffer.from('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 800] /Resources << /XObject << /Im0 5 0 R >> /Font << /F1 6 0 R >> >> /Contents 4 0 R >>', 'ascii'));
+  objects.set(4, Buffer.concat([Buffer.from('<< /Length ' + content.length + ' >>\nstream\n', 'ascii'), content, Buffer.from('endstream', 'ascii')]));
+  objects.set(5, Buffer.concat([Buffer.from('<< /Type /XObject /Subtype /Image /Width 1200 /Height 1600 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>\nstream\n', 'ascii'), jpeg, Buffer.from('\nendstream', 'ascii')]));
+  objects.set(6, Buffer.from('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>', 'ascii'));
+  const chunks = [Buffer.from('%PDF-1.4\n', 'ascii')], offsets = [0];
+  let position = chunks[0].length;
+  for (let id = 1; id <= 6; id += 1) {
+    const object = Buffer.concat([Buffer.from(id + ' 0 obj\n', 'ascii'), objects.get(id), Buffer.from('\nendobj\n', 'ascii')]);
+    offsets[id] = position; chunks.push(object); position += object.length;
+  }
+  const xref = ['xref', '0 7', '0000000000 65535 f ',
+    ...offsets.slice(1).map(offset => String(offset).padStart(10, '0') + ' 00000 n '),
+    'trailer\n<< /Size 7 /Root 1 0 R >>', 'startxref\n' + position + '\n%%EOF\n'].join('\n');
+  chunks.push(Buffer.from(xref, 'ascii'));
+  return Buffer.concat(chunks);
+}
+
 function textPdf(pageCount) {
   const objects = new Map();
   const pageIds = Array.from({length: pageCount}, (_, index) => 5 + index);
@@ -150,6 +174,22 @@ async function createScannedPdf(page) {
 }
 
 
+
+async function createMixedRasterImage(page) {
+  const encoded = await page.evaluate(async () => {
+    await document.fonts.load('48px OcrNaskh', 'الطاقة هي القدرة على بذل شغل');
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200; canvas.height = 1600;
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#faf9f4'; context.fillRect(0, 0, canvas.width, canvas.height);
+    context.font = '48px OcrNaskh'; context.direction = 'rtl';
+    context.textAlign = 'right'; context.fillStyle = '#171717';
+    context.fillText('الطاقة هي القدرة على بذل شغل', 1120, 210);
+    return canvas.toDataURL('image/jpeg', .86).split(',')[1];
+  });
+  return Buffer.from(encoded, 'base64');
+}
+
 async function createStandaloneImage(page) {
   const encoded = await page.evaluate(() => {
     const canvas = document.createElement('canvas');
@@ -170,6 +210,32 @@ async function createStandaloneImage(page) {
   const localServer = await server();
   const url = `http://127.0.0.1:${localServer.address().port}/`;
   try {
+    {
+      const scope = await browserPage(url), page = scope.page;
+      const image = await createMixedRasterImage(page);
+      const nativeText = 'Native searchable text layer must not prevent raster OCR detection. '.repeat(18);
+      await upload(page, mixedImageTextPdf(image, nativeText), 'mixed-text-and-image.pdf');
+      await closeImportNotice(page);
+      const result = await page.evaluate(() => {
+        const state = JSON.parse(localStorage.getItem('midad-state-v1'));
+        const session = state.sessions.find(item => item.id === state.activeId);
+        const record = session.documents[session.documents.length - 1];
+        const firstPage = record.pages[0];
+        return {
+          imagePages: record.extraction.imagePages,
+          textLayerPages: record.extraction.textLayerPages,
+          ocrAttemptedPages: record.extraction.ocrAttemptedPages,
+          extractionMethod: firstPage.extractionMethod,
+          nativeTextLayer: firstPage.textLayerText || ''
+        };
+      });
+      assert.equal(result.imagePages, 1);
+      assert.equal(result.textLayerPages, 1);
+      assert.equal(result.ocrAttemptedPages, 1);
+      assert.equal(result.extractionMethod, 'text-layer+ocr');
+      assert.match(result.nativeTextLayer, /Native searchable text layer/);
+      await finish(scope, 'Mixed PDF text-layer plus raster-image OCR detection');
+    }
     {
       const scope = await browserPage(url), page = scope.page;
       await upload(page, textPdf(1001), '1001-page-reference.pdf', 180000);

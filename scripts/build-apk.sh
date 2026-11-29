@@ -39,7 +39,7 @@ if [[ ! -e "$KEYSTORE" ]]; then
     -storepass "$STOREPASS" -keypass "$KEYPASS" -keyalg RSA -keysize 2048 -validity 10000 \
     -dname 'CN=Midad Debug, OU=Development, O=Midad, C=US' >/dev/null 2>&1
 fi
-APK="$ROOT/release/Midad-2.0.0-local.apk"
+APK="$ROOT/release/Midad-2.1.0-local.apk"
 "$BT/apksigner" sign --v4-signing-enabled false --ks "$KEYSTORE" --ks-key-alias "$ALIAS" --ks-pass "pass:$STOREPASS" \
   --key-pass "pass:$KEYPASS" --out "$APK" "$OUT/aligned.apk"
 "$BT/apksigner" verify --verbose "$APK"
