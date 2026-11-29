@@ -81,3 +81,28 @@ test('AST findings replace overlapping text heuristics when both analyzers are e
   assert.equal(evalResults.length, 1);
   assert.equal(evalResults[0].id, 'AST-EVAL-001');
 });
+
+test('text rules remain active when AST parsing fails', async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'midad-ast-fallback-test-'));
+  t.after(() => fs.rm(root, {recursive: true, force: true}));
+  await fs.writeFile(path.join(root, 'broken.js'), 'function broken( { eval(userInput);', 'utf8');
+  const report = await Scanner.scanProject({root, policy: Policy.createPolicy({analyzers: ['builtin', 'ast']})});
+  assert.equal(report.ok, true);
+  assert.ok(report.astAnalysis.parseFailures >= 1);
+  assert.ok(report.findings.some((item) => item.id === 'CYB-CODE-001' && item.file === 'broken.js'));
+});
+
+test('text SQL heuristic remains when AST has no equivalent finding', async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'midad-ast-partial-coverage-test-'));
+  t.after(() => fs.rm(root, {recursive: true, force: true}));
+  await fs.writeFile(path.join(root, 'query.js'), "db.query('SELECT * FROM users WHERE id=' + customerId);", 'utf8');
+  const report = await Scanner.scanProject({root, policy: Policy.createPolicy({analyzers: ['builtin', 'ast']})});
+  assert.equal(report.ok, true);
+  assert.ok(report.findings.some((item) => item.id === 'CYB-SQL-001'));
+});
+
+test('path scopes are case-insensitive on Windows and case-sensitive on POSIX', () => {
+  const policy = Policy.createPolicy({scope: {allowedPaths: ['.'], excludedPaths: ['src/private']}});
+  assert.equal(Policy.pathDecision('SRC/Private/secret.ts', policy, 'win32').reason, 'path-excluded');
+  assert.equal(Policy.pathDecision('SRC/Private/secret.ts', policy, 'linux').reason, 'within-scope');
+});

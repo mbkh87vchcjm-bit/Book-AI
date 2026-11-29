@@ -142,6 +142,7 @@ async function scanProject(options) {
   let stoppedReason = null;
   const rules = makeRules();
   const astSummary = {available: AstAnalyzer.available, scannedFiles: 0, parseFailures: 0};
+  const astCoverage = new Set();
   const dependencyInventory = {
     enabled: policy.analyzers.includes('dependency-audit'),
     manifestsScanned: 0,
@@ -267,6 +268,7 @@ async function scanProject(options) {
                 return;
               }
               if (!Policy.shouldReportSeverity(finding.severity, policy)) continue;
+              astCoverage.add(finding.id + ':' + finding.line);
               findings.push({
                 ...finding, analyzer: 'ast', file: relativePath,
                 evidence: null, evidenceHidden: true,
@@ -286,10 +288,13 @@ async function scanProject(options) {
       }
       const line = lines[index];
       for (const rule of rules) {
-        const astSupersedesTextRule = AstAnalyzer.available &&
-          AstAnalyzer.supportsFile(relativePath) && policy.analyzers.includes('ast') &&
-          ['CYB-CODE-001', 'CYB-SQL-001', 'CYB-XSS-001'].includes(rule.id);
-        if (astSupersedesTextRule) continue;
+        const astEquivalentByTextRule = {
+          'CYB-CODE-001': 'AST-EVAL-001',
+          'CYB-SQL-001': 'AST-SQL-001',
+          'CYB-XSS-001': 'AST-XSS-001'
+        };
+        const equivalentAstId = astEquivalentByTextRule[rule.id];
+        if (equivalentAstId && astCoverage.has(equivalentAstId + ':' + (index + 1))) continue;
         if (findings.length >= policy.limits.maxFindings) {
           stoppedReason = 'max-findings-exceeded';
           return;

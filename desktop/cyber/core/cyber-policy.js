@@ -133,22 +133,27 @@
     if (parts.some(function (part) { return part.indexOf(':') >= 0; })) return null;
     return parts.join('/') || '.';
   }
-  function isWithin(candidate, rootPath) {
+  function isWithin(candidate, rootPath, platform) {
+    var currentPlatform = platform || (typeof process !== 'undefined' && process.platform) || 'linux';
+    if (currentPlatform === 'win32') {
+      candidate = candidate.toLowerCase();
+      rootPath = rootPath.toLowerCase();
+    }
     if (rootPath === '.') return true;
     return candidate === rootPath || candidate.indexOf(rootPath + '/') === 0;
   }
-  function pathDecision(filePath, policyInput) {
+  function pathDecision(filePath, policyInput, platform) {
     var policy = policyInput && policyInput.scope ? policyInput : createPolicy(policyInput);
     var normalized = normalizeRelativePath(filePath);
     if (normalized === null) return {allowed: false, reason: 'path-not-relative-or-traversal', path: null};
     var excluded = policy.scope.excludedPaths.some(function (entry) {
       var normalizedEntry = normalizeRelativePath(entry);
-      return normalizedEntry !== null && isWithin(normalized, normalizedEntry);
+      return normalizedEntry !== null && isWithin(normalized, normalizedEntry, platform);
     });
     if (excluded) return {allowed: false, reason: 'path-excluded', path: normalized};
     var allowed = policy.scope.allowedPaths.some(function (entry) {
       var rootPath = normalizeRelativePath(entry);
-      return rootPath !== null && isWithin(normalized, rootPath);
+      return rootPath !== null && isWithin(normalized, rootPath, platform);
     });
     return {allowed: allowed, reason: allowed ? 'within-scope' : 'outside-scope', path: normalized};
   }

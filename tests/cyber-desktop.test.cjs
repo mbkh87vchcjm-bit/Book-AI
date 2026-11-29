@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const IpcTrust = require('../desktop/cyber/core/ipc-trust.cjs');
 
 const root = path.resolve(__dirname, '..');
 const main = fs.readFileSync(path.join(root, 'desktop/main.cjs'), 'utf8');
@@ -41,8 +42,8 @@ test('Electron main process enforces renderer isolation and sandboxing', () => {
   assert.match(main, /setPermissionRequestHandler/);
   assert.match(main, /cyber:export-sbom/);
   assert.match(main, /let lastScanReport = null/);
-  assert.match(main, /ipcMain\.handle\('cyber:export-report', async \(\) =>/);
-  assert.match(main, /ipcMain\.handle\('cyber:export-sbom', async \(\) =>/);
+  assert.match(main, /handleTrustedIpc\.handle\('cyber:export-report', async \(\) =>/);
+  assert.match(main, /handleTrustedIpc\.handle\('cyber:export-sbom', async \(\) =>/);
   assert.match(main, /const report = lastScanReport/);
   assert.match(main, /let scanRevision = 0/);
   assert.match(main, /const candidateRoot = await fs\.realpath/);
@@ -124,4 +125,32 @@ test('Electron entry scripts parse without syntax errors', () => {
   for (const [name, source] of [['main', main], ['preload', preload], ['renderer', renderer]]) {
     assert.doesNotThrow(() => new vm.Script(source, {filename: name + '.js'}), name);
   }
+});
+
+test('all Electron IPC registrations use the shared trusted-renderer gate', () => {
+  const registrations = main.split("handleTrustedIpc('cyber:").length - 1;
+  assert.equal(registrations, 11);
+  assert.equal(main.includes("ipcMain.handle('cyber:"), false);
+  assert.equal(main.includes("ipcMain.handle(channel, IpcTrust.createTrustedHandler"), true);
+});
+
+test('IPC trust gate rejects iframes, foreign webContents and non-file URLs', () => {
+  const mainFrame = {url: 'file:///app/index.html'};
+  const contents = {mainFrame};
+  const trusted = {sender: contents, senderFrame: mainFrame};
+  const iframe = {sender: contents, senderFrame: {url: 'file:///app/child.html'}};
+  const foreignContents = {mainFrame};
+  assert.equal(IpcTrust.isTrustedRenderer(trusted, contents), true);
+  assert.equal(IpcTrust.isTrustedRenderer(iframe, contents), false);
+  assert.equal(IpcTrust.isTrustedRenderer({sender: foreignContents, senderFrame: mainFrame}, contents), false);
+  assert.equal(IpcTrust.isTrustedRenderer({sender: contents, senderFrame: {url: 'https://example.test'}}, contents), false);
+  let called = false;
+  const handler = IpcTrust.createTrustedHandler(
+    (event) => IpcTrust.isTrustedRenderer(event, contents),
+    (_event, value) => { called = true; return {ok: true, value}; }
+  );
+  assert.deepEqual(handler(iframe, 1), {ok: false, error: 'untrusted-renderer'});
+  assert.equal(called, false);
+  assert.deepEqual(handler(trusted, 7), {ok: true, value: 7});
+  assert.equal(called, true);
 });

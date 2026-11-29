@@ -10,6 +10,7 @@ const ToolRegistry = require('./cyber/core/tool-registry.cjs');
 const AssistantContext = require('./cyber/core/assistant-context.cjs');
 const LocalAI = require('./cyber/core/local-ai.cjs');
 const ConversationMemory = require('./cyber/core/conversation-memory.cjs');
+const IpcTrust = require('./cyber/core/ipc-trust.cjs');
 const localAiClient = LocalAI.createLocalAiClient();
 
 let mainWindow = null;
@@ -21,9 +22,10 @@ let assistantConversation = [];
 let assistantConversationRevision = 0;
 
 function isTrustedRenderer(event) {
-  return Boolean(mainWindow && event && event.sender === mainWindow.webContents &&
-    event.senderFrame === mainWindow.webContents.mainFrame &&
-    typeof event.senderFrame.url === 'string' && event.senderFrame.url.startsWith('file://'));
+  return IpcTrust.isTrustedRenderer(event, mainWindow && mainWindow.webContents);
+}
+function handleTrustedIpc(channel, handler) {
+  ipcMain.handle(channel, IpcTrust.createTrustedHandler(isTrustedRenderer, handler));
 }
 
 function buildAssistantContext(question) {
@@ -86,7 +88,7 @@ function createWindow() {
 }
 
 
-ipcMain.handle('cyber:list-tool-categories', async (event) => {
+handleTrustedIpc('cyber:list-tool-categories', async (event) => {
   if (!isTrustedRenderer(event)) return {ok: false, error: 'untrusted-renderer'};
   return {
     ok: true,
@@ -96,7 +98,7 @@ ipcMain.handle('cyber:list-tool-categories', async (event) => {
   };
 });
 
-ipcMain.handle('cyber:search-tools', async (event, input) => {
+handleTrustedIpc('cyber:search-tools', async (event, input) => {
   if (!isTrustedRenderer(event)) return {ok: false, error: 'untrusted-renderer'};
   const query = String(input && input.query || '').trim().slice(0, 200);
   const category = String(input && input.category || 'all');
@@ -106,12 +108,12 @@ ipcMain.handle('cyber:search-tools', async (event, input) => {
   return {ok: true, ...ToolRegistry.searchTools(query, category, limit)};
 });
 
-ipcMain.handle('cyber:list-local-models', async (event) => {
+handleTrustedIpc('cyber:list-local-models', async (event) => {
   if (!isTrustedRenderer(event)) return {ok: false, connected: false, models: [], error: 'untrusted-renderer'};
   return localAiClient.listModels();
 });
 
-ipcMain.handle('cyber:ask-local-model', async (event, input) => {
+handleTrustedIpc('cyber:ask-local-model', async (event, input) => {
   if (!isTrustedRenderer(event)) return {ok: false, error: 'untrusted-renderer'};
   const now = Date.now();
   if (now - lastAssistantRequestAt < 1200) return {ok: false, error: 'request-rate-limited'};
@@ -148,14 +150,14 @@ ipcMain.handle('cyber:ask-local-model', async (event, input) => {
   return result;
 });
 
-ipcMain.handle('cyber:clear-assistant-conversation', async (event) => {
+handleTrustedIpc('cyber:clear-assistant-conversation', async (event) => {
   if (!isTrustedRenderer(event)) return {ok: false, error: 'untrusted-renderer'};
   assistantConversation = [];
   assistantConversationRevision += 1;
   return {ok: true, cleared: true};
 });
 
-ipcMain.handle('cyber:choose-project', async () => {
+handleTrustedIpc('cyber:choose-project', async () => {
   const result = await dialog.showOpenDialog(mainWindow, {
     title: 'اختر مجلد المشروع المراد فحصه',
     properties: ['openDirectory']
@@ -174,9 +176,9 @@ ipcMain.handle('cyber:choose-project', async () => {
   }
 });
 
-ipcMain.handle('cyber:get-policy', async () => ({ok: true, policy: await loadPolicy()}));
+handleTrustedIpc('cyber:get-policy', async () => ({ok: true, policy: await loadPolicy()}));
 
-ipcMain.handle('cyber:save-policy', async (_event, input) => {
+handleTrustedIpc('cyber:save-policy', async (_event, input) => {
   try {
     const result = await savePolicy(input);
     if (result.ok) {
@@ -189,7 +191,7 @@ ipcMain.handle('cyber:save-policy', async (_event, input) => {
   }
 });
 
-ipcMain.handle('cyber:scan-project', async () => {
+handleTrustedIpc('cyber:scan-project', async () => {
   if (!selectedProjectRoot) return {ok: false, error: 'choose-project-first'};
   const scanRoot = selectedProjectRoot;
   const generation = ++scanRevision;
@@ -206,7 +208,7 @@ ipcMain.handle('cyber:scan-project', async () => {
   return report;
 });
 
-ipcMain.handle('cyber:export-report', async () => {
+handleTrustedIpc('cyber:export-report', async () => {
   const report = lastScanReport;
   if (!report || report.ok !== true || !Array.isArray(report.findings)) {
     return {ok: false, error: 'invalid-report'};
@@ -268,7 +270,7 @@ ipcMain.handle('cyber:export-report', async () => {
 });
 
 
-ipcMain.handle('cyber:export-sbom', async () => {
+handleTrustedIpc('cyber:export-sbom', async () => {
   try {
     const report = lastScanReport;
     const inventory = report && report.dependencyInventory;
