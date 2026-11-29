@@ -535,7 +535,8 @@
       text += '\n\n**تغطية المرجع المفهرسة**\n';
       text += 'المراجع: ' + corpusStats.documents + '؛ الصفحات المخزنة: ' + corpusStats.storedPages + ' من ' + corpusStats.totalPages +
         '؛ الصفحات النصية القابلة للبحث: ' + corpusStats.searchablePages + '؛ المقاطع المفهرسة: ' + corpusStats.totalChunks + '. ';
-      if (corpusStats.lowConfidenceOcrPages) text += 'استُبعدت ' + corpusStats.lowConfidenceOcrPages + ' صفحة OCR منخفضة القبول المعجمي حتى تتم مراجعتها وتصحيحها. ';
+      if (corpusStats.nativeTextFallbackPages) text += 'في ' + corpusStats.nativeTextFallbackPages + ' صفحة منخفضة الثقة، استُخدمت طبقة النص الأصلية في PDF بدل الاعتماد على OCR. ';
+      if (corpusStats.excludedLowConfidenceOcrPages) text += 'استُبعدت ' + corpusStats.excludedLowConfidenceOcrPages + ' صفحة OCR منخفضة القبول لعدم توفر طبقة نص أصلية موثوقة؛ راجعها وصححها يدويًا. ';
       if (corpusStats.previewOmittedPages) text += 'لا تتوفر معاينات مرئية لـ ' + corpusStats.previewOmittedPages + ' صفحة بسبب ميزانية التخزين؛ نص الصفحة يبقى متاحًا فقط إذا نجح استخراجه. ';
       if (found.overview) {
         var sampledPages = new Set(selected.map(function (item) { return String(item.ref.docId || item.ref.docName) + ':' + item.ref.page; })).size;

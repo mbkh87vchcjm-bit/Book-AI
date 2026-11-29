@@ -60,6 +60,8 @@
       storedPages: 0,
       searchablePages: 0,
       textLayerPages: 0,
+      nativeTextFallbackPages: 0,
+      excludedLowConfidenceOcrPages: 0,
       ocrPages: 0,
       editedPages: 0,
       skippedOcrPages: 0,
@@ -76,19 +78,23 @@
       pages.forEach((page) => {
         result.storedPages++;
         const rawText = String(page && page.text || '');
+        const nativeText = String(page && page.textLayerText || '');
         const text = searchableText(page);
         result.totalCharacters += text.length;
-        if (rawText.trim()) {
-          if ((page.extractionMethod && String(page.extractionMethod).indexOf('text-layer') === 0) ||
-              (!page.ocr && page.extractionMethod !== 'image-ocr')) result.textLayerPages++;
-        } else if (!rawText.trim()) {
-          result.emptyPages++;
-        }
+        if (nativeText.trim() ||
+            (rawText.trim() && ((page.extractionMethod && String(page.extractionMethod).indexOf('text-layer') === 0) ||
+              (!page.ocr && page.extractionMethod !== 'image-ocr')))) result.textLayerPages++;
+        // "Empty" means no safe searchable text, not merely an empty/noisy OCR field.
+        if (!text.trim()) result.emptyPages++;
         if (page && page.ocr) result.ocrPages++;
         if (page && page.edited) result.editedPages++;
         if (page && page.ocrSkipped) { result.skippedOcrPages++; countedSkippedPages++; }
         if (page && page.previewOmitted) result.previewOmittedPages++;
-        if (isLowConfidenceOcrPage(page)) result.lowConfidenceOcrPages++;
+        if (isLowConfidenceOcrPage(page)) {
+          result.lowConfidenceOcrPages++;
+          if (nativeText.trim()) result.nativeTextFallbackPages++;
+          else result.excludedLowConfidenceOcrPages++;
+        }
         if (isUsablePage(page)) result.searchablePages++;
       });
       if (doc && doc.extraction && Number.isFinite(Number(doc.extraction.skippedOcrPages))) {

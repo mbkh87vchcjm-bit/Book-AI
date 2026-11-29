@@ -272,4 +272,6 @@ test('mixed PDF pages with weak OCR answer from their native text layer, not OCR
   assert.equal(result.origin,'source');
   assert.match(result.text,/DNS translates domain names into IP addresses/);
   assert.doesNotMatch(result.text,/DNS names domains to IP/);
+  assert.match(result.text,/استُخدمت طبقة النص الأصلية في 1 صفحة منخفضة الثقة/);
+  assert.doesNotMatch(result.text,/استُبعدت 1 صفحة OCR منخفضة/);
 });

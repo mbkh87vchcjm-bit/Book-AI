@@ -283,7 +283,12 @@
         content += '<img class="ocr-preview" src="' + esc(page.preview) + '" alt="صورة الصفحة المصوّرة">';
       else if (page.previewOmitted) content += '<p class="excerpt-note">لم تُحفظ معاينة هذه الصفحة بسبب حد التخزين المحلي. النص المستخرج متاح للمراجعة، لكن المقارنة البصرية تتطلب إعادة استيراد المصدر.</p>';
     }
-    content += '<div class="excerpt-text" dir="auto">' + esc(page.text || 'لا يوجد نص قابل للاستخراج في هذه الصفحة.') + '</div><div class="excerpt-note">هذه نسخة نصية محلية وقد يختلف ترتيبها عن الملف الأصلي.</div>';
+    var visiblePageText = page.text || 'لا يوجد نص قابل للاستخراج في هذه الصفحة.';
+    if (SourceQuality && SourceQuality.isLowConfidenceOcrPage(page) && String(page.textLayerText || '').trim()) {
+      content += '<p class="excerpt-note">انخفض قبول OCR؛ البحث يعتمد هنا على طبقة النص الأصلية المضمنة في PDF، ولذلك نعرض النص الأصلي المستخرج بدل نص OCR غير الموثوق.</p>';
+      visiblePageText = page.textLayerText;
+    }
+    content += '<div class="excerpt-text" dir="auto">' + esc(visiblePageText) + '</div><div class="excerpt-note">هذه نسخة نصية محلية وقد يختلف ترتيبها عن الملف الأصلي.</div>';
     content += '<div class="model-actions"><button class="button-secondary" id="edit-page">تصحيح نص الصفحة</button>';
     if (doc.type === 'pdf' && doc.pages.length > 1) content += '<button class="button-secondary" id="prev-page">الصفحة السابقة</button><button class="button-secondary" id="next-page">الصفحة التالية</button>';
     content += '</div>';

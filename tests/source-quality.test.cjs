@@ -64,3 +64,21 @@ test('weak OCR keeps the original PDF text layer as a safe fallback', () => {
   assert.equal(Quality.searchableText(noLayer),'');
   assert.equal(Quality.isUsablePage(noLayer),false);
 });
+
+
+test('coverage distinguishes native text fallback from excluded low-confidence OCR and empty pages', () => {
+  const summary = Quality.summarizeDocuments([{
+    name:'Mixed.pdf', type:'pdf', totalPages:2, pages:[
+      {page:1, text:'noisy OCR fragment', textLayerText:'Original selectable PDF text.', ocr:true,
+        extractionMethod:'text-layer+ocr', ocrStats:{recognitionRate:0.2}},
+      {page:2, text:'unusable OCR', ocr:true, extractionMethod:'image-ocr',
+        ocrStats:{recognitionRate:0.15}}
+    ]
+  }]);
+  assert.equal(summary.lowConfidenceOcrPages,2);
+  assert.equal(summary.nativeTextFallbackPages,1);
+  assert.equal(summary.excludedLowConfidenceOcrPages,1);
+  assert.equal(summary.searchablePages,1);
+  assert.equal(summary.emptyPages,1);
+  assert.equal(summary.textLayerPages,1);
+});
