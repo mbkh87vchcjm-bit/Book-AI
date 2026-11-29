@@ -1,14 +1,19 @@
 /* Local, deterministic retrieval helpers. Standard BM25 & Cross-Language Lexicon Expansion. */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./mlke-lexicon.js'));
-  else root.MidadEngine = factory(root.MlkeLexicon);
-}(typeof globalThis !== 'undefined' ? globalThis : this, function (LexiconClass) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./mlke-lexicon.js'), require('./source-quality.js'));
+  else root.MidadEngine = factory(root.MlkeLexicon, root.MidadSourceQuality);
+}(typeof globalThis !== 'undefined' ? globalThis : this, function (LexiconClass, SourceQuality) {
   'use strict';
 
   // Minimum confidence for the v2 local semantic signal to enter RRF.
   var SEMANTIC_MIN_SCORE = 0.74;
 
   var STOP = new Set(('from in on at by with for of to is are was were a an the and or as it its be what who how why when where explain tell me about this that those these please give my your based document documents source sources file files من في على عن إلى الى ما ماذا لماذا هل هذا هذه ذلك تلك هو هي هم أنا انت ان كان كانت يكون تكون كيف كم متى أين اين مع دون او و ثم قد لقد عند حتى كل بين بعد قبل الذي التي الذين والتي وهو وهي بأن لان أن إن بعض هناك يوجد وجود حسب حول لي ليش اي أي فقط شرح اشرح اريد أريد أعطني اعطني سؤال التالي التاليه التالية يلي لدي عندي').split(/\s+/));
+
+  // Filter common colloquial wrappers and low-specificity words that otherwise
+  // create BM25 matches from a single accidental overlap (e.g. "حالة الطقس" vs
+  // "حالة الجمود", or "next football match" vs "next hop").
+  ['ايش', 'وش', 'وشو', 'الخدمه', 'خدمه', 'المسؤول', 'حاله', 'next'].forEach(function (term) { STOP.add(term); });
 
   var getLexicon = function () {
     if (LexiconClass) {
@@ -202,7 +207,8 @@
     overlap = overlap === undefined ? 110 : Math.max(0, Number(overlap) || 0);
     var out = [];
     (doc.pages || []).forEach(function (page) {
-      var source = String(page.text || '');
+      if (SourceQuality && !SourceQuality.isUsablePage(page)) return;
+      var source = SourceQuality ? SourceQuality.searchableText(page) : String(page.text || '');
       if (!source.trim()) return;
       var units = [], lines = source.split(/\n/), offset = 0, paragraphStart = -1, paragraphEnd = -1;
       function pushParagraph() {
@@ -270,7 +276,7 @@
         if (!piece) return;
         out.push({docId: doc.id, docName: doc.name, page: page.page, type: doc.type,
           text: piece, offset: start, endOffset: end, structure: segment.kind,
-          ocr: !!page.ocr});
+          ocr: !!page.ocr, ocrStats: page.ocrStats || null, edited: page.edited === true});
       }
       segments.forEach(function (segment) {
         if (!pending) { pending = segment; return; }
@@ -391,11 +397,16 @@
   }
 
   function search(documents, query, limit, priorQuery, learningStore, semanticModel) {
+    documents = Array.isArray(documents) ? documents : [];
     limit = Math.max(1, Math.min(120, Number(limit) || 3));
     var all = [];
-    (documents || []).forEach(function (doc) { all = all.concat(chunksForDocument(doc)); });
+    documents.forEach(function (doc) { all = all.concat(chunksForDocument(doc)); });
     var emptyStats = {bm25: 0, character: 0, phrase: 0, semantic: 0};
-    if (!all.length) return {references: [], overview: false, queryWords: [], retrievalStats: emptyStats};
+    var corpusStats = SourceQuality && SourceQuality.summarizeDocuments
+      ? SourceQuality.summarizeDocuments(documents)
+      : {documents: documents.length, totalPages: 0, storedPages: 0, searchablePages: 0, totalCharacters: 0, indexedCoverage: 0, lowConfidenceOcrPages: 0};
+    corpusStats.totalChunks = all.length;
+    if (!all.length) return {references: [], overview: false, queryWords: [], retrievalStats: emptyStats, corpusStats: corpusStats};
 
     var rawTerms = words(query);
     if (!rawTerms.length && priorQuery) rawTerms = words(priorQuery);
@@ -413,9 +424,9 @@
         var chosenIndex = sampleCount <= 1 ? 0 : Math.round(pageIndex * (pages.length - 1) / (sampleCount - 1));
         samples.push(pages[chosenIndex]);
       }
-      return {references: samples, overview: true, queryWords: rawTerms, retrievalStats: emptyStats};
+      return {references: samples, overview: true, queryWords: rawTerms, retrievalStats: emptyStats, corpusStats: corpusStats};
     }
-    if (!rawTerms.length) return {references: [], overview: false, queryWords: rawTerms, retrievalStats: emptyStats};
+    if (!rawTerms.length) return {references: [], overview: false, queryWords: rawTerms, retrievalStats: emptyStats, corpusStats: corpusStats};
 
     var normalizedQuery = normalize(query);
     var termWeights = Object.create(null);
@@ -474,7 +485,9 @@
     var charQuery = phraseTerms(query).join(' ') || query;
     var characterScores = characterTfidfScores(charQuery, all);
     var maxCharacterScore = characterScores.reduce(function (max, score) { return Math.max(max, score); }, 0);
-    var characterCutoff = Math.max(0.18, maxCharacterScore * 0.28);
+    // Character similarity is tolerant of typos, but weak n-gram overlap alone
+    // must not admit unrelated pages (false positives on short/out-of-domain queries).
+    var characterCutoff = Math.max(0.28, maxCharacterScore * 0.35);
     var character = characterScores.map(function (score, index) {
       return {index: index, score: score, signal: 'character'};
     }).filter(function (item) {
@@ -544,7 +557,8 @@
         return String(all[item.index].docId) + ':' + String(all[item.index].page);
       }),
       retrievalStats: {bm25: bm25.length, character: character.length, phrase: phrase.length, semantic: semantic.length},
-      retrievalDiagnostics: diagnostics
+      retrievalDiagnostics: diagnostics,
+      corpusStats: corpusStats
     };
   }
 

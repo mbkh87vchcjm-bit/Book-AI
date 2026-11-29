@@ -60,10 +60,10 @@ async function finish(scope, label) {
   assert.deepEqual(scope.errors, [], `${label}: browser errors`);
   await scope.browser.close(); openBrowsers.delete(scope.browser); console.log(`${label}: PASS`);
 }
-async function upload(page, source, name) {
+async function upload(page, source, name, timeout = 60000) {
   const input = typeof source === 'string' ? fixture(source) : {name, mimeType: 'application/pdf', buffer: source};
   await page.locator('#file-input').setInputFiles(input);
-  await page.waitForFunction(() => document.querySelector('#stop-btn').hidden, null, {timeout: 60000});
+  await page.waitForFunction(() => document.querySelector('#stop-btn').hidden, null, {timeout});
 }
 async function closeImportNotice(page) {
   if (await page.locator('#import-ok').count()) {
@@ -95,6 +95,70 @@ function imagePdf(images) {
     `trailer\n<< /Size ${offsets.length} /Root 1 0 R >>`, `startxref\n${position}\n%%EOF\n`].join('\n');
   chunks.push(str(xref)); return Buffer.concat(chunks);
 }
+
+
+function mixedImageTextPdf(jpeg, nativeText) {
+  const escapePdf = value => String(value).replace(/([\\()])/g, '\\$1');
+  const content = Buffer.from('q\n600 0 0 800 0 0 cm\n/Im0 Do\nQ\nBT /F1 10 Tf 20 760 Td (' + escapePdf(nativeText) + ') Tj ET\n', 'ascii');
+  const objects = new Map();
+  objects.set(1, Buffer.from('<< /Type /Catalog /Pages 2 0 R >>', 'ascii'));
+  objects.set(2, Buffer.from('<< /Type /Pages /Count 1 /Kids [3 0 R] >>', 'ascii'));
+  objects.set(3, Buffer.from('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 800] /Resources << /XObject << /Im0 5 0 R >> /Font << /F1 6 0 R >> >> /Contents 4 0 R >>', 'ascii'));
+  objects.set(4, Buffer.concat([Buffer.from('<< /Length ' + content.length + ' >>\nstream\n', 'ascii'), content, Buffer.from('endstream', 'ascii')]));
+  objects.set(5, Buffer.concat([Buffer.from('<< /Type /XObject /Subtype /Image /Width 1200 /Height 1600 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>\nstream\n', 'ascii'), jpeg, Buffer.from('\nendstream', 'ascii')]));
+  objects.set(6, Buffer.from('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>', 'ascii'));
+  const chunks = [Buffer.from('%PDF-1.4\n', 'ascii')], offsets = [0];
+  let position = chunks[0].length;
+  for (let id = 1; id <= 6; id += 1) {
+    const object = Buffer.concat([Buffer.from(id + ' 0 obj\n', 'ascii'), objects.get(id), Buffer.from('\nendobj\n', 'ascii')]);
+    offsets[id] = position; chunks.push(object); position += object.length;
+  }
+  const xref = ['xref', '0 7', '0000000000 65535 f ',
+    ...offsets.slice(1).map(offset => String(offset).padStart(10, '0') + ' 00000 n '),
+    'trailer\n<< /Size 7 /Root 1 0 R >>', 'startxref\n' + position + '\n%%EOF\n'].join('\n');
+  chunks.push(Buffer.from(xref, 'ascii'));
+  return Buffer.concat(chunks);
+}
+
+function textPdf(pageCount) {
+  const objects = new Map();
+  const pageIds = Array.from({length: pageCount}, (_, index) => 5 + index);
+  const content = Buffer.from('BT /F1 12 Tf 20 20 Td (X) Tj ET', 'ascii');
+  objects.set(1, Buffer.from('<< /Type /Catalog /Pages 2 0 R >>', 'ascii'));
+  objects.set(2, Buffer.from('<< /Type /Pages /Count ' + pageCount + ' /Kids [' +
+    pageIds.map(id => id + ' 0 R').join(' ') + '] >>', 'ascii'));
+  objects.set(3, Buffer.from('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>', 'ascii'));
+  objects.set(4, Buffer.concat([
+    Buffer.from('<< /Length ' + content.length + ' >>\nstream\n', 'ascii'),
+    content, Buffer.from('\nendstream', 'ascii')
+  ]));
+  pageIds.forEach(id => objects.set(id, Buffer.from(
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>',
+    'ascii')));
+  const chunks = [Buffer.from('%PDF-1.4\n', 'ascii')], offsets = [0];
+  let position = chunks[0].length;
+  for (let id = 1; id <= pageCount + 4; id += 1) {
+    const object = Buffer.concat([
+      Buffer.from(id + ' 0 obj\n', 'ascii'),
+      objects.get(id),
+      Buffer.from('\nendobj\n', 'ascii')
+    ]);
+    offsets[id] = position;
+    chunks.push(object);
+    position += object.length;
+  }
+  const xref = [
+    'xref',
+    '0 ' + offsets.length,
+    '0000000000 65535 f ',
+    ...offsets.slice(1).map(offset => String(offset).padStart(10, '0') + ' 00000 n '),
+    'trailer\n<< /Size ' + offsets.length + ' /Root 1 0 R >>',
+    'startxref\n' + position + '\n%%EOF\n'
+  ].join('\n');
+  chunks.push(Buffer.from(xref, 'ascii'));
+  return Buffer.concat(chunks);
+}
+
 async function createScannedPdf(page) {
   const images = await page.evaluate(async () => {
     await document.fonts.load('48px OcrNaskh', 'الجاذبية');
@@ -109,10 +173,110 @@ async function createScannedPdf(page) {
   return imagePdf(images.map(x => Buffer.from(x, 'base64')));
 }
 
+
+
+async function createMixedRasterImage(page) {
+  const encoded = await page.evaluate(async () => {
+    await document.fonts.load('48px OcrNaskh', 'الطاقة هي القدرة على بذل شغل');
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200; canvas.height = 1600;
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#faf9f4'; context.fillRect(0, 0, canvas.width, canvas.height);
+    context.font = '48px OcrNaskh'; context.direction = 'rtl';
+    context.textAlign = 'right'; context.fillStyle = '#171717';
+    context.fillText('الطاقة هي القدرة على بذل شغل', 1120, 210);
+    return canvas.toDataURL('image/jpeg', .86).split(',')[1];
+  });
+  return Buffer.from(encoded, 'base64');
+}
+
+async function createStandaloneImage(page) {
+  const encoded = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200; canvas.height = 900;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#111'; ctx.direction = 'rtl'; ctx.textAlign = 'right';
+    ctx.font = '64px OcrNaskh';
+    ctx.fillText('التحليل الأمني للمراجع', 1120, 220);
+    ctx.font = '42px OcrNaskh';
+    ctx.fillText('يجب مراجعة النص مع الصورة الأصلية', 1120, 310);
+    return canvas.toDataURL('image/png').split(',')[1];
+  });
+  return Buffer.from(encoded, 'base64');
+}
+
 (async () => {
   const localServer = await server();
   const url = `http://127.0.0.1:${localServer.address().port}/`;
   try {
+    {
+      const scope = await browserPage(url), page = scope.page;
+      const image = await createMixedRasterImage(page);
+      const nativeText = 'Native searchable text layer must not prevent raster OCR detection. '.repeat(18);
+      await upload(page, mixedImageTextPdf(image, nativeText), 'mixed-text-and-image.pdf');
+      await closeImportNotice(page);
+      const result = await page.evaluate(() => {
+        const state = JSON.parse(localStorage.getItem('midad-state-v1'));
+        const session = state.sessions.find(item => item.id === state.activeId);
+        const record = session.documents[session.documents.length - 1];
+        const firstPage = record.pages[0];
+        return {
+          imagePages: record.extraction.imagePages,
+          textLayerPages: record.extraction.textLayerPages,
+          ocrAttemptedPages: record.extraction.ocrAttemptedPages,
+          extractionMethod: firstPage.extractionMethod,
+          nativeTextLayer: firstPage.textLayerText || ''
+        };
+      });
+      assert.equal(result.imagePages, 1);
+      assert.equal(result.textLayerPages, 1);
+      assert.equal(result.ocrAttemptedPages, 1);
+      assert.equal(result.extractionMethod, 'text-layer+ocr');
+      assert.match(result.nativeTextLayer, /Native searchable text layer/);
+      await finish(scope, 'Mixed PDF text-layer plus raster-image OCR detection');
+    }
+    {
+      const scope = await browserPage(url), page = scope.page;
+      await upload(page, textPdf(1001), '1001-page-reference.pdf', 180000);
+      await closeImportNotice(page);
+      const result = await page.evaluate(() => {
+        const state = JSON.parse(localStorage.getItem('midad-state-v1'));
+        const session = state.sessions.find(item => item.id === state.activeId);
+        const record = session.documents[session.documents.length - 1];
+        return {
+          totalPages: record.extraction.totalPages,
+          processedPages: record.extraction.processedPages,
+          pageLimitReached: record.extraction.pageLimitReached,
+          textLimitReached: record.extraction.textLimitReached
+        };
+      });
+      assert.equal(result.totalPages, 1001);
+      assert.equal(result.processedPages, 1000);
+      assert.equal(result.pageLimitReached, true);
+      assert.equal(result.textLimitReached, false);
+      await finish(scope, 'PDF.js 1000-page text extraction limit');
+    }
+    {
+      const scope = await browserPage(url), page = scope.page;
+      const image = await createStandaloneImage(page);
+      await page.locator('#file-input').setInputFiles({name:'standalone-reference.png',mimeType:'image/png',buffer:image});
+      await page.waitForFunction(() => document.querySelector('#stop-btn').hidden, null, {timeout:60000});
+      await closeImportNotice(page);
+      assert.equal(await page.locator('.source-item').count(),1);
+      assert.match(await page.locator('.source-item').innerText(),/صورة مفردة/);
+      await page.locator('#mobile-sources').click();
+      await page.locator('.source-item-copy').click();
+      assert.equal(await page.locator('.ocr-preview').count(),1);
+      await page.locator('#edit-page').click();
+      await page.locator('#page-edit').fill('التحليل الأمني للمراجع يتطلب مقارنة النص بالصورة الأصلية.');
+      await page.locator('#edit-save').click();
+      assert.match(await page.locator('.excerpt-text').innerText(),/التحليل الأمني للمراجع/);
+      const stateBytes = await page.evaluate(() => new Blob([localStorage.getItem('midad-state-v1') || '']).size);
+      assert.ok(stateBytes < 5 * 1024 * 1024, 'image previews must stay within browser storage quota');
+      await finish(scope,'Standalone image import, local OCR preview and manual text correction');
+    }
+
     for (const [label, address] of [['HTTP', url], ['file URL', pathToFileURL(path.join(web, 'index.html')).href]]) {
       const scope = await browserPage(address), page = scope.page;
       await upload(page, 'physics.pdf');
@@ -319,8 +483,16 @@ async function createScannedPdf(page) {
       await page.locator('#allow-math').locator('..').click(); await page.locator('#ocr-enabled').locator('..').click(); await page.locator('#save-settings').click();
       await ask(page, 'احسب 12 × 5'); assert.match(await page.locator('.message.assistant').last().innerText(), /لم أجد/);
       await upload(page, 'scanned.pdf'); assert.match(await closeImportNotice(page), /فعّل قراءة الصور/);
-      assert.equal(await page.locator('.source-item').count(), 0);
-      await finish(scope, 'Local calculation and enforceable strict, calculation and OCR controls');
+      assert.equal(await page.locator('.source-item').count(), 1);
+      await page.locator('#mobile-sources').click();
+      await page.locator('.source-item-copy').click();
+      assert.equal(await page.locator('.ocr-preview').count(), 1);
+      assert.match(await page.locator('.modal').innerText(), /لم تتم محاولة OCR/);
+      await page.locator('#edit-page').click();
+      await page.locator('#page-edit').fill('نص يدوي بعد مراجعة صورة الصفحة.');
+      await page.locator('#edit-save').click();
+      assert.match(await page.locator('.excerpt-text').innerText(), /نص يدوي بعد مراجعة صورة الصفحة/);
+      await finish(scope, 'Local calculation, OCR settings and retaining skipped image pages for manual review');
     }
 
     {
