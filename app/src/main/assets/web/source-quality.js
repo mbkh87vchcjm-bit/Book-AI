@@ -44,6 +44,16 @@
     return String(page.text || '').trim();
   }
 
+  function ocrDisposition(page) {
+    const lowConfidence = isLowConfidenceOcrPage(page);
+    const nativeTextFallback = lowConfidence && !!String(page && page.textLayerText || '').trim();
+    return {
+      lowConfidence,
+      nativeTextFallback,
+      excluded: lowConfidence && !nativeTextFallback
+    };
+  }
+
   function containsUncertainOcrMarker(text) {
     return /□/.test(String(text || ''));
   }
@@ -90,10 +100,11 @@
         if (page && page.edited) result.editedPages++;
         if (page && page.ocrSkipped) { result.skippedOcrPages++; countedSkippedPages++; }
         if (page && page.previewOmitted) result.previewOmittedPages++;
-        if (isLowConfidenceOcrPage(page)) {
+        const disposition = ocrDisposition(page);
+        if (disposition.lowConfidence) {
           result.lowConfidenceOcrPages++;
-          if (nativeText.trim()) result.nativeTextFallbackPages++;
-          else result.excludedLowConfidenceOcrPages++;
+          if (disposition.nativeTextFallback) result.nativeTextFallbackPages++;
+          if (disposition.excluded) result.excludedLowConfidenceOcrPages++;
         }
         if (isUsablePage(page)) result.searchablePages++;
       });
@@ -111,6 +122,7 @@
     normalizeLine,
     mergeTextLayers,
     isLowConfidenceOcrPage,
+    ocrDisposition,
     searchableText,
     containsUncertainOcrMarker,
     isUsablePage,

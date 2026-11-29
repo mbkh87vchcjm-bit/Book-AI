@@ -601,7 +601,7 @@
     }
     var totalPages = pdfDoc.numPages, pages = [], count = Math.min(totalPages, MAX_PAGES), totalChars = 0;
     var maxOcrPages = selectedOcrPageLimit();
-    var empty = 0, truncated = false, ocrCount = 0, skipped = 0, ocrFailed = 0, uncertain = 0, recognized = 0, lowRecognitionPages = 0, limited = 0, textLayerPages = 0, imagePages = 0, previewOmittedPages = 0;
+    var empty = 0, truncated = false, ocrCount = 0, skipped = 0, ocrFailed = 0, uncertain = 0, recognized = 0, lowRecognitionPages = 0, nativeTextFallbackPages = 0, excludedLowRecognitionPages = 0, limited = 0, textLayerPages = 0, imagePages = 0, previewOmittedPages = 0;
     try {
       for (var i = 1; i <= count; i++) {
         if (cancelProcessing) throw new Error('أُوقفت القراءة؛ لم يُحفظ الملف الحالي.');
@@ -642,7 +642,16 @@
                 pageData.text = SourceQuality ? SourceQuality.mergeTextLayers(pageText, found.text) : [pageText, found.text].filter(Boolean).join('\n');
                 recognized += Number(found.recognized) || 0; uncertain += Number(found.uncertain) || 0;
                 pageData.ocrStats = {recognized: found.recognized, uncertain: found.uncertain, total: found.totalWords, recognitionRate: found.recognitionRate};
-                if (found.totalWords >= 5 && found.recognitionRate < 0.55) lowRecognitionPages++;
+                var disposition = SourceQuality ? SourceQuality.ocrDisposition(pageData) : {
+                  lowConfidence: Number(found.recognitionRate) < 0.55,
+                  nativeTextFallback: !!pageText.trim(),
+                  excluded: Number(found.recognitionRate) < 0.55 && !pageText.trim()
+                };
+                if (disposition.lowConfidence) {
+                  lowRecognitionPages++;
+                  if (disposition.nativeTextFallback) nativeTextFallbackPages++;
+                  if (disposition.excluded) excludedLowRecognitionPages++;
+                }
                 if (found.truncated) limited++;
               } catch (err) {
                 if (cancelProcessing) throw err;
@@ -667,14 +676,15 @@
     if (ocrCount) warnings.push('حاولت قراءة ' + fmt(ocrCount) + ' صفحة مصوّرة. قراءة OCR تجريبية وليست ضمانًا لصحة الكلمات؛ راجع صورة الصفحة والنص.');
     if (previewOmittedPages) warnings.push('لم تُحفظ معاينة صور ' + fmt(previewOmittedPages) + ' صفحة بسبب مساحة تخزين المعاينات؛ قد لا تتاح مراجعتها بصريًا داخل الدفتر.');
     if (uncertain) warnings.push('الرمز □ يمثل كلمات لم تُعرف بثقة (' + fmt(uncertain) + ').');
-    if (lowRecognitionPages) warnings.push('صفحات OCR منخفضة القبول المعجمي (' + fmt(lowRecognitionPages) + ') استُبعدت من البحث حتى تصحيحها يدويًا.');
+    if (nativeTextFallbackPages) warnings.push('في ' + fmt(nativeTextFallbackPages) + ' صفحة منخفضة الثقة، استُخدمت طبقة النص الأصلية في PDF بدل الاعتماد على OCR.');
+    if (excludedLowRecognitionPages) warnings.push('استُبعدت ' + fmt(excludedLowRecognitionPages) + ' صفحة OCR منخفضة القبول من البحث لعدم توفر طبقة نص أصلية؛ راجعها وصححها يدويًا.');
     if (empty) warnings.push(fmt(empty) + ' صفحة بلا نص مستخرج قابل للبحث؛ احتفظنا بمعاينتها إن كانت مصورة.');
     if (ocrFailed) warnings.push('تعذّرت القراءة الآلية في ' + fmt(ocrFailed) + ' صفحة؛ افتح صورة الصفحة وأدخل النص يدويًا.');
     if (limited) warnings.push('وصل OCR إلى حد ٣٥٠ كلمة في ' + fmt(limited) + ' صفحة.');
     if (state.settings.ocrEnabled === false) warnings.push('فعّل قراءة الصور من الإعدادات إذا كنت تريد محاولة OCR للصفحات المصوّرة.');
     if (skipped) warnings.push('لم تتم محاولة OCR في ' + fmt(skipped) + ' صفحة بسبب الإعداد أو حد ' + fmt(maxOcrPages) + ' صفحة لكل ملف؛ بقيت معاينات الصفحات للمراجعة اليدوية.');
     if (totalPages > MAX_PAGES || truncated) warnings.push('لم تُعالج كل الصفحات؛ عولجت ' + fmt(pages.length) + ' صفحة من ' + fmt(totalPages) + ' بسبب حدود الصفحات أو النص.');
-    var extraction = {totalPages: totalPages, processedPages: pages.length, textLayerPages: textLayerPages, imagePages: imagePages, ocrAttemptedPages: ocrCount, skippedOcrPages: skipped, ocrFailedPages: ocrFailed, lowConfidenceOcrPages: lowRecognitionPages, previewOmittedPages: previewOmittedPages, emptyPages: empty, recognizedWords: recognized, uncertainWords: uncertain, ocrPageLimit: maxOcrPages, pageLimitReached: totalPages > MAX_PAGES, textLimitReached: truncated, warnings: warnings};
+    var extraction = {totalPages: totalPages, processedPages: pages.length, textLayerPages: textLayerPages, imagePages: imagePages, ocrAttemptedPages: ocrCount, skippedOcrPages: skipped, ocrFailedPages: ocrFailed, lowConfidenceOcrPages: lowRecognitionPages, nativeTextFallbackPages: nativeTextFallbackPages, excludedLowConfidenceOcrPages: excludedLowRecognitionPages, previewOmittedPages: previewOmittedPages, emptyPages: empty, recognizedWords: recognized, uncertainWords: uncertain, ocrPageLimit: maxOcrPages, pageLimitReached: totalPages > MAX_PAGES, textLimitReached: truncated, warnings: warnings};
     return {doc: {id: uid(), name: file.name, type: 'pdf', pages: pages, totalPages: totalPages, extraction: extraction}, warning: warnings.join(' ')};
   }
   async function importFiles(fileList) {

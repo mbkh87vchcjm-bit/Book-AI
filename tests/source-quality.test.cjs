@@ -82,3 +82,21 @@ test('coverage distinguishes native text fallback from excluded low-confidence O
   assert.equal(summary.emptyPages,1);
   assert.equal(summary.textLayerPages,1);
 });
+
+
+test('OCR disposition distinguishes native PDF fallback from an excluded OCR-only page', () => {
+  const fallback = {
+    text:'noisy OCR', textLayerText:'Selectable PDF text', ocr:true,
+    ocrStats:{recognitionRate:0.2}
+  };
+  const excluded = {
+    text:'noisy OCR', ocr:true,
+    ocrStats:{recognitionRate:0.2}
+  };
+  assert.deepEqual(Quality.ocrDisposition(fallback), {
+    lowConfidence:true, nativeTextFallback:true, excluded:false
+  });
+  assert.deepEqual(Quality.ocrDisposition(excluded), {
+    lowConfidence:true, nativeTextFallback:false, excluded:true
+  });
+});
