@@ -319,3 +319,11 @@ test('low OCR confidence on a mixed page uses the native PDF text layer and drop
   assert.equal(result.corpusStats.searchablePages,1);
   assert.equal(result.corpusStats.lowConfidenceOcrPages,1);
 });
+
+
+test('filters ambiguous generic words before BM25 ranking', () => {
+  assert.ok(!E.words('ما حالة الطقس ودرجات الحرارة غدًا؟').includes('حاله'));
+  assert.ok(!E.words('What is the next football match schedule?').includes('next'));
+  assert.deepEqual(E.search([reference], 'ما حالة الطقس ودرجات الحرارة غدًا؟').references, []);
+  assert.deepEqual(E.search([reference], 'What is the next football match schedule?').references, []);
+});

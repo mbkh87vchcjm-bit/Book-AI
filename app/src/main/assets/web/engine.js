@@ -10,8 +10,10 @@
 
   var STOP = new Set(('from in on at by with for of to is are was were a an the and or as it its be what who how why when where explain tell me about this that those these please give my your based document documents source sources file files من في على عن إلى الى ما ماذا لماذا هل هذا هذه ذلك تلك هو هي هم أنا انت ان كان كانت يكون تكون كيف كم متى أين اين مع دون او و ثم قد لقد عند حتى كل بين بعد قبل الذي التي الذين والتي وهو وهي بأن لان أن إن بعض هناك يوجد وجود حسب حول لي ليش اي أي فقط شرح اشرح اريد أريد أعطني اعطني سؤال التالي التاليه التالية يلي لدي عندي').split(/\s+/));
 
-  // Filter common colloquial question wrappers before lexical ranking.
-  ['ايش', 'وش', 'وشو', 'الخدمه', 'خدمه', 'المسؤول'].forEach(function (term) { STOP.add(term); });
+  // Filter common colloquial wrappers and low-specificity words that otherwise
+  // create BM25 matches from a single accidental overlap (e.g. "حالة الطقس" vs
+  // "حالة الجمود", or "next football match" vs "next hop").
+  ['ايش', 'وش', 'وشو', 'الخدمه', 'خدمه', 'المسؤول', 'حاله', 'next'].forEach(function (term) { STOP.add(term); });
 
   var getLexicon = function () {
     if (LexiconClass) {
