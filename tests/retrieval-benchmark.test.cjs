@@ -45,3 +45,14 @@ test('every benchmark result retains source page identifiers', () => {
     assert.ok(item.expected.length > 0);
   });
 });
+
+
+test('benchmark measures abstention on questions outside the reference domain', () => {
+  const report = runBenchmark();
+  assert.equal(report.noMatchCaseCount, benchmarkFixture.noMatchCases.length);
+  assert.ok(report.noMatchCases.every(item => item.abstained && item.ranked.length === 0),
+    'The retriever returned pages for an unrelated query: ' +
+      JSON.stringify(report.noMatchCases.filter(item => !item.abstained)));
+  assert.equal(report.aggregate.noMatchAccuracy, 1);
+  assert.equal(report.thresholds.noMatchAccuracy, 1);
+});
