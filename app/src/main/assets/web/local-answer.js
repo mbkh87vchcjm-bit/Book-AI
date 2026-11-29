@@ -615,14 +615,20 @@
           references: []
         };
       }
-      var tbl = '<div class="table-container"><table>' +
-        '<thead><tr><th>المصطلح</th><th>التعريف / العلاقة</th><th>النص الأصلي</th><th>المرجع</th><th>الصفحة</th></tr></thead><tbody>';
+      function tableCell(value) {
+        return String(value == null ? '' : value).replace(/\r?\n/g, ' ').replace(/\|/g, '\\|').trim();
+      }
+      var tableRows = [
+        '| المصطلح | التعريف / العلاقة | النص الأصلي | المرجع | الصفحة |',
+        '| --- | --- | --- | --- | --- |'
+      ];
       terms.forEach(function (t) {
-        tbl += '<tr><td><strong>' + t.term + '</strong></td><td>' + t.definition + '</td><td>' + t.sourceText + '</td><td>' + t.docName + '</td><td>' + (t.page || '1') + '</td></tr>';
-      });
-      tbl += '</tbody></table></div>';
-      return {
-        text: 'قائمة المصطلحات التقنية المستخرجة من مراجعك:\n\n' + tbl,
+        tableRows.push('| ' + [
+          tableCell(t.term), tableCell(t.definition), tableCell(t.sourceText),
+          tableCell(t.docName), tableCell(t.page || '1')
+        ].join(' | ') + ' |');
+      });      return {
+        text: 'قائمة المصطلحات التقنية المستخرجة من مراجعك:\n\n' + tableRows.join('\n'),
         origin: 'source',
         references: terms.map(function (t) {
           var source = sourcePageByKey.get(String(t.docId) + ':' + String(t.page));
