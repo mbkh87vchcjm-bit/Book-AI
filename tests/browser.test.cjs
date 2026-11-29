@@ -60,10 +60,10 @@ async function finish(scope, label) {
   assert.deepEqual(scope.errors, [], `${label}: browser errors`);
   await scope.browser.close(); openBrowsers.delete(scope.browser); console.log(`${label}: PASS`);
 }
-async function upload(page, source, name) {
+async function upload(page, source, name, timeout = 60000) {
   const input = typeof source === 'string' ? fixture(source) : {name, mimeType: 'application/pdf', buffer: source};
   await page.locator('#file-input').setInputFiles(input);
-  await page.waitForFunction(() => document.querySelector('#stop-btn').hidden, null, {timeout: 60000});
+  await page.waitForFunction(() => document.querySelector('#stop-btn').hidden, null, {timeout});
 }
 async function closeImportNotice(page) {
   if (await page.locator('#import-ok').count()) {
@@ -95,6 +95,46 @@ function imagePdf(images) {
     `trailer\n<< /Size ${offsets.length} /Root 1 0 R >>`, `startxref\n${position}\n%%EOF\n`].join('\n');
   chunks.push(str(xref)); return Buffer.concat(chunks);
 }
+
+function textPdf(pageCount) {
+  const objects = new Map();
+  const pageIds = Array.from({length: pageCount}, (_, index) => 5 + index);
+  const content = Buffer.from('BT /F1 12 Tf 20 20 Td (X) Tj ET', 'ascii');
+  objects.set(1, Buffer.from('<< /Type /Catalog /Pages 2 0 R >>', 'ascii'));
+  objects.set(2, Buffer.from('<< /Type /Pages /Count ' + pageCount + ' /Kids [' +
+    pageIds.map(id => id + ' 0 R').join(' ') + '] >>', 'ascii'));
+  objects.set(3, Buffer.from('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>', 'ascii'));
+  objects.set(4, Buffer.concat([
+    Buffer.from('<< /Length ' + content.length + ' >>\nstream\n', 'ascii'),
+    content, Buffer.from('\nendstream', 'ascii')
+  ]));
+  pageIds.forEach(id => objects.set(id, Buffer.from(
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>',
+    'ascii')));
+  const chunks = [Buffer.from('%PDF-1.4\n', 'ascii')], offsets = [0];
+  let position = chunks[0].length;
+  for (let id = 1; id <= pageCount + 4; id += 1) {
+    const object = Buffer.concat([
+      Buffer.from(id + ' 0 obj\n', 'ascii'),
+      objects.get(id),
+      Buffer.from('\nendobj\n', 'ascii')
+    ]);
+    offsets[id] = position;
+    chunks.push(object);
+    position += object.length;
+  }
+  const xref = [
+    'xref',
+    '0 ' + offsets.length,
+    '0000000000 65535 f ',
+    ...offsets.slice(1).map(offset => String(offset).padStart(10, '0') + ' 00000 n '),
+    'trailer\n<< /Size ' + offsets.length + ' /Root 1 0 R >>',
+    'startxref\n' + position + '\n%%EOF\n'
+  ].join('\n');
+  chunks.push(Buffer.from(xref, 'ascii'));
+  return Buffer.concat(chunks);
+}
+
 async function createScannedPdf(page) {
   const images = await page.evaluate(async () => {
     await document.fonts.load('48px OcrNaskh', 'الجاذبية');
@@ -130,6 +170,27 @@ async function createStandaloneImage(page) {
   const localServer = await server();
   const url = `http://127.0.0.1:${localServer.address().port}/`;
   try {
+    {
+      const scope = await browserPage(url), page = scope.page;
+      await upload(page, textPdf(1001), '1001-page-reference.pdf', 180000);
+      await closeImportNotice(page);
+      const result = await page.evaluate(() => {
+        const state = JSON.parse(localStorage.getItem('midad-state-v1'));
+        const session = state.sessions.find(item => item.id === state.activeId);
+        const record = session.documents[session.documents.length - 1];
+        return {
+          totalPages: record.extraction.totalPages,
+          processedPages: record.extraction.processedPages,
+          pageLimitReached: record.extraction.pageLimitReached,
+          textLimitReached: record.extraction.textLimitReached
+        };
+      });
+      assert.equal(result.totalPages, 1001);
+      assert.equal(result.processedPages, 1000);
+      assert.equal(result.pageLimitReached, true);
+      assert.equal(result.textLimitReached, false);
+      await finish(scope, 'PDF.js 1000-page text extraction limit');
+    }
     {
       const scope = await browserPage(url), page = scope.page;
       const image = await createStandaloneImage(page);
