@@ -53,6 +53,7 @@ module.exports = {
   }],
   cases: [
     { id: 'dns-ar', language: 'ar', query: 'ما وظيفة نظام أسماء النطاقات DNS؟', relevant: ['network-course:1'] },
+    { id: 'dns-paraphrase-ar', language: 'ar', query: 'ايش الخدمة التي تحول أسماء المواقع إلى عناوين IP؟', relevant: ['network-course:1'] },
     { id: 'dns-en', language: 'en', query: 'How does DNS map domain names to IP addresses?', relevant: ['network-course:1'] },
     { id: 'dhcp-ar', language: 'ar', query: 'ما المعلومات التي يوزعها DHCP تلقائيًا على الجهاز؟', relevant: ['network-course:2'] },
     { id: 'routing-ar', language: 'ar', query: 'كيف يختار الراوتر القفزة التالية من جدول التوجيه؟', relevant: ['network-course:3'] },
