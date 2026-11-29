@@ -173,3 +173,20 @@ test('unsupported definition predicates remain partial instead of receiving inve
   assert.equal(translated.status,'partial');
   assert.ok(translated.unknownWords.length>0);
 });
+
+
+test('natural Arabic paraphrase retrieves an English DNS passage without requiring the acronym', () => {
+  const question = 'ايش الخدمة التي تحول أسماء المواقع إلى عناوين IP؟';
+  const parsed = Query.parseQuery(question, new Lexicon());
+  assert.equal(parsed.intent, 'function');
+  assert.ok(parsed.entities.includes('DNS'), 'the paraphrased phrase should resolve to the DNS concept');
+
+  const docs = [{ id:'dns-paraphrase', name:'DNS reference.pdf', type:'pdf', pages:[
+    { page:1, text:'Introduction to Internet networking.' },
+    { page:6, text:'DNS translates domain names into IP addresses and helps users locate internet services.' }
+  ]}];
+  const result = Answer.answer({ documents:docs, question, mode:'strict' });
+  assert.equal(result.origin, 'source');
+  assert.ok(result.references.some(ref => ref.page === 6));
+  assert.match(result.text, /DNS translates domain names into IP addresses/);
+});
