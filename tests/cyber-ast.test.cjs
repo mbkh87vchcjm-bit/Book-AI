@@ -106,3 +106,18 @@ test('path scopes are case-insensitive on Windows and case-sensitive on POSIX', 
   assert.equal(Policy.pathDecision('SRC/Private/secret.ts', policy, 'win32').reason, 'path-excluded');
   assert.equal(Policy.pathDecision('SRC/Private/secret.ts', policy, 'linux').reason, 'within-scope');
 });
+
+
+test('AST duplicate suppression is scoped to the current file, not matching line numbers globally', async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'midad-ast-cross-file-dedupe-'));
+  t.after(() => fs.rm(root, {recursive: true, force: true}));
+  await fs.writeFile(path.join(root, 'a.js'), 'eval(userInput);', 'utf8');
+  await fs.writeFile(path.join(root, 'b.js'), "const source = 'eval(' + userInput;", 'utf8');
+  const report = await Scanner.scanProject({
+    root,
+    policy: Policy.createPolicy({analyzers: ['builtin', 'ast']})
+  });
+  assert.equal(report.ok, true);
+  assert.ok(report.findings.some((item) => item.id === 'AST-EVAL-001' && item.file === 'a.js'));
+  assert.ok(report.findings.some((item) => item.id === 'CYB-CODE-001' && item.file === 'b.js'));
+});

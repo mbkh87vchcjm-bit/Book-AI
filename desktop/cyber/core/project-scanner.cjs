@@ -268,7 +268,7 @@ async function scanProject(options) {
                 return;
               }
               if (!Policy.shouldReportSeverity(finding.severity, policy)) continue;
-              astCoverage.add(finding.id + ':' + finding.line);
+              astCoverage.add(relativePath + ':' + finding.id + ':' + finding.line);
               findings.push({
                 ...finding, analyzer: 'ast', file: relativePath,
                 evidence: null, evidenceHidden: true,
@@ -294,7 +294,7 @@ async function scanProject(options) {
           'CYB-XSS-001': 'AST-XSS-001'
         };
         const equivalentAstId = astEquivalentByTextRule[rule.id];
-        if (equivalentAstId && astCoverage.has(equivalentAstId + ':' + (index + 1))) continue;
+        if (equivalentAstId && astCoverage.has(relativePath + ':' + equivalentAstId + ':' + (index + 1))) continue;
         if (findings.length >= policy.limits.maxFindings) {
           stoppedReason = 'max-findings-exceeded';
           return;
