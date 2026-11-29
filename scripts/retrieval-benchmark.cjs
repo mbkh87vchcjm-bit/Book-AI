@@ -74,6 +74,15 @@ function runBenchmark(options) {
       language: testCase.language,
       query: testCase.query,
       ranked: rankedKeys,
+      evidence: (result.retrievalDiagnostics || []).map(item => ({
+        page: item.page,
+        fusedScore: item.fusedScore,
+        bm25Rank: item.bm25Rank,
+        characterRank: item.characterRank,
+        phraseRank: item.phraseRank,
+        semanticRank: item.semanticRank,
+        characterScore: item.characterScore
+      })),
       abstained: rankedKeys.length === 0,
       falsePositive: rankedKeys.length > 0
     };
@@ -134,7 +143,9 @@ function formatReport(report) {
     ' (' + report.noMatchCases.filter(item => item.abstained).length + '/' + report.noMatchCaseCount + ')'
   );
   report.noMatchCases.forEach(item => {
-    lines.push('  ' + item.id + ': ' + (item.abstained ? 'ABSTAIN' : 'FALSE POSITIVE -> ' + item.ranked.join(', ')));
+    lines.push('  ' + item.id + ': ' + (item.abstained
+      ? 'ABSTAIN'
+      : 'FALSE POSITIVE -> ' + item.ranked.join(', ') + ' | evidence=' + JSON.stringify(item.evidence)));
   });
   lines.push(report.passed ? 'Quality gates: PASS' : 'Quality gates: FAIL (' + report.failures.join(', ') + ')');
   return lines.join('\n');

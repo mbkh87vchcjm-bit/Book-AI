@@ -52,7 +52,7 @@ test('benchmark measures abstention on questions outside the reference domain', 
   assert.equal(report.noMatchCaseCount, benchmarkFixture.noMatchCases.length);
   assert.ok(report.noMatchCases.every(item => item.abstained && item.ranked.length === 0),
     'The retriever returned pages for an unrelated query: ' +
-      JSON.stringify(report.noMatchCases.filter(item => !item.abstained)));
+      JSON.stringify(report.noMatchCases.filter(item => !item.abstained), null, 2));
   assert.equal(report.aggregate.noMatchAccuracy, 1);
   assert.equal(report.thresholds.noMatchAccuracy, 1);
 });

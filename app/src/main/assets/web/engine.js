@@ -483,7 +483,9 @@
     var charQuery = phraseTerms(query).join(' ') || query;
     var characterScores = characterTfidfScores(charQuery, all);
     var maxCharacterScore = characterScores.reduce(function (max, score) { return Math.max(max, score); }, 0);
-    var characterCutoff = Math.max(0.18, maxCharacterScore * 0.28);
+    // Character similarity is tolerant of typos, but weak n-gram overlap alone
+    // must not admit unrelated pages (false positives on short/out-of-domain queries).
+    var characterCutoff = Math.max(0.28, maxCharacterScore * 0.35);
     var character = characterScores.map(function (score, index) {
       return {index: index, score: score, signal: 'character'};
     }).filter(function (item) {
