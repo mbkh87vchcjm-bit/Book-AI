@@ -20,7 +20,7 @@ This phase extends the Windows-first local defensive workspace. It does not alte
 - Connects only to http://127.0.0.1:11434.
 - Supports local model discovery through /api/tags and local question answering through /api/chat.
 - Requires the requested model to already be installed locally.
-- No remote URL configuration, cloud fallback, tool calling, or persistent chat history.
+- No remote URL configuration, cloud fallback, tool calling, or persistent chat history. The Windows process can retain a bounded four-message context in memory; it is not durable history and is cleared on explicit clear or process exit.
 - Requests and responses are size-limited and time-limited.
 - The system prompt instructs the model to identify incomplete records, distinguish evidence from assumptions, and remain within defensive research explanations.
 
@@ -63,4 +63,17 @@ This is expanded lexical retrieval with curated intent rules, not a vector embed
 
 Automated tests cover retrieval of representative Arabic/English questions, no-match behavior, ambiguous concepts such as Token, local model discovery, fixed loopback access, request limits, and IPC/UI wiring.
 
-These tests do not prove that a particular installed LLM will always answer correctly. Live answer quality must be measured on the actual workstation using the selected model and a reviewed question/answer benchmark. At present, each question is independent; chat history and multi-turn follow-up memory are not implemented. The application must not be described as trained or fine-tuned: this phase uses retrieval-augmented prompting with a pre-existing local model.
+These tests do not prove that a particular installed LLM will always answer correctly. Live answer quality must be measured on the actual workstation using the selected model and a reviewed question/answer benchmark. The Windows assistant supports a bounded transient four-message context only; durable history, cross-session memory, and robust multi-turn state tracking are not implemented. The application must not be described as trained or fine-tuned: this phase uses retrieval-augmented prompting with a pre-existing local model.
+
+
+## Engineering corrections — 29 November 2026
+
+- Static text heuristics are suppressed only when an equivalent AST finding was actually emitted on the same source line. Parse failures and partial AST coverage retain the text-rule fallback.
+- All Electron IPC channels are registered through one trusted-main-frame gate that checks the sending WebContents, exact main-frame identity, and local \`file://\` URL.
+- Project-scope path comparisons are case-insensitive on Windows and remain case-sensitive on POSIX.
+- Poetry parsing reads the complete \`[tool.poetry.dependencies]\` table through blank lines and stops at the next TOML section. Composer platform requirements such as \`ext-curl\`, \`lib-curl\`, PHP and Composer runtime APIs are excluded from third-party package counts. Go \`// indirect\` dependency metadata is retained.
+- Glossary tables are returned as Markdown data and rendered by a dedicated parser that escapes every cell rather than embedding raw HTML in answer text.
+- PDF text extraction has a 1000-page ceiling. OCR is a separate optional pass, still limited to 15/40/80 pages per PDF (80 maximum). The file-size limit remains 60 MiB, the extracted-text limit remains 3,000,000 characters, and preview images remain subject to the local-storage budget. Any independent limit may stop processing before page 1000.
+- Android reference-assistant and Windows Cyber desktop versions are separate release tracks. There is no Android Gradle version file in this repository. Maven suffixes such as \`1.2.3.RELEASE\` are retained and covered by a regression test.
+
+Dependency inventory parses manifest declarations; it is not a CVE database lookup or a complete parser for every build-system dialect.

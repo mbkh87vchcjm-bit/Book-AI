@@ -17,7 +17,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
   function icon(name) { return '<svg aria-hidden="true"><use href="#i-' + name + '"></use></svg>'; }
   function fmt(n) { try { return Number(n).toLocaleString('ar'); } catch (_) { return String(n); } }
-  function messageText(text) { return esc(text).replace(/\*\*([^*\n]{1,200})\*\*/g, '<strong>$1</strong>'); }
+  function messageText(text) { return window.MidadMarkdown ? window.MidadMarkdown.renderMessageText(text) : esc(text).replace(/\*\*([^*\n]{1,200})\*\*/g, '<strong>$1</strong>'); }
   function emptyLearningData() {
     return {version: 2, experience: [], corrections: [], termWeights: {}, candidates: []};
   }

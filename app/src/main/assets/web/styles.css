@@ -21,3 +21,9 @@
 @font-face{font-family:OcrDejaVu;src:url('ocr-fonts/DejaVuSans.ttf') format('truetype')}
 
 .ocr-preview{display:block;max-width:100%;max-height:50vh;object-fit:contain;margin:12px auto;border:1px solid #dce6db;border-radius:8px;background:#fff}
+.table-container{max-width:100%;overflow-x:auto;margin:12px 0;border:1px solid #e6eee5;border-radius:9px;background:#fff}
+.table-container table{width:100%;min-width:520px;border-collapse:collapse;font-size:11px;line-height:1.7}
+.table-container th,.table-container td{padding:8px 10px;border-bottom:1px solid #edf1eb;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+.table-container th{background:#f2f7f1;color:#557765;font-weight:700;white-space:nowrap}
+.table-container td{color:#526b5a}
+.table-container tr:last-child td{border-bottom:0}
