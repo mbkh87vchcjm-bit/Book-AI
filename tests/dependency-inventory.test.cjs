@@ -171,3 +171,55 @@ test('Maven scopes and Composer lock sections preserve runtime classification ev
   assert.ok(composer.packages.some((pkg) => pkg.name === 'vendor/runtime' && pkg.relationship === 'locked-runtime'));
   assert.ok(composer.packages.some((pkg) => pkg.name === 'vendor/test' && pkg.relationship === 'locked-development'));
 });
+
+test('Poetry parser reads full dependency table across blank lines and stops at next section', () => {
+  const manifest = Inventory.parseManifest('pyproject.toml', [
+    '[tool.poetry]',
+    'name = "sample"',
+    '',
+    '[tool.poetry.dependencies]',
+    'python = "^3.11"',
+    'requests = "^2.31"',
+    '',
+    'toml = { version = "^0.10", optional = true }',
+    'local-lib = { path = "../local-lib" }',
+    '',
+    '[tool.poetry.group.dev.dependencies]',
+    'pytest = "^8.0"'
+  ].join('\n'));
+  assert.ok(manifest.packages.some((pkg) => pkg.name === 'requests' && pkg.version === '^2.31'));
+  assert.ok(manifest.packages.some((pkg) => pkg.name === 'toml' && pkg.version === '^0.10'));
+  assert.ok(manifest.packages.some((pkg) => pkg.name === 'local-lib' && pkg.version === '../local-lib'));
+  assert.ok(!manifest.packages.some((pkg) => pkg.name === 'pytest'));
+  assert.ok(!manifest.packages.some((pkg) => pkg.name === 'python'));
+});
+
+test('Composer platform requirements are not reported as third-party packages', () => {
+  const composer = Inventory.parseManifest('composer.json', JSON.stringify({
+    require: {
+      php: '^8.2', 'ext-curl': '*', 'ext-json': '*', 'lib-curl': '*',
+      'composer-runtime-api': '^2.0', 'vendor/library': '^1.0'
+    },
+    'require-dev': {'ext-mbstring': '*', 'vendor/test-helper': '^2.0'}
+  }));
+  assert.deepEqual(composer.packages.map((pkg) => pkg.name).sort(),
+    ['vendor/library', 'vendor/test-helper']);
+});
+
+test('Go module parser preserves indirect dependency metadata', () => {
+  const go = Inventory.parseManifest('go.mod', [
+    'module example.local/app',
+    'require (',
+    '  example.com/direct v1.2.3',
+    '  example.com/indirect v2.0.0 // indirect',
+    ')'
+  ].join('\n'));
+  assert.equal(go.packages.find((pkg) => pkg.name.endsWith('/direct')).relationship, 'direct-or-declared');
+  assert.equal(go.packages.find((pkg) => pkg.name.endsWith('/indirect')).relationship, 'indirect');
+});
+
+test('Maven version suffixes are retained verbatim', () => {
+  const pom = Inventory.parseManifest('pom.xml',
+    '<project><dependencies><dependency><groupId>org.example</groupId><artifactId>legacy-lib</artifactId><version>1.2.3.RELEASE</version></dependency></dependencies></project>');
+  assert.ok(pom.packages.some((pkg) => pkg.name === 'org.example:legacy-lib' && pkg.version === '1.2.3.RELEASE'));
+});

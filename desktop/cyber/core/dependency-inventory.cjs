@@ -194,18 +194,24 @@ function parsePyProject(text) {
       if (dependency) result.push(entry(dependency[1], dependency[2] || 'unspecified', 'direct-runtime', 'pyproject.toml'));
     }
   }
-  const poetryBlock = text.match(/^\[tool\.poetry\.dependencies\]([\s\S]*?)(?=^\[|\s*$)/m);
-  if (poetryBlock) {
-    for (const line of poetryBlock[1].split(/\r?\n/)) {
-      const match = line.match(/^\s*([A-Za-z0-9_.-]+)\s*=\s*(?:"([^"]+)"|\{[^}]*version\s*=\s*"([^"]+)")/);
-      if (match && match[1].toLowerCase() !== 'python') {
-        result.push(entry(match[1], match[2] || match[3], 'direct-runtime', 'pyproject.toml'));
-      }
+  let inPoetryDependencies = false;
+  for (const line of String(text).split(/\r?\n/)) {
+    const section = line.match(/^\s*\[([^\]]+)\]\s*(?:#.*)?$/);
+    if (section) {
+      inPoetryDependencies = section[1].trim() === 'tool.poetry.dependencies';
+      continue;
     }
+    if (!inPoetryDependencies) continue;
+    const assignment = line.match(/^\s*([A-Za-z0-9_.-]+)\s*=\s*(.*?)\s*(?:#.*)?$/);
+    if (!assignment || assignment[1].toLowerCase() === 'python') continue;
+    const value = assignment[2];
+    const versionMatch = value.match(/^['"]([^'"]+)['"]/) ||
+      value.match(/\bversion\s*=\s*['"]([^'"]+)['"]/) ||
+      value.match(/\bpath\s*=\s*['"]([^'"]+)['"]/);
+    result.push(entry(assignment[1], versionMatch ? versionMatch[1] : 'unspecified', 'direct-runtime', 'pyproject.toml'));
   }
   return result;
 }
-
 function parsePoetryLock(text) {
   const result = [];
   const blocks = text.split(/^\[\[package\]\]\s*$/m).slice(1);
@@ -226,14 +232,22 @@ function parsePoetryLock(text) {
   return result;
 }
 
+function isComposerPlatformRequirement(name) {
+  const normalized = String(name || '').toLowerCase();
+  return normalized === 'php' ||
+    /^php-(?:64bit|ipv6|zts|debug)$/.test(normalized) ||
+    /^(?:ext-|lib-)/.test(normalized) ||
+    normalized === 'composer' || normalized.startsWith('composer-');
+}
+
 function parseComposerManifest(text) {
   const data = JSON.parse(text);
   const result = [];
   for (const [field, relationship] of [['require', 'direct-runtime'], ['require-dev', 'direct-development']]) {
     const values = data && data[field];
-    if (!values || typeof values !== 'object') continue;
+    if (!values || typeof values !== 'object' || Array.isArray(values)) continue;
     for (const [name, version] of Object.entries(values)) {
-      if (name !== 'php' && name !== 'ext-*') result.push(entry(name, version, relationship, 'composer.json'));
+      if (!isComposerPlatformRequirement(name)) result.push(entry(name, version, relationship, 'composer.json'));
     }
   }
   return result;
@@ -284,13 +298,14 @@ function parseGoMod(text) {
   const result = [];
   let inRequire = false;
   for (const rawLine of text.split(/\r?\n/)) {
+    const indirect = /\/\/\s*indirect\b/i.test(rawLine);
     const line = rawLine.replace(/\/\/.*$/, '').trim();
     if (!line) continue;
     if (line === 'require (') { inRequire = true; continue; }
     if (line === ')') { inRequire = false; continue; }
     const match = line.match(/^(?:require\s+)?([A-Za-z0-9./_-]+)\s+(v[0-9][^\s]*)/);
     if (match && (inRequire || line.startsWith('require '))) {
-      result.push(entry(match[1], match[2], 'direct-or-declared', 'go.mod'));
+      result.push(entry(match[1], match[2], indirect ? 'indirect' : 'direct-or-declared', 'go.mod'));
     }
   }
   return result;
