@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {rankingMetrics, runBenchmark} = require('../scripts/retrieval-benchmark.cjs');
+const benchmarkFixture = require('./fixtures/retrieval-benchmark.cjs');
 
 test('ranking metrics compute recall, precision, reciprocal rank and nDCG', () => {
   const result = rankingMetrics(['doc:3', 'doc:1', 'doc:2'], ['doc:1', 'doc:2'], 3);
@@ -25,7 +26,7 @@ test('ranking metrics handle no relevant hit without fabricating a score', () =>
 test('benchmark dataset is deterministic and meets the initial retrieval quality gates', () => {
   const first = runBenchmark();
   const second = runBenchmark();
-  assert.equal(first.caseCount, 12);
+  assert.equal(first.caseCount, benchmarkFixture.cases.length);
   assert.deepEqual(first.cases.map(item => item.ranked), second.cases.map(item => item.ranked));
   assert.ok(first.aggregate.recallAtK >= first.thresholds.recallAtK,
     'Recall@K below threshold: ' + first.aggregate.recallAtK.toFixed(3));
