@@ -76,6 +76,28 @@ function createAssistantEngine(options) {
       semanticModel,
       hintToolIds
     });
+    // تثبيت وثائق الكيانات المذكورة صراحةً في السؤال داخل الإثبات: نمو الفهرس
+    // قد يزيح وثيقة مفهوم أو أداة محدَّدة عن أعلى النتائج، والمطلوب حضورها دائماً
+    // كدليل مقصود (خاصة في المقارنات التي تحتاج الوثيقتين معاً).
+    // الاستثناء: أسئلة «هل يوجد؟» وخارج النطاق — المطابقات العامة فيها ضجيج
+    // ولا تُجبَر على الحضور (وإلا لأجبنا عن Unity بمفهوم XSS مثلاً).
+    const pinnableIntents = new Set([
+      'tool_lookup', 'tool_compare', 'concept_definition', 'concept_compare',
+      'source_question', 'general_explain', 'finding_interpretation', 'follow_up'
+    ]);
+    const wantedEntityIds = pinnableIntents.has(understanding.intent) ? [
+      ...understanding.entities.tools.map((tool) => 'tool:' + tool.id),
+      ...understanding.entities.concepts.map((concept) => 'concept:' + concept.id)
+    ] : [];
+    const seenDocIds = new Set(retrieval.map((doc) => doc.id));
+    for (const wantedId of wantedEntityIds) {
+      if (seenDocIds.has(wantedId)) continue;
+      const entry = (index.documents || []).find((item) => item.doc && item.doc.id === wantedId);
+      if (entry) {
+        retrieval.push(Object.assign({}, entry.doc, {score: 0, pinnedEntityDoc: true}));
+        seenDocIds.add(wantedId);
+      }
+    }
 
     // 3) استخراج الحقائق والعلاقات من الوثائق المسترجعة
     const {facts, relations} = FactExtractor.extract(retrieval, question);

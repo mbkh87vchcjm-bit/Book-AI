@@ -310,3 +310,25 @@ test('knowledge index builder chunks references with stable identifiers', () => 
   assert.match(index.documents[0].id, /^ref:guide:c\d+$/);
   assert.equal(index.documents[0].documentId, 'DOC-guide');
 });
+
+// ————— تثبيت وثائق الكيانات (الدفعة الثانية) — ارتدادات الترتيب مع نمو الفهرس —————
+test('compare questions answer from both named concepts even as the corpus grows',async()=>{
+  const path=require('path');
+  const A=require('../desktop/cyber/core/native-engine/assistant-engine.cjs');
+  const engine=A.createAssistantEngine({dataRoot:path.resolve('datasets'),modelsDir:path.resolve('models')});
+  const res=await engine.ask({question:'ما الفرق بين التشفير والتجزئة؟'});
+  assert.equal(res.intent,'concept_compare');
+  assert.ok(!res.answer.includes('لا يتضمّن'),'compare must not abstain: '+res.answer.slice(0,80));
+  const ids=res.evidence.retrieval.topDocuments.map((d)=>d.id);
+  assert.ok(ids.includes('concept:SEC-ENCRYPT-001'),'encryption doc pinned');
+  assert.ok(ids.includes('concept:SEC-HASH-001'),'hash doc pinned');
+});
+
+test('no-answer checks stay honest: generic matches are not forced into evidence',async()=>{
+  const path=require('path');
+  const A=require('../desktop/cyber/core/native-engine/assistant-engine.cjs');
+  const engine=A.createAssistantEngine({dataRoot:path.resolve('datasets'),modelsDir:path.resolve('models')});
+  const res=await engine.ask({question:'هل يوجد توثيق لبرمجة ألعاب Unity؟'});
+  assert.equal(res.intent,'no_answer_check');
+  assert.match(res.answer,/لا يتضمّن|خارج نطاق/,'must abstain — no Unity documentation exists');
+});

@@ -267,7 +267,7 @@ cyber/modules/
 | 1 | مصدر بيانات التدريب | ✅ اليوم | جدول المصادر في التوثيق |
 | 1 | ربط التدريب بالتشغيل | ✅ اليوم | التشغيل يقرأ models/ ويكشف إصدارها |
 | 1 | فصل بيانات المستخدمين | ✅ اليوم | datasets/user-notebooks/ معزولة عن خط التدريب |
-| 2.1 | موسوعة الأدوات | 🔵 دفعة 1 منفّذة | 68 أداة موثّقة بمخطط الحالات الخمس (28 سابقة + 40 أهم الأدوات استخداماً وخطورتها: شبكات/استغلال/كلمات مرور/موبايل/عكسية/جنائية/OSINT/ويب/ثنائية)؛ `datasets/tools/tool_records.jsonl` (808 سجلاً) تُصدَّر قابلة للتكرار عبر `npm run export:tools`؛ 740 مفهرسة تنتظر الدفعات التالية |
+| 2.1 | موسوعة الأدوات | 🔵 دفعتان منفّذتان | 108 أدوات موثّقة بمخطط الحالات الخمس (28 سابقة + 40 دفعة 1 أهم الأدوات + 40 دفعة 2: tshark/dig/whois/dnsx/dnsrecon/dnsenum/rustscan/naabu/caido/dirsearch/wfuzz/whatweb/medusa/hashid/cewl/enum4linux/smbmap/smbclient/ldapsearch/linpeas/winpeas/sharphound/adb/objection/x64dbg/dnspy/jd-gui/rizin/strings/checksec/ropgadget/exploit-db-searchsploit/remnux/ftk-imager/bulk-extractor/velociraptor/sherlock/holehe/metagoofil/spiderfoot)؛ مراجع relatedTools كلها تحلّ لأدوات حقيقية؛ `datasets/tools/tool_records.jsonl` (808 سجلاً: 108 documented / 700 catalogued) عبر `npm run export:tools` | باقي الدفعات من الأدوات الأساسية (232 أساسية)، ثم المفاهيم |
 | 2.2 | قاعدة المفاهيم | 🟡 جزئي | 50 مفهوماً (منها 10 منهجية)؛ يحتاج توسعة الحقول (الأنواع/الآلية/الاستخدامات) |
 | 2.3 | المراجع المصنفة + PDF/OCR | 🟡 جزئي | references/ تعمل (txt/md/json/html/csv)؛ مجلدات التصنيف وPDF/DOCX/OCR غير مبنية |
 | 3 | التدريب | 🟡 جزئي | intents 747 ✓؛ semantic ✓؛ relations 5/300؛ retrieval 10/500؛ dialogue_context وanswer_examples مفقودان |

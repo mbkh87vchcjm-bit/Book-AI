@@ -39,9 +39,13 @@ test('unmatched topics are explicitly marked as having no local evidence',()=>{
 });
 
 test('tool context distinguishes unreviewed tool records',()=>{
-  const context=Builder.buildAssistantContext('أخبرني عن Sherlock');
-  const record=context.toolCatalogue.records.find((tool)=>tool.name==='Sherlock');
+  const context=Builder.buildAssistantContext('أخبرني عن Photon');
+  const record=context.toolCatalogue.records.find((tool)=>tool.name==='Photon');
   assert.ok(record);
   assert.equal(record.knowledgeStatus,'catalogued-needs-review');
   assert.equal(record.purpose,null);
+  // الأداة الموثّقة تظهر بحالتها المراجَعة وغرضها — التمييز بين الحالتين قائم
+  const reviewed=Builder.buildAssistantContext('أخبرني عن Sherlock').toolCatalogue.records.find((tool)=>tool.name==='Sherlock');
+  assert.equal(reviewed.knowledgeStatus,'reviewed-summary');
+  assert.ok(reviewed.purpose);
 });
