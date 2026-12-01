@@ -11,7 +11,7 @@ contextBridge.exposeInMainWorld('midadCyber', Object.freeze({
   exportSbom: () => ipcRenderer.invoke('cyber:export-sbom'),
   listToolCategories: () => ipcRenderer.invoke('cyber:list-tool-categories'),
   searchTools: (query) => ipcRenderer.invoke('cyber:search-tools', query),
-  listLocalModels: () => ipcRenderer.invoke('cyber:list-local-models'),
-  askLocalModel: (input) => ipcRenderer.invoke('cyber:ask-local-model', input),
+  getEngineStatus: () => ipcRenderer.invoke('cyber:engine-status'),
+  askEngine: (input) => ipcRenderer.invoke('cyber:ask-engine', input),
   clearAssistantConversation: () => ipcRenderer.invoke('cyber:clear-assistant-conversation')
 }));

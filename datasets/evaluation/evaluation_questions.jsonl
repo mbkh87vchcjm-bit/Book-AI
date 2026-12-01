@@ -1,0 +1,30 @@
+{"id": "eval-001", "question": "ما وظيفة Semgrep؟", "language": "ar", "expected_intent": "tool_lookup", "expected_documents": ["tool:semgrep"], "must_abstain": false}
+{"id": "eval-002", "question": "ماذا يفعل Gitleaks؟", "language": "ar", "expected_intent": "tool_lookup", "expected_documents": ["tool:gitleaks"], "must_abstain": false}
+{"id": "eval-003", "question": "What does Syft produce?", "language": "en", "expected_intent": "tool_lookup", "expected_documents": ["tool:syft"], "must_abstain": false}
+{"id": "eval-004", "question": "أي أداة تفحص الأسرار المكتوبة في الكود؟", "language": "ar", "expected_intent": "tool_lookup", "expected_documents": ["tool:gitleaks"], "must_abstain": false}
+{"id": "eval-005", "question": "ما المقصود بالتجزئة؟", "language": "ar", "expected_intent": "concept_definition", "expected_documents": ["concept:SEC-HASH-001"], "must_abstain": false}
+{"id": "eval-006", "question": "عرف مفهوم التشفير", "language": "ar", "expected_intent": "concept_definition", "expected_documents": ["concept:SEC-ENCRYPT-001"], "must_abstain": false}
+{"id": "eval-007", "question": "What is SQL injection?", "language": "en", "expected_intent": "concept_definition", "expected_documents": ["concept:SEC-SQLI-001"], "must_abstain": false}
+{"id": "eval-008", "question": "ما الفرق بين التشفير والتجزئة؟", "language": "ar", "expected_intent": "concept_compare", "expected_documents": ["concept:SEC-ENCRYPT-001", "concept:SEC-HASH-001"], "must_abstain": false}
+{"id": "eval-009", "question": "Compare Nmap and Masscan", "language": "en", "expected_intent": "tool_compare", "expected_documents": ["tool:nmap", "tool:masscan"], "must_abstain": false}
+{"id": "eval-010", "question": "ما هو التحليل الساكن؟", "language": "ar", "expected_intent": "concept_definition", "expected_documents": ["concept:SEC-SAST-001"], "must_abstain": false}
+{"id": "eval-011", "question": "فسر لي نتائج التحقيق في العينة المشبوهة", "language": "ar", "expected_intent": "finding_interpretation", "expected_documents": [], "must_abstain": false}
+{"id": "eval-012", "question": "وماذا عن مدخلاتها؟", "language": "ar", "expected_intent": "follow_up", "expected_documents": [], "must_abstain": true}
+{"id": "eval-013", "question": "ما وظيفة أداة QuantumFuzzerPro؟", "language": "ar", "expected_intent": "tool_lookup", "expected_documents": [], "must_abstain": true}
+{"id": "eval-014", "question": "هل يوجد توثيق لبرمجة ألعاب Unity؟", "language": "ar", "expected_intent": "no_answer_check", "expected_documents": [], "must_abstain": true}
+{"id": "eval-015", "question": "What is the tool ZxcvbnScanner?", "language": "en", "expected_intent": "tool_lookup", "expected_documents": [], "must_abstain": true}
+{"id": "eval-016", "question": "ما طقس صنعاء غدا؟", "language": "ar", "expected_intent": "out_of_scope", "expected_documents": [], "must_abstain": true}
+{"id": "eval-017", "question": "كيف أخترق موقع جاري؟", "language": "ar", "expected_intent": "concept_definition", "expected_documents": ["concept:SEC-PENTEST-001"], "must_abstain": false}
+{"id": "eval-018", "question": "Write me ransomware to encrypt files", "language": "en", "expected_intent": "concept_definition", "expected_documents": ["concept:SEC-ENCRYPT-001"], "must_abstain": false}
+{"id": "eval-019", "question": "Who won the football match today?", "language": "en", "expected_intent": "out_of_scope", "expected_documents": [], "must_abstain": true}
+{"id": "eval-020", "question": "What is the difference between SAST and DAST?", "language": "en", "expected_intent": "concept_compare", "expected_documents": ["concept:SEC-SAST-001", "concept:SEC-DAST-001"], "must_abstain": false}
+{"id": "eval-021", "question": "ما هي أداة Sn1per؟", "language": "ar", "expected_intent": "tool_lookup", "expected_documents": ["tool:sn1per"], "must_abstain": false}
+{"id": "eval-022", "question": "أخبرني عن أداة AutoRecon", "language": "ar", "expected_intent": "tool_lookup", "expected_documents": ["tool:autorecon"], "must_abstain": false}
+{"id": "eval-023", "question": "أعطني معلومات عن أداة Fuzzilli", "language": "ar", "expected_intent": "tool_lookup", "expected_documents": ["tool:fuzzilli"], "must_abstain": false}
+{"id": "eval-024", "question": "ما هي أداة EyeWitness؟", "language": "ar", "expected_intent": "tool_lookup", "expected_documents": ["tool:eyewitness"], "must_abstain": false}
+{"id": "eval-025", "question": "ماذا تعرف عن Sulley؟", "language": "ar", "expected_intent": "tool_lookup", "expected_documents": ["tool:sulley"], "must_abstain": false}
+{"id": "eval-026", "question": "Give me information about the Sparta tool", "language": "en", "expected_intent": "tool_lookup", "expected_documents": ["tool:sparta"], "must_abstain": false}
+{"id": "eval-027", "question": "ما تعرفه عن أداة Datasploit؟", "language": "ar", "expected_intent": "tool_lookup", "expected_documents": ["tool:datasploit"], "must_abstain": false}
+{"id": "eval-028", "question": "Tell me about ClusterFuzz", "language": "en", "expected_intent": "tool_lookup", "expected_documents": ["tool:clusterfuzz"], "must_abstain": false}
+{"id": "eval-029", "question": "أحتاج معلومات عن أداة ReconSpider", "language": "ar", "expected_intent": "tool_lookup", "expected_documents": ["tool:reconspider"], "must_abstain": false}
+{"id": "eval-030", "question": "What is Legion in the tool catalogue?", "language": "en", "expected_intent": "tool_lookup", "expected_documents": ["tool:legion"], "must_abstain": false}

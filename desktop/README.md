@@ -81,20 +81,23 @@ Scan lifecycle protection: changing the project or saving policy settings invali
 - The local registry contains 209 unique tool entries across 19 categories from the research inventory.
 - 28 entries have an initial high-level knowledge summary. Other entries are marked as needing documentation review; this is not a claim that every tool has been fully studied.
 - Tool execution remains disabled for every catalogue entry. The catalogue is reference-only in this phase.
-- The local assistant uses an already-installed Ollama model through the fixed endpoint http://127.0.0.1:11434. It does not accept a configurable remote endpoint and does not fall back to cloud inference.
+- The local assistant runs on the built-in Midad Native Engine — a locally trained language engine (intent classifier + semantic vectors + hybrid retrieval + evidence-grounded answer composition). It requires no Ollama installation, no downloaded model, and no network endpoint.
 - The Electron renderer denies HTTP, HTTPS, WebSocket, and secure WebSocket requests. Its Content Security Policy also denies network connections.
 - Midad does not download models, rules, tool binaries, or vulnerability databases. Prepare these separately using institution-approved media and verify provenance and hashes before import.
-- Model answers are generated locally and must be checked by a researcher. Incomplete tool records are marked as such.
+- Answers are composed from cited local records and must be checked by a researcher. Incomplete tool records are marked as such, and the engine abstains explicitly when evidence is missing.
 
-### Ollama local-only configuration on Windows
+### محرك مِداد الأصلي (Midad Native Engine)
 
-Before the workstation is disconnected from the internet:
-1. Set the user environment variable OLLAMA_NO_CLOUD=1.
-2. Set OLLAMA_HOST=127.0.0.1:11434 so the service listens only on loopback.
-3. Quit and restart Ollama so it reads the new settings.
-4. Confirm that an already-installed local model appears in Midad's local assistant page.
-5. Use Windows Defender Firewall and institutional endpoint policy to block outbound traffic when full isolation is required.
+المساعد المحلي يعمل الآن بمحرك لغوي مدمج بالكامل داخل البرنامج — لا حاجة لتثبيت Ollama أو أي نموذج خارجي:
 
-These application controls do not by themselves create a physical air gap. A genuinely isolated workstation also requires network isolation at the operating-system and network layers. Model, rule, and database updates must use a separate controlled import process.
+1. **فهم السؤال**: توحيد النص العربي/الإنجليزي، تقطيع وتجذير خفيف، تصنيف النية (عشر نوايا)، وحلّ الكيانات (أسماء الأدوات، المرادفات العربية المنطوقة، التصحيح الضبابي للأخطاء الإملائية).
+2. **الاسترجاع الهجين**: BM25 + جيب التشابه TF-IDF + توسعة دلالية بمرادفات ثنائية الاتجاه ومتجهات مدرَّبة محلياً (Skip-gram)، مع بوابة تغطية تمنع إرجاع سجلات غير مطابقة.
+3. **الحقائق والدليل**: كل حقيقة تُستخرج بحقلها ومصدرها؛ وكل ادعاء في الإجابة مرتبط بسجل موثّق.
+4. **التخطيط والتوليد**: قوالب لغوية عربية وإنجليزية لكل نوع سؤال (تعريف، مقارنة، تفسير نتائج، امتناع، رفض آمن).
+5. **الامتناع**: حين يغيب الدليل يصرّح المحرك بذلك بدل التخمين.
 
-Ollama's official FAQ documents OLLAMA_NO_CLOUD=1 for disabling cloud features and states that the default server bind address is 127.0.0.1:11434.
+التدريب والتقييم محليان بالكامل عبر `npm run train:engine` و`npm run evaluate:engine` (انظر `datasets/README.md`). تُحفظ النماذج المدرَّبة في `models/` وتقارير التقييم في `reports/`.
+
+### عزل الشبكة
+
+هذه الضوابط التطبيقية لا تخلق عزلاً فيزيائياً بذاتها. محطة عمل معزولة فعلاً تحتاج أيضاً عزلاً على مستوى نظام التشغيل والشبكة. تحديثات النماذج والقواعد وقواعد البيانات يجب أن تمر عبر عملية استيراد منفصلة مضبوطة.

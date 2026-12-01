@@ -1,0 +1,43 @@
+canonical_term,alias,language
+Encryption,التشفير,ar
+Encryption,تشفير البيانات,ar
+Hashing,التجزئة,ar
+Hashing,البصمة الرقمية,ar
+Hashing,تجزئة البيانات,ar
+Authentication,المصادقة,ar
+Authentication,إثبات الهوية,ar
+Authentication,التحقق من الهوية,ar
+Authorization,التفويض,ar
+Authorization,تحديد الصلاحيات,ar
+Encoding,الترميز,ar
+Vulnerability,الثغرة,ar
+Vulnerability,نقطة الضعف الأمنية,ar
+Threat,التهديد,ar
+Risk,المخاطرة,ar
+Risk,تقييم المخاطر,ar
+SAST,التحليل الساكن,ar
+SAST,الاختبار الأمني الساكن,ar
+DAST,الاختبار الديناميكي,ar
+Static Analysis,تحليل بدون تشغيل,ar
+SQL Injection,حقن SQL,ar
+Semgrep,سيمجريب,ar
+Semgrep,سمجريب,ar
+Ghidra,جيدرا,ar
+Nmap,نماب,ar
+Hashcat,هاشكات,ar
+Metasploit,ميتاسبلويت,ar
+Burp Suite,برب سويت,ar
+OWASP ZAP,زاب,ar
+Volatility,فولاتيلتي,ar
+Autopsy,اوتوبسي,ar
+Gitleaks,غيتليكس,ar
+Trivy,تريفي,ar
+Zeek,زيك,ar
+TShark,تي شارك,ar
+Static Application Security Testing,SAST,en
+Dynamic Application Security Testing,DAST,en
+Software Composition Analysis,SCA,en
+Software Bill of Materials,SBOM,en
+Multi-Factor Authentication,MFA,en
+Command and Control,C2,en
+Indicators of Compromise,IOC,en

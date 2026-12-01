@@ -103,17 +103,13 @@
         <div class="settings-intro">
           <div class="eyebrow">LOCAL RESEARCH ASSISTANT</div>
           <h2>مساعد مِداد المحلي</h2>
-          <p>الإجابة تتم عبر نموذج مثبت على جهازك. لا يوجد انتقال إلى نموذج سحابي أو تنفيذ تلقائي للأدوات أو الأوامر.</p>
+          <p>الإجابة تتم عبر محرك مِداد الأصلي المدمج في البرنامج — نموذج لغوي محلي مدرَّب محلياً. لا حاجة لأي نموذج خارجي أو اتصال سحابي.</p>
         </div>
         <section class="settings-card">
-          <div class="settings-title"><div><h3>حالة محرك النموذج المحلي</h3><p id="model-status">يتم التحقق من خدمة Ollama المحلية…</p></div></div>
-          <div class="assistant-model-row">
-            <label class="field">النموذج المثبت محلياً<select id="local-model"><option value="">لم يتم اكتشاف نموذج بعد</option></select></label>
-            <button class="button ghost" type="button" id="refresh-models">تحديث قائمة النماذج</button>
-          </div>
-          <div class="notice">يجب تثبيت Ollama والنموذج مسبقاً. يتصل مِداد حصراً بـ 127.0.0.1:11434، ولا يقوم بتنزيل النماذج أو الاتصال بخدمات سحابية.</div>
+          <div class="settings-title"><div><h3>حالة محرك مِداد الأصلي</h3><p id="engine-status">يتم تحميل محرك مِداد المحلي…</p></div></div>
+          <div class="notice">محرك مِداد يعمل كاملاً دون اتصال: يفهم السؤال، ويرجّع الأدلة من السجلات المحلية، ويركّب إجابة موثّقة بمصادرها، ويمتنع حين يغيب الدليل. لا يتصل بـ Ollama أو بأي خدمة خارجية.</div>
           <label class="field">سؤال البحث<textarea id="assistant-question" rows="4" maxlength="4000" placeholder="اسأل عن وظيفة أداة، الفروق بين الأدوات، حدودها، متطلبات تشغيلها محلياً، أو تفسير نتيجة دفاعية محفوظة."></textarea></label>
-          <div class="form-actions"><button class="button primary" type="button" id="ask-local">إرسال إلى النموذج المحلي</button><button class="button ghost" type="button" id="clear-assistant">بدء محادثة جديدة</button></div>
+          <div class="form-actions"><button class="button primary" type="button" id="ask-engine">إرسال إلى محرك مِداد</button><button class="button ghost" type="button" id="clear-assistant">بدء محادثة جديدة</button></div>
           <div class="notice">يحفظ مِداد مؤقتاً آخر رسالتين متبادلتين في ذاكرة البرنامج لربط أسئلة المتابعة. لا تُحفظ المحادثة على القرص، وتُمسح عند إغلاق البرنامج أو اختيار «بدء محادثة جديدة».</div>
           <div id="assistant-answer" class="assistant-answer" aria-live="polite"><p class="muted">لم يتم إرسال سؤال بعد. ابدأ بسؤال طبيعي، ثم تابع بأسئلة مثل «اشرحها أكثر» أو «ما الفرق بينهما؟».</p></div>
         </section>

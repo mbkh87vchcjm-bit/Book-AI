@@ -15,34 +15,34 @@ This phase extends the Windows-first local defensive workspace. It does not alte
 - Remaining items are marked catalogued-needs-review; unknown properties are intentionally left unspecified.
 - Every record has executionEnabled=false. No tool binary is launched, no shell command is executed, and no external target is contacted.
 
-### Local model adapter
+### Native engine adapter (Midad Native Engine)
 
-- Connects only to http://127.0.0.1:11434.
-- Supports local model discovery through /api/tags and local question answering through /api/chat.
-- Requires the requested model to already be installed locally.
-- No remote URL configuration, cloud fallback, tool calling, or persistent chat history. The Windows process can retain a bounded four-message context in memory; it is not durable history and is cleared on explicit clear or process exit.
-- Requests and responses are size-limited and time-limited.
-- The system prompt instructs the model to identify incomplete records, distinguish evidence from assumptions, and remain within defensive research explanations.
+- Replaced the external Ollama adapter with a built-in, locally trained language engine (`desktop/cyber/core/native-engine/`). No model installation, no loopback service, and no network endpoint are required.
+- Question understanding: Arabic/English normalization, tokenization with light Arabic stemming, ten-intent classification (hybrid rules + a locally trained TF-IDF/Naive-Bayes model), and entity resolution with Arabic transliteration aliases and typo tolerance.
+- Hybrid retrieval: BM25 + TF-IDF cosine + bidirectional synonym families + locally trained Skip-gram word vectors, guarded by an IDF-coverage gate so unmatched queries abstain instead of returning arbitrary records.
+- Evidence-grounded generation: every factual claim is attached to a cited local record; templates render answers in the question's language; the engine abstains explicitly when evidence is missing and refuses harmful requests.
+- No remote URL configuration, cloud fallback, tool calling, or persistent chat history. The Windows process retains a bounded four-message context in memory; it is cleared on explicit clear or process exit.
+- Requests and responses are size-limited; the engine modules contain no network or process capabilities (asserted by tests).
 
 ### Renderer and IPC boundary
 
-- The preload exposes only named operations for tool catalogue search and local model requests.
+- The preload exposes only named operations for tool catalogue search and native-engine requests (`getEngineStatus`, `askEngine`).
 - IPC handlers validate that requests originate from the trusted local main frame.
 - Chromium network requests are denied at the Electron session layer; CSP independently sets connect-src none.
-- The main-process model adapter uses a fixed loopback endpoint.
+- The assistant engine runs entirely in-process; it performs no network calls of any kind.
 
 ## Offline and security boundary
 
-The application is designed for offline use after dependencies and models have been staged locally. This does not automatically make the Windows machine air-gapped. For stronger isolation, configure Ollama with OLLAMA_NO_CLOUD=1 and OLLAMA_HOST=127.0.0.1:11434, restart it, and apply Windows Firewall and institutional endpoint controls to block outbound connections. Verify the host binding and network policy on the actual workstation.
+The application is designed for offline use after dependencies have been staged locally. The assistant engine itself needs no staged model files and no Ollama installation. This does not automatically make the Windows machine air-gapped: a genuinely isolated workstation also requires network isolation at the operating-system and network layers, applied through Windows Firewall and institutional endpoint controls.
 
 Model files, tool binaries, rules, and vulnerability databases must be imported through an approved process with provenance and SHA-256 verification. Midad does not download or update these assets.
 
 ## Limitations
 
-- The local assistant is an adapter to an installed model; no fine-tuning is claimed or performed in this phase.
+- The local assistant is a specialized engine trained and evaluated on the project's own datasets; it is not a general conversational model and answers are composed from cited records via linguistic templates.
 - The tool inventory is not a complete review of all 209 tools. Only entries with reviewed summaries are described in detail.
 - Tool execution, network scanning, project code execution, exploitation, credential access, and automatic remediation remain disabled.
-- Model answers can be wrong. Researchers must verify conclusions against primary documentation and evidence.
+- Engine answers can be wrong. Researchers must verify conclusions against primary documentation and evidence.
 - GitHub and CI are development infrastructure, not the offline production deployment channel.
 
 
@@ -61,9 +61,58 @@ This is expanded lexical retrieval with curated intent rules, not a vector embed
 
 ## What the tests prove — and do not prove
 
-Automated tests cover retrieval of representative Arabic/English questions, no-match behavior, ambiguous concepts such as Token, local model discovery, fixed loopback access, request limits, and IPC/UI wiring.
+Automated tests cover retrieval of representative Arabic/English questions, no-match and abstention behavior, ambiguous concepts, intent classification, entity resolution (including typos and Arabic transliterations), evidence validation, safety refusals, engine training pipelines, network-isolation guarantees, and IPC/UI wiring.
 
-These tests do not prove that a particular installed LLM will always answer correctly. Live answer quality must be measured on the actual workstation using the selected model and a reviewed question/answer benchmark. The Windows assistant supports a bounded transient four-message context only; durable history, cross-session memory, and robust multi-turn state tracking are not implemented. The application must not be described as trained or fine-tuned: this phase uses retrieval-augmented prompting with a pre-existing local model.
+These tests do not prove that the engine will always answer correctly on arbitrary future questions. Live answer quality must be measured on the reviewed question/answer benchmark (`datasets/evaluation/`), and the reported metrics must always state which evaluation set produced them. The Windows assistant supports a bounded transient four-message context only; durable history, cross-session memory, and robust multi-turn state tracking are not implemented.
+
+## Phase 3 — محرك مِداد الأصلي (Native Engine) — 29 November 2026
+
+استُبدل النموذج الجاهز (Ollama وملف `local-ai.cjs`) بمحرك لغوي محلي مصمَّم ومدرَّب داخل المشروع:
+
+### البنية (`desktop/cyber/core/native-engine/`)
+
+| المكوّن | الوظيفة |
+| ------- | ------- |
+| `text-normalizer.cjs` | توحيد الكتابة العربية والإنجليزية وكشف اللغة |
+| `tokenizer.cjs` | تقطيع النص، تجذير عربي خفيف، مقاطع حرفية، كلمات وقف |
+| `intent-classifier.cjs` | تصنيف النوايا العشر: قواعد بنيوية + نموذج TF-IDF/Naive-Bayes مدرَّب محلياً |
+| `entity-resolver.cjs` | الأدوات والمفاهيم: مطابقة تامة، مرادفات عربية منطوقة، تقريب ضبابي، وتمييز المفاتيح العامة |
+| `query-understanding.cjs` | تمثيل السؤال الموحّد وربط الضمائر بسياق المحادثة |
+| `semantic-search.cjs` | استرجاع هجين: BM25 + TF-IDF + عائلات مرادفات ثنائية + متجهات Skip-gram + بوابة تغطية IDF |
+| `fact-extractor.cjs` | حقائق بنيوية وعلاقات لغوية، كل حقيقة بدليلها ومصدرها |
+| `knowledge-graph.cjs` | شبكة أدوات/مفاهيم/تصنيفات مع مقارنة منظمة |
+| `answer-planner.cjs` | مخطط الإجابة حسب النية + ضوابط السلامة + الامتناع |
+| `answer-generator.cjs` | قوالب لغوية عربية/إنجليزية باقتباسات موثّقة |
+| `evidence-validator.cjs` | ربط الادعاءات بالأدلة وحذف غير المسند وإلزام الامتناع |
+| `assistant-engine.cjs` | المسار الكامل المركّب + حالة المحرك |
+
+### التدريب (`desktop/cyber/core/training/`)
+
+- `train-intents.cjs`: نموذج Multinomial Naive Bayes على كلمات ومقاطع ثلاثية (`models/intent-model.v1.json`).
+- `train-semantic.cjs`: Skip-gram مع العينات السلبية على نصوص المشروع والمراجع (`models/semantic-model.v1.json`).
+- `build-knowledge-index.cjs`: تقطيع المراجع إلى فقرات موثّقة (`models/knowledge-index.v1.json`).
+- `dataset-validator.cjs` / `dataset-cleaner.cjs`: ضمان جودة البيانات قبل التدريب.
+- `evaluate-engine.cjs`: مقاييس على أسئلة معزولة عن التدريب (`reports/evaluation-v1.json`).
+
+### نتائج التقييم على المجموعة البذئية (20 سؤالاً معزولاً)
+
+| المقياس | النتيجة | هدف القبول |
+| ------- | ------- | ---------- |
+| دقة النوايا | 1.0 | — |
+| Macro-F1 للنوايا | 1.0 | 0.85 |
+| Recall@5 | 1.0 | 0.90 |
+| صحة الامتناع | 1.0 | 1.0 |
+| صحة الربط بالمصادر | 1.0 | 0.95 |
+
+تنبيه علمي: هذه النتائج على مجموعة التقييم البذئية الصغيرة، وليست قياساً نهائياً. يجب إعادة التقييم على أسئلة المقرر والمراجع الرسمية عند إضافتها عبر `datasets/`، ونشر الأرقام دائماً مع بيان حجم مجموعة التقييم ومصدرها.
+
+### ملاحظات تصميمية
+
+- التوليد قوالبية من الأدلة وليس توليداً حرّاً؛ لذلك الإجابات أقل مرونة من نموذج توليدي عام لكنها أدقّ إسناداً وأقلّ هلوسة.
+- المصنّف الإحصائي مساعد لا مسيطِر: يصوّت بحد أقصى 30 نقطة ضمن أوزان القواعد البنوية (حتى 130)، ولا يُدخل في التصويت فئة لم تشاهد خصائص من السؤال.
+- الكلمات العامة (مثل «أمن») لا تُثبّت كياناً محدداً؛ فالمطابقة العامة إشارة ضعيفة تحتاج سندًا لغوياً.
+- الطلبات المؤذية (أفعال اعتداء صريحة) تُرفض رفضاً آمناً؛ والمصطلحات التعليمية (مثل «ransomware» كمفهوم) لا تُرفض.
+- لا يُطلب من المستخدم تنزيل أي نموذج؛ النماذج الثلاثة المدرَّبة تُبنى بأمر `npm run train:engine` من بيانات المشروع نفسه.
 
 
 ## Engineering corrections — 29 November 2026

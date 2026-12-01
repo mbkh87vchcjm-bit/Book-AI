@@ -27,7 +27,7 @@ test('Windows Electron package is pinned and has a start command', () => {
   assert.equal(packageJson.build.win.signAndEditExecutable, false);
   assert.equal(Object.hasOwn(packageJson.build.win, 'icon'), false);
   assert.ok(packageJson.scripts['test:cyber'].includes('tool-registry.test.cjs'));
-  assert.ok(packageJson.scripts['test:cyber'].includes('local-ai.test.cjs'));
+  assert.ok(packageJson.scripts['test:cyber'].includes('native-engine.test.cjs'));
   assert.ok(packageJson.scripts['test:cyber'].includes('assistant-context.test.cjs'));
   assert.ok(packageJson.scripts['test:cyber'].includes('conversation-memory.test.cjs'));
 });

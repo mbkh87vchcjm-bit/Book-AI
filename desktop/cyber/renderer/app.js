@@ -31,7 +31,7 @@
     });
     $('page-title').textContent = titles[page] || titles.dashboard;
     if (page === 'tools') searchTools();
-    if (page === 'assistant') loadLocalModels();
+    if (page === 'assistant') loadEngineStatus();
   }
 
   function pathsFromTextarea(value) {
@@ -445,7 +445,6 @@
   }
 
 
-  let localModels = [];
   let assistantTranscript = [];
 
   function addToolText(parent, label, value) {
@@ -540,31 +539,22 @@
     }
   }
 
-  async function loadLocalModels() {
-    const status = $('model-status');
-    const select = $('local-model');
+  async function loadEngineStatus() {
+    const status = $('engine-status');
     try {
-      const result = await api.listLocalModels();
-      select.replaceChildren();
-      localModels = result.ok ? result.models : [];
-      if (!localModels.length) {
-        const option = document.createElement('option');
-        option.value = '';
-        option.textContent = 'لا يوجد نموذج محلي متاح';
-        select.appendChild(option);
-        status.textContent = 'خدمة Ollama غير متاحة أو لم يتم تثبيت نموذج. لا يوجد انتقال إلى السحابة.';
+      const result = await api.getEngineStatus();
+      if (!result.ok) {
+        status.textContent = 'تعذر تهيئة محرك مِداد المحلي.';
         return;
       }
-      localModels.forEach((model) => {
-        const option = document.createElement('option');
-        option.value = model.name;
-        option.textContent = model.name;
-        select.appendChild(option);
-      });
-      status.textContent = 'اتصال محلي فقط · عدد النماذج المكتشفة: ' + localModels.length;
+      const trainedModels = (result.models || []).filter((model) => model.trained).length;
+      const corpus = result.corpus || {};
+      status.textContent = 'محرك مِداد الأصلي مدمج ويعمل دون اتصال — لا حاجة لنموذج خارجي.' +
+        ' النماذج المدرَّبة محلياً: ' + trainedModels + ' من ' + (result.models || []).length +
+        ' · سجلات الفهرس: ' + (Number(corpus.documents) || 0) +
+        ' (أدوات ' + (Number(corpus.tools) || 0) + '، مفاهيم ' + (Number(corpus.concepts) || 0) + ')';
     } catch (_) {
-      localModels = [];
-      status.textContent = 'تعذر الوصول إلى خدمة النموذج المحلية.';
+      status.textContent = 'تعذر الوصول إلى محرك مِداد المحلي.';
     }
   }
 
@@ -586,13 +576,13 @@
       const question = document.createElement('p');
       question.textContent = turn.question;
       const heading = document.createElement('strong');
-      heading.textContent = 'إجابة النموذج المحلي · ' + turn.model;
+      heading.textContent = 'إجابة محرك مِداد الأصلي · ' + (turn.intent || 'محرك مِداد');
       const content = document.createElement('p');
       content.className = 'assistant-response-text';
       content.textContent = turn.answer;
       const notice = document.createElement('p');
       notice.className = 'muted';
-      notice.textContent = 'إجابة مولدة محلياً؛ تحقق من المعلومات والمراجع قبل استخدامها بحثياً.';
+      notice.textContent = 'إجابة مركّبة محلياً من سجلات موثّقة؛ كل معلومة مرتبطة بمصدرها في قسم الأدلة.';
       card.append(questionTitle, question, heading, content, notice);
       const evidence = turn.evidence || {};
       const retrieval = evidence.retrieval || {};
@@ -605,13 +595,13 @@
       const sources = document.createElement('div');
       sources.className = 'assistant-evidence';
       const sourcesTitle = document.createElement('strong');
-      sourcesTitle.textContent = 'الأدلة المحلية التي أُرسلت إلى النموذج';
+      sourcesTitle.textContent = 'الأدلة المحلية التي اعتمد عليها محرك مِداد';
       sources.appendChild(sourcesTitle);
       const sourceItems = Array.isArray(evidence.tools) ? evidence.tools : [];
       const conceptItems = Array.isArray(evidence.concepts) ? evidence.concepts : [];
       if (!sourceItems.length && !conceptItems.length) {
         const empty = document.createElement('p');
-        empty.textContent = 'لا يوجد سجل محلي مطابق؛ قد تكون الإجابة شرحاً عاماً من النموذج وليست نتيجة بحث في قاعدة مِداد.';
+        empty.textContent = 'لا يوجد سجل محلي مطابق؛ المحرك يمتنع عن التخمين ويصرّح بغياب الدليل.';
         sources.appendChild(empty);
       }
       sourceItems.forEach((item) => {
@@ -642,35 +632,30 @@
     } catch (_) { toast('تعذر مسح سياق المحادثة.'); }
   }
 
-  async function askLocalAssistant() {
+  async function askMidadAssistant() {
     const question = $('assistant-question').value.trim();
-    const model = $('local-model').value;
     const answerBox = $('assistant-answer');
     if (!question) { toast('اكتب سؤالاً أولاً.'); return; }
-    if (!model || !localModels.some((item) => item.name === model)) {
-      toast('ثبّت نموذجاً محلياً وتأكد من تشغيل Ollama أولاً.');
-      return;
-    }
-    $('ask-local').disabled = true;
+    $('ask-engine').disabled = true;
     const loading = document.createElement('p');
     loading.className = 'muted';
-    loading.textContent = 'يتم إرسال السؤال إلى النموذج المحلي وربطه بسياق المحادثة عند الحاجة…';
+    loading.textContent = 'يفهم محرك مِداد السؤال ويرجّع الأدلة المحلية ويعدّ الإجابة الموثّقة…';
     answerBox.appendChild(loading);
     try {
-      const result = await api.askLocalModel({model, question});
+      const result = await api.askEngine({question});
       if (!result.ok) {
-        loading.textContent = result.error === 'local-runtime-unavailable'
-          ? 'خدمة النموذج المحلي غير متاحة. لم تتم محاولة الاتصال بخدمة خارجية.'
-          : 'تعذر الحصول على إجابة محلية: ' + result.error;
+        loading.textContent = 'تعذر الحصول على إجابة محلية: ' + result.error;
         return;
       }
-      assistantTranscript.push({question, answer: result.answer, model: result.model, evidence: result.evidence || {}});
+      assistantTranscript.push({
+        question, answer: result.answer, intent: result.intent, evidence: result.evidence || {}
+      });
       assistantTranscript = assistantTranscript.slice(-2);
       renderAssistantTranscript();
       $('assistant-question').value = '';
     } catch (_) {
-      loading.textContent = 'حدث خطأ أثناء الاتصال بخدمة النموذج المحلية.';
-    } finally { $('ask-local').disabled = false; }
+      loading.textContent = 'حدث خطأ أثناء تنفيذ محرك مِداد المحلي.';
+    } finally { $('ask-engine').disabled = false; }
   }
 
   async function initialize() {
@@ -688,8 +673,7 @@
     $('search-tools').addEventListener('click', searchTools);
     $('tools-search').addEventListener('keydown', (event) => { if (event.key === 'Enter') searchTools(); });
     $('tools-category').addEventListener('change', searchTools);
-    $('refresh-models').addEventListener('click', loadLocalModels);
-    $('ask-local').addEventListener('click', askLocalAssistant);
+    $('ask-engine').addEventListener('click', askMidadAssistant);
     $('clear-assistant').addEventListener('click', clearAssistantConversation);
     $('compare-concepts').addEventListener('click', compareConcepts);
     $('nav-settings').addEventListener('click', () => showPage('settings'));
@@ -697,7 +681,7 @@
     $('cancel-settings').addEventListener('click', () => showPage('dashboard'));
     updateScanButton();
     await loadToolCategories();
-    await loadLocalModels();
+    await loadEngineStatus();
   }
 
   initialize().catch(() => toast('تعذر تهيئة Midad Cyber.'));

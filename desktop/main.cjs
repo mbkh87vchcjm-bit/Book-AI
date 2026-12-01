@@ -8,10 +8,11 @@ const Scanner = require('./cyber/core/project-scanner.cjs');
 const Sbom = require('./cyber/core/sbom-export.cjs');
 const ToolRegistry = require('./cyber/core/tool-registry.cjs');
 const AssistantContext = require('./cyber/core/assistant-context.cjs');
-const LocalAI = require('./cyber/core/local-ai.cjs');
+// محرك مِداد الأصلي — نموذج لغوي محلي مدمج يعمل دون Ollama أو أي خدمة خارجية.
+const NativeEngine = require('./cyber/core/native-engine/assistant-engine.cjs');
 const ConversationMemory = require('./cyber/core/conversation-memory.cjs');
 const IpcTrust = require('./cyber/core/ipc-trust.cjs');
-const localAiClient = LocalAI.createLocalAiClient();
+const assistantEngine = NativeEngine.createAssistantEngine();
 
 let mainWindow = null;
 let selectedProjectRoot = null;
@@ -108,18 +109,17 @@ handleTrustedIpc('cyber:search-tools', async (event, input) => {
   return {ok: true, ...ToolRegistry.searchTools(query, category, limit)};
 });
 
-handleTrustedIpc('cyber:list-local-models', async (event) => {
+handleTrustedIpc('cyber:engine-status', async (event) => {
   if (!isTrustedRenderer(event)) return {ok: false, connected: false, models: [], error: 'untrusted-renderer'};
-  return localAiClient.listModels();
+  return assistantEngine.status();
 });
 
-handleTrustedIpc('cyber:ask-local-model', async (event, input) => {
+handleTrustedIpc('cyber:ask-engine', async (event, input) => {
   if (!isTrustedRenderer(event)) return {ok: false, error: 'untrusted-renderer'};
   const now = Date.now();
   if (now - lastAssistantRequestAt < 1200) return {ok: false, error: 'request-rate-limited'};
   lastAssistantRequestAt = now;
   const question = String(input && input.question || '').trim();
-  const model = String(input && input.model || '').trim();
   if (!question || question.length > 4000) return {ok: false, error: 'question-invalid'};
 
   const conversationRevision = assistantConversationRevision;
@@ -127,8 +127,8 @@ handleTrustedIpc('cyber:ask-local-model', async (event, input) => {
   const retrievalInput = ConversationMemory.buildRetrievalInput(question, history);
   const contextObject = buildAssistantContext(retrievalInput.query);
   contextObject.retrieval.usedConversationContext = retrievalInput.usedHistory;
-  const result = await localAiClient.ask({
-    model, question, context: JSON.stringify(contextObject),
+  const result = await assistantEngine.ask({
+    question,
     history: retrievalInput.usedHistory ? history : []
   });
   if (conversationRevision !== assistantConversationRevision) {
@@ -137,14 +137,18 @@ handleTrustedIpc('cyber:ask-local-model', async (event, input) => {
   if (result.ok) {
     assistantConversation = ConversationMemory.appendTurn(history, question, result.answer);
     result.evidence = {
-      retrieval: contextObject.retrieval,
+      retrieval: result.evidence && result.evidence.retrieval
+        ? {...contextObject.retrieval, ...result.evidence.retrieval}
+        : contextObject.retrieval,
       tools: contextObject.toolCatalogue.records.map((tool) => ({
         name: tool.name, knowledgeStatus: tool.knowledgeStatus,
         documentation: tool.documentation
       })),
       concepts: contextObject.securityConcepts.map((concept) => ({
         term: concept.term, references: concept.references
-      }))
+      })),
+      facts: result.evidence && Array.isArray(result.evidence.facts) ? result.evidence.facts : [],
+      validation: result.evidence ? result.evidence.validation : null
     };
   }
   return result;
@@ -296,7 +300,7 @@ handleTrustedIpc('cyber:export-sbom', async () => {
 
 app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false));
-  // Deny Chromium network requests. Main-process model access is fixed to local loopback only.
+  // Deny Chromium network requests entirely. The assistant runs on the built-in local engine only.
   session.defaultSession.webRequest.onBeforeRequest(
     {urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*']},
     (_details, callback) => callback({cancel: true})
