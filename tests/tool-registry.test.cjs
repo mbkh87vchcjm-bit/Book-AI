@@ -137,7 +137,7 @@ test('every tool uses one of the five review_status states and documented set is
   const allowed=new Set(['catalogued','documented','verified','outdated','deprecated']);
   for (const tool of Registry.TOOLS) assert.ok(allowed.has(tool.reviewStatus),`${tool.id}: ${tool.reviewStatus}`);
   const documented=Registry.TOOLS.filter((t)=>t.reviewStatus==='documented');
-  assert.ok(documented.length>=108,`documented=${documented.length}`);
+  assert.ok(documented.length>=148,`documented=${documented.length}`);
   // كل أداة موثّقة يجب أن تحمل مرجعاً رسمياً وتاريخ مراجعة
   for (const tool of documented) {
     assert.ok(tool.documentation,`${tool.id} missing documentation ref`);
@@ -166,4 +166,17 @@ test('exported tool records match the master-plan schema',()=>{
     byStatus[row.review_status]=(byStatus[row.review_status]||0)+1;
   }
   assert.equal(byStatus.documented,Registry.TOOLS.filter((t)=>t.reviewStatus==='documented').length);
+});
+
+test('all documented records are schema-complete and their relatedTools resolve to real registry tools',()=>{
+  const ids=new Set(Registry.TOOLS.map((t)=>t.id));
+  const details=require('../desktop/cyber/core/tool-details.cjs');
+  for (const [key,rec] of Object.entries(details)) {
+    assert.ok(rec.summary && rec.purpose,`${key}: missing summary/purpose`);
+    assert.ok(rec.inputs && rec.inputs.length && rec.outputs && rec.outputs.length,`${key}: missing inputs/outputs`);
+    assert.ok(rec.supportedPlatforms && rec.supportedPlatforms.length,`${key}: missing platforms`);
+    assert.ok(rec.offline && rec.network && rec.risk && rec.limits,`${key}: missing boundaries`);
+    assert.ok(rec.documentation && rec.toolVersion && rec.lastReviewed && rec.reviewStatus,`${key}: missing review fields`);
+    for (const rel of (rec.relatedTools||[])) assert.ok(ids.has(rel),`${key}: dangling relatedTools ref «${rel}»`);
+  }
 });

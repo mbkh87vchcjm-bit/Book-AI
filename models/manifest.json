@@ -3,7 +3,7 @@
   "engine": "midad-native-engine",
   "artifacts": {
     "intent-model.v1.json": {
-      "trainedAt": "2026-12-01T14:59:29.137Z",
+      "trainedAt": "2026-12-01T19:54:40.813Z",
       "bytes": 73868,
       "stats": {
         "rows": 747,
@@ -14,12 +14,12 @@
       ]
     },
     "semantic-model.v1.json": {
-      "trainedAt": "2026-12-01T14:59:31.955Z",
-      "bytes": 494960,
+      "trainedAt": "2026-12-01T19:54:43.617Z",
+      "bytes": 513947,
       "stats": {
-        "vocabulary": 1614,
-        "pairs": 80636,
-        "sentences": 2749
+        "vocabulary": 1679,
+        "pairs": 81751,
+        "sentences": 2791
       },
       "datasetSources": [
         "desktop/cyber/core/tool-registry.cjs (سجلات الأدوات)",
@@ -29,7 +29,7 @@
       ]
     },
     "knowledge-index.v1.json": {
-      "trainedAt": "2026-12-01T14:59:32.014Z",
+      "trainedAt": "2026-12-01T19:54:43.675Z",
       "bytes": 1382,
       "stats": {
         "chunks": 1
@@ -39,5 +39,5 @@
       ]
     }
   },
-  "updatedAt": "2026-12-01T14:59:32.014Z"
+  "updatedAt": "2026-12-01T19:54:43.675Z"
 }

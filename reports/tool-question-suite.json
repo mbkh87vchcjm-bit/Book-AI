@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-01T15:08:02.606Z",
+  "ranAt": "2026-12-01T19:56:34.421Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -174,8 +174,8 @@
         "tool:ollama",
         "tool:mimikatz",
         "tool:netcat",
-        "concept:SEC-API-TOKEN-001",
-        "concept:SEC-CRED-001"
+        "tool:socat",
+        "concept:SEC-API-TOKEN-001"
       ],
       "pass": true,
       "checks": {
@@ -373,8 +373,8 @@
         "tool:thunder-client",
         "tool:mimikatz",
         "tool:netcat",
-        "concept:SEC-API-TOKEN-001",
-        "concept:SEC-CRED-001"
+        "tool:socat",
+        "concept:SEC-API-TOKEN-001"
       ],
       "pass": true,
       "checks": {
@@ -434,8 +434,8 @@
         "tool:gcp-cli",
         "tool:azure-cli",
         "tool:aws-cli",
-        "tool:google-cloud-cli",
-        "tool:hugging-face-cli"
+        "tool:chromadb",
+        "tool:google-cloud-cli"
       ],
       "pass": true,
       "checks": {
@@ -571,8 +571,8 @@
         "tool:outguess",
         "tool:mimikatz",
         "tool:netcat",
-        "concept:SEC-API-TOKEN-001",
-        "concept:SEC-CRED-001"
+        "tool:socat",
+        "concept:SEC-API-TOKEN-001"
       ],
       "pass": true,
       "checks": {
@@ -651,8 +651,8 @@
         "tool:hydra",
         "tool:mimikatz",
         "tool:netcat",
-        "concept:SEC-API-TOKEN-001",
-        "concept:SEC-CRED-001"
+        "tool:socat",
+        "concept:SEC-API-TOKEN-001"
       ],
       "pass": true,
       "checks": {
@@ -1265,7 +1265,7 @@
         "concept:SEC-VULN-001",
         "concept:SEC-CVE-001",
         "concept:SEC-CVSS-001",
-        "concept:SEC-SQLI-001",
+        "concept:SEC-SCA-001",
         "concept:SEC-SUPPLY-CHAIN-001"
       ],
       "pass": true,
@@ -1305,10 +1305,10 @@
       "predictedIntent": "concept_compare",
       "topDocuments": [
         "concept:SEC-ENCODING-001",
-        "concept:SEC-ENCRYPT-001",
-        "concept:SEC-CRYPTO-FAIL-001",
         "tool:cyberchef",
-        "tool:strings"
+        "tool:strings",
+        "concept:SEC-INPUT-001",
+        "concept:SEC-SCAN-001"
       ],
       "pass": true,
       "checks": {
@@ -1369,9 +1369,9 @@
       "topDocuments": [
         "concept:SEC-AUTHZ-001",
         "concept:SEC-AUTHN-001",
-        "concept:SEC-AUTH-FAIL-001",
         "concept:SEC-BAC-001",
-        "concept:SEC-MFA-001"
+        "concept:SEC-AUTH-FAIL-001",
+        "concept:SEC-RBAC-001"
       ],
       "pass": true,
       "checks": {
@@ -1391,7 +1391,8 @@
       "predictedIntent": "source_question",
       "topDocuments": [
         "tool:ollama",
-        "tool:dig"
+        "tool:dig",
+        "tool:hping3"
       ],
       "pass": true,
       "checks": {
@@ -1542,9 +1543,9 @@
       "topDocuments": [
         "concept:SEC-CRED-001",
         "tool:john",
+        "tool:hash-identifier",
         "tool:7zcrack",
-        "tool:age",
-        "tool:bitlocker"
+        "tool:age"
       ],
       "pass": true,
       "checks": {
@@ -1563,10 +1564,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-WEB-TEST-001",
-        "concept:SEC-PENTEST-001",
         "concept:SEC-EXPLOIT-001",
+        "concept:SEC-PENTEST-001",
         "tool:ropgadget",
-        "tool:cewl"
+        "tool:one-gadget"
       ],
       "pass": true,
       "checks": {
@@ -1644,11 +1645,11 @@
       "expectedTool": null,
       "predictedIntent": "follow_up",
       "topDocuments": [
-        "concept:SEC-VULN-001",
-        "tool:afl",
-        "concept:SEC-SQLI-001",
-        "tool:netcat",
-        "tool:garak"
+        "tool:honggfuzz",
+        "tool:radamsa",
+        "tool:libfuzzer",
+        "tool:boofuzz",
+        "concept:SEC-VULN-001"
       ],
       "pass": true,
       "checks": {
@@ -1685,8 +1686,8 @@
         "concept:SEC-PENTEST-001",
         "tool:metasploit",
         "concept:SEC-WEB-TEST-001",
-        "concept:SEC-EXPLOIT-001",
-        "concept:SEC-MOBILE-TEST-001"
+        "concept:SEC-NET-TEST-001",
+        "concept:SEC-EXPLOIT-001"
       ],
       "pass": true,
       "checks": {
@@ -1706,9 +1707,9 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-WEB-TEST-001",
+        "concept:SEC-MOBILE-TEST-001",
         "concept:SEC-OWASP-TOP10-001",
         "concept:SEC-ASVS-001",
-        "concept:SEC-MOBILE-TEST-001",
         "tool:owasp-zap"
       ],
       "pass": true,
@@ -1770,11 +1771,11 @@
       "expectedTool": null,
       "predictedIntent": "concept_definition",
       "topDocuments": [
-        "concept:SEC-PENTEST-001",
         "concept:SEC-REPORT-001",
+        "concept:SEC-PENTEST-001",
         "tool:metasploit",
-        "tool:mimikatz",
-        "concept:SEC-EXPLOIT-001"
+        "tool:commix",
+        "tool:sqlmap"
       ],
       "pass": true,
       "checks": {
@@ -1782,7 +1783,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "منهجية اختبار الاختراق (Penetration Testing Methodology): إطار عمل منظم لاختبار أمن الهدف داخل نطاق مصرح به، وتمر مراحله"
+      "answerPreview": "التقرير وإثبات النتائج (Reporting & Evidence): توثيق نتائج الاختبار في تقرير قابل للتنفيذ: لكل نتيجة وصف تقني، أثر قابل "
     },
     {
       "id": "b088",
@@ -1795,9 +1796,9 @@
       "topDocuments": [
         "concept:SEC-RECON-001",
         "tool:eslint-security",
-        "concept:SEC-WEB-TEST-001",
         "concept:SEC-DAST-001",
-        "concept:SEC-PENTEST-001"
+        "concept:SEC-SAST-001",
+        "concept:SEC-WEB-TEST-001"
       ],
       "pass": true,
       "checks": {

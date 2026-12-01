@@ -39,13 +39,18 @@ test('unmatched topics are explicitly marked as having no local evidence',()=>{
 });
 
 test('tool context distinguishes unreviewed tool records',()=>{
-  const context=Builder.buildAssistantContext('أخبرني عن Photon');
-  const record=context.toolCatalogue.records.find((tool)=>tool.name==='Photon');
+  const Registry=require('../desktop/cyber/core/tool-registry.cjs');
+  // اختيار ديناميكي: أداة مفهرسة وأداة موثّقة — لا ينكسر الاختبار مع توثيق دفعات جديدة
+  const catalogued=Registry.TOOLS.find((t)=>t.reviewStatus==='catalogued');
+  const documented=Registry.TOOLS.find((t)=>t.reviewStatus==='documented');
+  assert.ok(catalogued && documented);
+  const context=Builder.buildAssistantContext('أخبرني عن '+catalogued.name);
+  const record=context.toolCatalogue.records.find((tool)=>tool.name===catalogued.name);
   assert.ok(record);
   assert.equal(record.knowledgeStatus,'catalogued-needs-review');
   assert.equal(record.purpose,null);
   // الأداة الموثّقة تظهر بحالتها المراجَعة وغرضها — التمييز بين الحالتين قائم
-  const reviewed=Builder.buildAssistantContext('أخبرني عن Sherlock').toolCatalogue.records.find((tool)=>tool.name==='Sherlock');
+  const reviewed=Builder.buildAssistantContext('أخبرني عن '+documented.name).toolCatalogue.records.find((tool)=>tool.name===documented.name);
   assert.equal(reviewed.knowledgeStatus,'reviewed-summary');
   assert.ok(reviewed.purpose);
 });
