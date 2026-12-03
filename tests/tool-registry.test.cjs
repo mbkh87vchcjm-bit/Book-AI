@@ -147,7 +147,7 @@ test('every tool uses one of the five review_status states and documented set is
   const allowed=new Set(['catalogued','documented','verified','outdated','deprecated']);
   for (const tool of Registry.TOOLS) assert.ok(allowed.has(tool.reviewStatus),`${tool.id}: ${tool.reviewStatus}`);
   const documented=Registry.TOOLS.filter((t)=>t.reviewStatus==='documented');
-  assert.ok(documented.length>=316,`documented=${documented.length}`);
+  assert.ok(documented.length>=356,`documented=${documented.length}`);
   // كل أداة موثّقة يجب أن تحمل مرجعاً رسمياً وتاريخ مراجعة
   for (const tool of documented) {
     assert.ok(tool.documentation,`${tool.id} missing documentation ref`);

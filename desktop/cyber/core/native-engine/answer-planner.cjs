@@ -94,8 +94,30 @@ function plan(understanding, pack) {
   }
 
   switch (intent) {
-    case 'tool_lookup':
     case 'no_answer_check': {
+      // أسئلة التحقق من الوجود («هل يوجد توثيق لـ...؟»): تُجاب إيجاباً فقط مع كيان
+      // محدد بالاسم أو دليل معرفي حقيقي مطابق للموضوع؛ فرط المطابقة اللغوية الضعيفة
+      // (درجات أقل من عتبة الجودة) والمطابقات العامة العابرة لا تفتح البوابة —
+      // الامتناع الصريح أصدق من إجابة مبنية على ضوضاء.
+      const strongEntities = understanding.entities.tools
+        .concat(understanding.entities.concepts)
+        .filter((item) => item.method && item.method !== 'generic');
+      const hasEntity = strongEntities.length > 0;
+      const top = documents[0];
+      const MIN_EVIDENCE_SCORE = 30;
+      if (!hasEntity && (!top || (top.score || 0) < MIN_EVIDENCE_SCORE)) {
+        return {
+          kind: PLAN_KINDS.NO_ANSWER,
+          intent, language,
+          blocks: [{type: PLAN_KINDS.NO_ANSWER, query: understanding.text}],
+          citations: [],
+          requiresAbstention: true
+        };
+      }
+      // دليل كافٍ أو كيان محدد — يُعالج كطلب تعريف أداتي أدناه
+    }
+    // fall through
+    case 'tool_lookup': {
       const toolDocs = documents.filter((doc) => doc.type === 'tool');
       const primary = toolDocs[0] || documents[0];
       const ref = cite(primary);

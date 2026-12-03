@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-03T16:39:14.469Z",
+  "ranAt": "2026-12-03T16:51:29.595Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -172,10 +172,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:ollama",
-        "tool:langchain",
-        "tool:mimikatz",
-        "tool:uncompyle6",
-        "tool:jwt-cracker"
+        "tool:rsactftool",
+        "tool:xortool",
+        "tool:pkcrack",
+        "tool:langchain"
       ],
       "pass": true,
       "checks": {
@@ -272,10 +272,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:graphql-map",
+        "tool:graphqler",
+        "tool:inql",
         "tool:graphql-cop",
-        "tool:graphql-voyager",
-        "tool:altair-graphql",
-        "tool:graphql-playground"
+        "tool:graphql-voyager"
       ],
       "pass": true,
       "checks": {
@@ -430,8 +430,8 @@
       "topDocuments": [
         "tool:google-cloud-cli",
         "tool:azure-cli",
-        "tool:opa-gatekeeper",
         "tool:hugging-face-cli",
+        "tool:forseti-security",
         "tool:scoutsuite"
       ],
       "pass": true,
@@ -566,10 +566,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:outguess",
-        "tool:mimikatz",
-        "tool:uncompyle6",
-        "tool:jwt-cracker",
-        "tool:sagemath"
+        "tool:rsactftool",
+        "tool:xortool",
+        "tool:pkcrack",
+        "tool:mimikatz"
       ],
       "pass": true,
       "checks": {
@@ -615,7 +615,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "CrackStation — الأداة مسجلة في موسوعة الباحث ضمن فئة «التشفير وكلمات السر» (دفعة 4)؛ تفاصيلها الفنية قيد المراجعة.\nOffli"
+      "answerPreview": "CrackStation — خدمة وقاعدة بيانات جداول قوسية ضخمة للتحقق من بصمات كلمات المرور الضعيفة (hash lookup).\nPurpose: التحقق م"
     },
     {
       "id": "b029",
@@ -646,10 +646,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:hydra",
-        "tool:mimikatz",
-        "tool:uncompyle6",
-        "tool:jwt-cracker",
-        "tool:sagemath"
+        "tool:rsactftool",
+        "tool:xortool",
+        "tool:pkcrack",
+        "tool:mimikatz"
       ],
       "pass": true,
       "checks": {
@@ -1145,8 +1145,8 @@
       "topDocuments": [
         "concept:SEC-HASH-001",
         "concept:AI-TOKEN-001",
-        "concept:SEC-INTEGRITY-001",
         "concept:SEC-ENCRYPT-001",
+        "concept:SEC-INTEGRITY-001",
         "tool:openssl"
       ],
       "pass": true,
@@ -1249,8 +1249,8 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-DAST-001",
-        "concept:SEC-IAST-001",
-        "concept:SEC-SAST-001"
+        "concept:SEC-SAST-001",
+        "concept:SEC-IAST-001"
       ],
       "pass": true,
       "checks": {
@@ -1272,8 +1272,8 @@
         "concept:SEC-VULN-001",
         "concept:SEC-CVE-001",
         "concept:SEC-CVSS-001",
-        "concept:SEC-SQLI-001",
-        "concept:SEC-INJECTION-001"
+        "concept:SEC-SCA-001",
+        "concept:SEC-SCAN-001"
       ],
       "pass": true,
       "checks": {
@@ -1379,8 +1379,8 @@
       "topDocuments": [
         "concept:SEC-AUTHZ-001",
         "concept:SEC-AUTHN-001",
-        "concept:SEC-BAC-001",
         "concept:SEC-AUTH-FAIL-001",
+        "concept:SEC-BAC-001",
         "concept:SEC-IDOR-001"
       ],
       "pass": true,
@@ -1400,8 +1400,8 @@
       "expectedTool": null,
       "predictedIntent": "source_question",
       "topDocuments": [
-        "tool:llamaindex",
         "tool:ollama",
+        "tool:llamaindex",
         "tool:dig",
         "concept:AI-CONTEXT-001",
         "tool:hping3"
@@ -1412,7 +1412,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "من السجل المحلي «LlamaIndex»: LlamaIndex llamaindex  الذكاء الاصطناعي والبحث المعرفي AI & Knowledge إطار عمل لبناء تطبيق"
+      "answerPreview": "من السجل المحلي «Ollama»: جودة الإجابة والسرعة تعتمدان على النموذج والذاكرة والعتاد\n\n\n\nالمصادر المعتمدة (سجلات مِداد الم"
     },
     {
       "id": "b068",
@@ -1453,7 +1453,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Ghauri — أداة متخصصة في اكتشاف واستغلال ثغرات حقن SQL آلياً بدعم قواعد بيانات متعددة.\nالغرض: اختبار مقاومة تطبيقات الويب"
+      "answerPreview": "لا يتضمّن فهرس مِداد المحلي حالياً سجلاً مؤكداً يجيب عن هذا السؤال. لن أخمّن أسماء الأدوات أو إصداراتها أو مدخلاتها أو م"
     },
     {
       "id": "b070",
@@ -1561,7 +1561,7 @@
         "tool:7zcrack",
         "tool:age",
         "tool:bitlocker",
-        "tool:crackstation"
+        "tool:crowbar"
       ],
       "pass": true,
       "checks": {
@@ -1581,9 +1581,9 @@
       "topDocuments": [
         "concept:SEC-WEB-TEST-001",
         "concept:SEC-AUTHN-001",
-        "tool:joomscan",
         "concept:SEC-EXPLOIT-001",
-        "concept:SEC-DAST-001"
+        "concept:SEC-DAST-001",
+        "tool:ropgadget"
       ],
       "pass": true,
       "checks": {
@@ -1682,10 +1682,11 @@
       "expectedTool": null,
       "predictedIntent": "follow_up",
       "topDocuments": [
+        "tool:insomnia",
         "concept:SEC-SQLI-001",
+        "tool:hydrabus",
         "tool:cloudmapper",
-        "tool:assetfinder",
-        "tool:insomnia"
+        "tool:assetfinder"
       ],
       "pass": true,
       "checks": {
@@ -1726,10 +1727,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-WEB-TEST-001",
+        "tool:skipfish",
         "concept:SEC-OWASP-TOP10-001",
-        "tool:katana",
         "concept:SEC-ASVS-001",
-        "tool:skipfish"
+        "tool:katana"
       ],
       "pass": true,
       "checks": {
@@ -1792,9 +1793,9 @@
       "topDocuments": [
         "concept:SEC-PENTEST-001",
         "concept:SEC-REPORT-001",
-        "tool:metasploit",
         "tool:pacu",
-        "tool:commix"
+        "tool:metasploit",
+        "tool:coercer"
       ],
       "pass": true,
       "checks": {
@@ -1814,10 +1815,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-RECON-001",
+        "tool:abuseipdb",
+        "tool:whoisxml-api",
         "tool:eslint-security",
-        "concept:SEC-WEB-TEST-001",
-        "concept:SEC-PENTEST-001",
-        "concept:SEC-MOBILE-TEST-001"
+        "concept:SEC-WEB-TEST-001"
       ],
       "pass": true,
       "checks": {

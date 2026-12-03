@@ -10,7 +10,7 @@ desktop/cyber/core/
 ├── native-engine/        المحرك اللغوي المحلي (12 وحدة) — بلا اعتماديات خارجية
 ├── training/             خط التدريب والتقييم (سكربتات Node)
 ├── tool-registry.cjs     سجل الأدوات (808 أداة: جرد الباحث + موسوعة 798)
-├── tool-details.cjs      تفاصيل الأدوات الموثّقة (316 أداة — مخطط review_status بخمس حالات)
+├── tool-details.cjs      تفاصيل الأدوات الموثّقة (356 أداة — مخطط review_status بخمس حالات)
 ├── export-tool-records.cjs  تصدير datasets/tools/tool_records.jsonl قابل للتكرار
 ├── researcher-catalogue.cjs  بيانات موسوعة الباحث التدريبية (798 أداة — بيانات مؤلفة لا مراجع)
 ├── cyber-knowledge.js    قاعدة المفاهيم (~35 مفهوماً ثنائي اللغة) — UMD يعمل في Node والمتصفح
