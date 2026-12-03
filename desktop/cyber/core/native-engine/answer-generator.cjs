@@ -29,13 +29,17 @@ function fieldLabel(field, language) {
       summary: 'الملخص', purpose: 'الغرض', inputs: 'المدخلات', outputs: 'المخرجات',
       offline: 'العمل دون إنترنت', network: 'الاتصال الشبكي', risk: 'ملاحظة السلامة',
       limits: 'القيود', documentation: 'التوثيق', definition: 'التعريف',
-      distinction: 'التمييز عن غيره', example: 'مثال', domain: 'المجال'
+      distinction: 'التمييز عن غيره', example: 'مثال', domain: 'المجال',
+      types: 'الأنواع', mechanism: 'الآلية', uses: 'الاستخدامات',
+      similarTerms: 'مصطلحات مشابهة', sources: 'المصادر'
     },
     en: {
       summary: 'Summary', purpose: 'Purpose', inputs: 'Inputs', outputs: 'Outputs',
       offline: 'Offline operation', network: 'Network requirement', risk: 'Safety note',
       limits: 'Limits', documentation: 'Documentation', definition: 'Definition',
-      distinction: 'Distinction', example: 'Example', domain: 'Domain'
+      distinction: 'Distinction', example: 'Example', domain: 'Domain',
+      types: 'Types', mechanism: 'Mechanism', uses: 'Uses',
+      similarTerms: 'Similar terms', sources: 'Sources'
     }
   };
   return (labels[language] || labels.ar)[field] || field;
@@ -114,9 +118,27 @@ function renderConceptProfile(block, language) {
     return concept ? (language === 'en' ? concept.term : concept.ar) : id;
   });
   const lines = [];
+  // حقول التوسعة الجديدة (الأنواع، الآلية، الاستخدامات، المصطلحات المشابهة، القيود، المصادر)
+  const renderExpanded = (lang) => {
+    const out = [];
+    const sep = lang === 'en' ? '; ' : '؛ ';
+    const listSep = lang === 'en' ? ', ' : '، ';
+    if (meta.types && meta.types.length) {
+      out.push(fieldLabel('types', lang) + ': ' + meta.types.map((t) => t.name + ' (' + t.note + ')').join(sep));
+    }
+    if (meta.mechanism) out.push(fieldLabel('mechanism', lang) + ': ' + meta.mechanism);
+    if (meta.uses && meta.uses.length) out.push(fieldLabel('uses', lang) + ': ' + meta.uses.join(listSep));
+    if (meta.similarTerms && meta.similarTerms.length) {
+      out.push(fieldLabel('similarTerms', lang) + ': ' + meta.similarTerms.map((s) => s.term + ' — ' + s.difference).join(sep));
+    }
+    if (meta.limits && meta.limits.length) out.push(fieldLabel('limits', lang) + ': ' + meta.limits.join(listSep));
+    if (meta.sources && meta.sources.length) out.push(fieldLabel('sources', lang) + ': ' + meta.sources.join(listSep));
+    return out;
+  };
   if (language === 'en') {
     lines.push(meta.term + ' (' + meta.arabic + '): ' + (meta.definition || ''));
     if (meta.distinction) lines.push('Distinction: ' + meta.distinction);
+    lines.push(...renderExpanded('en'));
     if (meta.example) lines.push('Example: ' + meta.example);
     const contrasts = conceptNames(meta.contrastsWith);
     if (contrasts.length) {
@@ -125,6 +147,7 @@ function renderConceptProfile(block, language) {
   } else {
     lines.push(meta.arabic + ' (' + meta.term + '): ' + (meta.definition || ''));
     if (meta.distinction) lines.push('التمييز: ' + meta.distinction);
+    lines.push(...renderExpanded('ar'));
     if (meta.example) lines.push('مثال: ' + meta.example);
     const contrasts = conceptNames(meta.contrastsWith);
     if (contrasts.length) {

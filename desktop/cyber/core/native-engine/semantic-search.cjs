@@ -126,7 +126,12 @@ function buildIndex(options) {
   for (const concept of Knowledge.concepts) {
     const text = [
       concept.term, concept.ar, (concept.aliases || []).join(' '),
-      concept.domain, concept.definition, concept.distinction, concept.example
+      concept.domain, concept.definition, concept.distinction, concept.example,
+      // حقول التوسعة: تُفهرس لتحسين الاسترجاع ودعم إجابات أعمق
+      (concept.types || []).map((t) => t.name + ' ' + t.note).join(' '),
+      concept.mechanism, (concept.uses || []).join(' '),
+      (concept.similarTerms || []).map((s) => s.term + ' ' + s.difference).join(' '),
+      (concept.limits || []).join(' ')
     ].join(' ');
     documents.push({
       id: 'concept:' + concept.id,
@@ -138,6 +143,9 @@ function buildIndex(options) {
         definition: concept.definition, distinction: concept.distinction,
         example: concept.example, domain: concept.domain,
         contrastsWith: concept.contrastsWith || [], related: concept.related || [],
+        types: concept.types || [], mechanism: concept.mechanism || '',
+        uses: concept.uses || [], similarTerms: concept.similarTerms || [],
+        limits: concept.limits || [], sources: concept.sources || [],
         references: Knowledge.getReferences(concept)
       }
     });
