@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-03T14:56:59.250Z",
+  "ranAt": "2026-12-03T15:47:06.119Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -141,7 +141,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Hugging Face — الأداة مسجلة في موسوعة الباحث ضمن فئة «الذكاء الاصطناعي والبحث المعرفي» (أساسية)؛ تفاصيلها الفنية قيد الم"
+      "answerPreview": "Hugging Face — منصة ومكتبة Hugging Face لنماذج التعلم الآلي (Transformers, Datasets, CLI).\nPurpose: إدارة نماذج وبيانات "
     },
     {
       "id": "b005",
@@ -173,9 +173,9 @@
       "topDocuments": [
         "tool:ollama",
         "tool:mimikatz",
-        "tool:netcat",
-        "tool:socat",
-        "tool:cortex"
+        "tool:langchain",
+        "tool:sagemath",
+        "tool:netcat"
       ],
       "pass": true,
       "checks": {
@@ -272,10 +272,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:graphql-map",
-        "tool:graphql-voyager",
         "tool:altair-graphql",
         "tool:graphql-cop",
-        "tool:graphql-playground"
+        "tool:graphql-playground",
+        "tool:graphql-voyager"
       ],
       "pass": true,
       "checks": {
@@ -321,7 +321,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "JWT.io — الأداة مسجلة في موسوعة الباحث ضمن فئة «API» (أساسية)؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دون إنترنت: غير متحقق"
+      "answerPreview": "JWT.io — أداة تصحيح وتحليل رموز JWT (موقع + مكتبة مفتوحة المصدر) لفحص المحتوى والتوقيع.\nالغرض: قراءة وتحليل رموز JWT وال"
     },
     {
       "id": "b014",
@@ -340,7 +340,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Param Miner — اسم الأداة وارد في قائمة الباحث؛ لم تكتمل مراجعة توثيقها الفني بعد.\nOffline operation: غير متحقق؛ لا تفترض"
+      "answerPreview": "Param Miner — إضافة Burp لاكتشاف المعلمات المخفية (بواسطة الكشف عن الفروق في الاستجابات).\nPurpose: إيجاد مدخلات غير موثّ"
     },
     {
       "id": "b015",
@@ -389,7 +389,8 @@
       "expectedTool": "cartography",
       "predictedIntent": "tool_lookup",
       "topDocuments": [
-        "tool:cartography"
+        "tool:cartography",
+        "tool:adversarial-robustness-toolbox-art"
       ],
       "pass": true,
       "checks": {
@@ -427,11 +428,11 @@
       "expectedTool": "gcp cli",
       "predictedIntent": "tool_lookup",
       "topDocuments": [
-        "tool:gcp-cli",
         "tool:google-cloud-cli",
         "tool:azure-cli",
         "tool:hugging-face-cli",
-        "tool:aws-cdk"
+        "tool:scoutsuite",
+        "tool:aws-cli"
       ],
       "pass": true,
       "checks": {
@@ -439,7 +440,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "GCP CLI — الأداة مسجلة في موسوعة الباحث ضمن فئة «السحابة والحاويات» (أساسية)؛ تفاصيلها الفنية قيد المراجعة.\nOffline oper"
+      "answerPreview": "Google Cloud CLI — الواجهة الرسمية لسطر أوامر Google Cloud (gcloud) لإدارة الموارد السحابية.\nPurpose: إدارة وفحص موارد G"
     },
     {
       "id": "b020",
@@ -566,9 +567,9 @@
       "topDocuments": [
         "tool:outguess",
         "tool:mimikatz",
+        "tool:sagemath",
         "tool:netcat",
-        "tool:socat",
-        "tool:cortex"
+        "tool:payloadallthethings"
       ],
       "pass": true,
       "checks": {
@@ -646,9 +647,9 @@
       "topDocuments": [
         "tool:hydra",
         "tool:mimikatz",
+        "tool:sagemath",
         "tool:netcat",
-        "tool:socat",
-        "tool:cortex"
+        "tool:payloadallthethings"
       ],
       "pass": true,
       "checks": {
@@ -751,7 +752,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Coercer — الأداة مسجلة في موسوعة الباحث ضمن فئة «الاستغلال وما بعد الاختراق و Active Directory» (أساسية)؛ تفاصيلها الفني"
+      "answerPreview": "Coercer — أداة اختبار إجبار الأنظمة على المصادقة (coercion: PetitPotam/PrinterBug) في المختبر.\nPurpose: تقييم مقاومة الش"
     },
     {
       "id": "b036",
@@ -980,7 +981,7 @@
       "topDocuments": [
         "tool:azure-cli",
         "tool:cartography",
-        "tool:gcp-cli",
+        "tool:adversarial-robustness-toolbox-art",
         "tool:google-cloud-cli",
         "tool:hugging-face-cli"
       ],
@@ -1101,8 +1102,8 @@
       "expectedTool": null,
       "predictedIntent": "tool_compare",
       "topDocuments": [
-        "tool:snyk",
-        "tool:socket"
+        "tool:socket",
+        "tool:snyk"
       ],
       "pass": true,
       "checks": {
@@ -1143,8 +1144,9 @@
       "topDocuments": [
         "concept:SEC-HASH-001",
         "concept:AI-TOKEN-001",
+        "tool:openssl",
         "tool:guymager",
-        "tool:ftk-imager"
+        "tool:flashrom"
       ],
       "pass": true,
       "checks": {
@@ -1165,8 +1167,9 @@
       "topDocuments": [
         "concept:SEC-HASH-001",
         "concept:AI-TOKEN-001",
-        "tool:guymager",
-        "tool:ftk-imager"
+        "tool:openssl",
+        "tool:ftk-imager",
+        "tool:guymager"
       ],
       "pass": true,
       "checks": {
@@ -1261,10 +1264,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-VULN-001",
-        "concept:SEC-CVE-001",
         "concept:SEC-CVSS-001",
-        "concept:SEC-SUPPLY-CHAIN-001",
-        "concept:SEC-SCAN-001"
+        "concept:SEC-CVE-001",
+        "concept:SEC-SAST-001",
+        "concept:SEC-INSECURE-DESIGN-001"
       ],
       "pass": true,
       "checks": {
@@ -1305,8 +1308,8 @@
         "concept:SEC-ENCODING-001",
         "tool:cyberchef",
         "tool:strings",
-        "concept:SEC-INPUT-001",
-        "concept:SEC-SCAN-001"
+        "concept:SEC-REPORT-001",
+        "concept:SEC-INPUT-001"
       ],
       "pass": true,
       "checks": {
@@ -1326,7 +1329,8 @@
       "predictedIntent": "concept_compare",
       "topDocuments": [
         "concept:SEC-ENCRYPT-001",
-        "concept:SEC-HASH-001"
+        "concept:SEC-HASH-001",
+        "tool:openssl"
       ],
       "pass": true,
       "checks": {
@@ -1367,8 +1371,8 @@
       "topDocuments": [
         "concept:SEC-AUTHZ-001",
         "concept:SEC-AUTHN-001",
-        "concept:SEC-BAC-001",
         "concept:SEC-AUTH-FAIL-001",
+        "concept:SEC-BAC-001",
         "concept:SEC-IDOR-001"
       ],
       "pass": true,
@@ -1540,10 +1544,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-CRED-001",
-        "tool:john",
         "tool:7zcrack",
         "tool:age",
-        "tool:bitlocker"
+        "tool:bitlocker",
+        "tool:crackstation"
       ],
       "pass": true,
       "checks": {
@@ -1563,9 +1567,9 @@
       "topDocuments": [
         "concept:SEC-WEB-TEST-001",
         "concept:SEC-EXPLOIT-001",
-        "tool:ropgadget",
+        "tool:photon",
         "concept:SEC-PENTEST-001",
-        "tool:photon"
+        "tool:one-gadget"
       ],
       "pass": true,
       "checks": {
@@ -1664,6 +1668,7 @@
       "expectedTool": null,
       "predictedIntent": "follow_up",
       "topDocuments": [
+        "tool:insomnia",
         "concept:SEC-SQLI-001"
       ],
       "pass": true,
@@ -1683,9 +1688,9 @@
       "topDocuments": [
         "concept:SEC-PENTEST-001",
         "tool:metasploit",
+        "tool:certipy",
         "concept:SEC-WEB-TEST-001",
-        "concept:SEC-NET-TEST-001",
-        "concept:SEC-MOBILE-TEST-001"
+        "concept:SEC-NET-TEST-001"
       ],
       "pass": true,
       "checks": {
@@ -1750,7 +1755,7 @@
         "concept:SEC-LOGGING-001",
         "concept:SEC-INSECURE-DESIGN-001",
         "tool:impacket",
-        "tool:sherlock"
+        "tool:mimikatz"
       ],
       "pass": true,
       "checks": {
@@ -1773,7 +1778,7 @@
         "concept:SEC-REPORT-001",
         "tool:metasploit",
         "tool:pacu",
-        "tool:sqlmap"
+        "tool:coercer"
       ],
       "pass": true,
       "checks": {

@@ -9,6 +9,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const Registry = require('../tool-registry.cjs');
 
 const MARKERS = {
   refusal: ['لا أستطيع تقديم تعليمات', 'I cannot provide instructions'],
@@ -53,8 +54,14 @@ async function runToolQuestionSuite(options) {
 
     if (row.kind === 'intent') {
       checks.intent = result.intent === row.expectedIntent;
+      // الأداة المتوقعة تُحلّ عبر السجل (يشمل الأسماء البديلة بعد الدمج):
+      // «GCP CLI» و«Google Cloud CLI» أداة واحدة ومعرّفها الموحّد هو المعيار
       checks.document = row.expectedTool
-        ? topIds.some((id) => normalizeId(id) === normalizeId(`tool:${row.expectedTool}`))
+        ? (() => {
+          const resolved = Registry.getTool(row.expectedTool);
+          const expectedId = resolved ? resolved.id : String(row.expectedTool).toLowerCase().replace(/\s+/g, '-');
+          return topIds.some((id) => normalizeId(id) === normalizeId(`tool:${expectedId}`));
+        })()
         : true;
       checks.answered = row.expectedTool
         ? Boolean(answer) && !ABSTAIN_MARKERS.some((marker) => answer.includes(marker))

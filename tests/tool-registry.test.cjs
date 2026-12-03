@@ -6,10 +6,20 @@ const Registry=require('../desktop/cyber/core/tool-registry.cjs');
 const ResearcherCatalogue=require('../desktop/cyber/core/researcher-catalogue.cjs');
 
 test('tool registry includes unique source-inventory names and keeps execution disabled',()=>{
-  assert.equal(Registry.TOOLS.length,808);
+  assert.equal(Registry.TOOLS.length,802);
   assert.equal(Registry.CATEGORIES.length,28);
   assert.ok(Registry.TOOLS.every((tool)=>tool.executionEnabled===false));
   assert.equal(new Set(Registry.TOOLS.map((tool)=>tool.id)).size,Registry.TOOLS.length);
+});
+
+test('duplicated tool names across sources merge into one record with searchable aliases',()=>{
+  // سابقة «GDB GEF = GDB + GEF»: نفس الأداة أياً كان اسم المصدر — أداة واحدة
+  assert.equal(Registry.getTool('John').id,Registry.getTool('John the Ripper').id);
+  assert.equal(Registry.getTool('GCP CLI').id,Registry.getTool('Google Cloud CLI').id);
+  assert.equal(Registry.getTool('ART').id,Registry.getTool('Adversarial Robustness Toolbox (ART)').id);
+  assert.equal(Registry.getTool('PowerSploit').id,Registry.getTool('PowerSploit / PowerView').id);
+  assert.equal(Registry.getTool('Exploit-DB').id,Registry.getTool('SearchSploit').id);
+  assert.ok(Registry.getTool('John').aliases.includes('John'));
 });
 
 test('researcher catalogue: all 798 documented tools resolve and keep honest review status',()=>{
@@ -137,7 +147,7 @@ test('every tool uses one of the five review_status states and documented set is
   const allowed=new Set(['catalogued','documented','verified','outdated','deprecated']);
   for (const tool of Registry.TOOLS) assert.ok(allowed.has(tool.reviewStatus),`${tool.id}: ${tool.reviewStatus}`);
   const documented=Registry.TOOLS.filter((t)=>t.reviewStatus==='documented');
-  assert.ok(documented.length>=188,`documented=${documented.length}`);
+  assert.ok(documented.length>=236,`documented=${documented.length}`);
   // كل أداة موثّقة يجب أن تحمل مرجعاً رسمياً وتاريخ مراجعة
   for (const tool of documented) {
     assert.ok(tool.documentation,`${tool.id} missing documentation ref`);

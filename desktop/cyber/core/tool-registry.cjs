@@ -72,7 +72,12 @@ const ALIASES = Object.freeze({
   'prowler pro':'Prowler','scoutsuite pro':'ScoutSuite','ffuf-fuzz':'ffuf',
   'metasploit-db':'Metasploit','gdb-peda':'Peda','gdb peda':'Peda',
   'gcloud cli':'Google Cloud CLI','vol.py':'Volatility','pulse view':'PulseView',
-  'kube-bench run':'Kube-bench','yara x':'YARA-X','hash identifier':'Hash-Identifier'
+  'kube-bench run':'Kube-bench','yara x':'YARA-X','hash identifier':'Hash-Identifier',
+  // أدوات مكررة بين موسوعة الباحث والجرد القديم — أداة واحدة بعدة أسماء
+  // (سابقة: «GDB GEF» = «GDB + GEF»)؛ الأسماء البديلة تبقى قابلة للبحث
+  'john':'John the Ripper','gcp cli':'Google Cloud CLI','art':'Adversarial Robustness Toolbox (ART)',
+  'powersploit':'PowerSploit / PowerView','exploit-db':'Exploit-DB / SearchSploit',
+  'searchsploit':'Exploit-DB / SearchSploit'
 });
 
 // التوحيد الموحّد: النصي العبري للقواعد مشترك مع المحرك (text-normalizer)
