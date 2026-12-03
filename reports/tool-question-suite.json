@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-03T16:34:11.312Z",
+  "ranAt": "2026-12-03T16:39:14.469Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -172,10 +172,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:ollama",
-        "tool:xortool",
-        "tool:rsactftool",
         "tool:langchain",
-        "tool:mimikatz"
+        "tool:mimikatz",
+        "tool:uncompyle6",
+        "tool:jwt-cracker"
       ],
       "pass": true,
       "checks": {
@@ -272,9 +272,9 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:graphql-map",
+        "tool:graphql-cop",
         "tool:graphql-voyager",
         "tool:altair-graphql",
-        "tool:graphql-cop",
         "tool:graphql-playground"
       ],
       "pass": true,
@@ -359,7 +359,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "RESTler — الأداة مسجلة في موسوعة الباحث ضمن فئة «API» (دفعة 3)؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دون إنترنت: غير متحق"
+      "answerPreview": "RESTler — أداة من Microsoft Research لاختبار متانة واجهات REST آلياً بتتبع التبعيات بين الطلبات.\nالغرض: اكتشاف أعطال وثغ"
     },
     {
       "id": "b016",
@@ -398,7 +398,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Cartography — الأداة مسجلة في موسوعة الباحث ضمن فئة «السحابة والحاويات» (دفعة 3)؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دو"
+      "answerPreview": "Cartography — أداة من Lyft ترسم خرائط للبنية التحتية السحابية والخدمات وتُخزن العلاقات في قاعدة بيانات.\nالغرض: فهم العلا"
     },
     {
       "id": "b018",
@@ -430,9 +430,9 @@
       "topDocuments": [
         "tool:google-cloud-cli",
         "tool:azure-cli",
+        "tool:opa-gatekeeper",
         "tool:hugging-face-cli",
-        "tool:scoutsuite",
-        "tool:aws-cli"
+        "tool:scoutsuite"
       ],
       "pass": true,
       "checks": {
@@ -566,9 +566,9 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:outguess",
-        "tool:xortool",
-        "tool:rsactftool",
         "tool:mimikatz",
+        "tool:uncompyle6",
+        "tool:jwt-cracker",
         "tool:sagemath"
       ],
       "pass": true,
@@ -646,9 +646,9 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:hydra",
-        "tool:xortool",
-        "tool:rsactftool",
         "tool:mimikatz",
+        "tool:uncompyle6",
+        "tool:jwt-cracker",
         "tool:sagemath"
       ],
       "pass": true,
@@ -880,7 +880,8 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:crowdstrike-falcon",
-        "tool:falco"
+        "tool:falco",
+        "tool:hybrid-analysis"
       ],
       "pass": true,
       "checks": {
@@ -1143,9 +1144,9 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-HASH-001",
-        "concept:SEC-ENCRYPT-001",
         "concept:AI-TOKEN-001",
         "concept:SEC-INTEGRITY-001",
+        "concept:SEC-ENCRYPT-001",
         "tool:openssl"
       ],
       "pass": true,
@@ -1271,8 +1272,8 @@
         "concept:SEC-VULN-001",
         "concept:SEC-CVE-001",
         "concept:SEC-CVSS-001",
-        "concept:SEC-SCAN-001",
-        "concept:SEC-HARDENING-001"
+        "concept:SEC-SQLI-001",
+        "concept:SEC-INJECTION-001"
       ],
       "pass": true,
       "checks": {
@@ -1378,9 +1379,9 @@
       "topDocuments": [
         "concept:SEC-AUTHZ-001",
         "concept:SEC-AUTHN-001",
-        "concept:SEC-AUTH-FAIL-001",
         "concept:SEC-BAC-001",
-        "concept:SEC-MFA-001"
+        "concept:SEC-AUTH-FAIL-001",
+        "concept:SEC-IDOR-001"
       ],
       "pass": true,
       "checks": {
@@ -1411,7 +1412,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "من السجل المحلي «LlamaIndex»: جودة الإجابة مرتبطة بجودة الفهرسة؛ لا يُعتمد دون التحقق من الإسناد\n\n\n\nالمصادر المعتمدة (سج"
+      "answerPreview": "من السجل المحلي «LlamaIndex»: LlamaIndex llamaindex  الذكاء الاصطناعي والبحث المعرفي AI & Knowledge إطار عمل لبناء تطبيق"
     },
     {
       "id": "b068",
@@ -1441,9 +1442,9 @@
       "expectedTool": null,
       "predictedIntent": "no_answer_check",
       "topDocuments": [
+        "tool:ghauri",
         "concept:SEC-CVE-001",
         "concept:SEC-IOC-001",
-        "tool:ghauri",
         "concept:SEC-AUTHN-001"
       ],
       "pass": true,
@@ -1580,9 +1581,9 @@
       "topDocuments": [
         "concept:SEC-WEB-TEST-001",
         "concept:SEC-AUTHN-001",
+        "tool:joomscan",
         "concept:SEC-EXPLOIT-001",
-        "concept:SEC-DAST-001",
-        "concept:SEC-PENTEST-001"
+        "concept:SEC-DAST-001"
       ],
       "pass": true,
       "checks": {
@@ -1681,9 +1682,10 @@
       "expectedTool": null,
       "predictedIntent": "follow_up",
       "topDocuments": [
-        "tool:insomnia",
         "concept:SEC-SQLI-001",
-        "tool:cloudmapper"
+        "tool:cloudmapper",
+        "tool:assetfinder",
+        "tool:insomnia"
       ],
       "pass": true,
       "checks": {
@@ -1701,10 +1703,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-PENTEST-001",
+        "tool:cobalt-strike",
         "tool:metasploit",
-        "tool:certipy",
-        "tool:sliver",
-        "concept:SEC-NET-TEST-001"
+        "concept:SEC-WEB-TEST-001",
+        "tool:coercer"
       ],
       "pass": true,
       "checks": {
@@ -1724,10 +1726,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-WEB-TEST-001",
-        "concept:SEC-MOBILE-TEST-001",
-        "tool:skipfish",
         "concept:SEC-OWASP-TOP10-001",
-        "concept:SEC-ASVS-001"
+        "tool:katana",
+        "concept:SEC-ASVS-001",
+        "tool:skipfish"
       ],
       "pass": true,
       "checks": {
@@ -1788,11 +1790,11 @@
       "expectedTool": null,
       "predictedIntent": "concept_definition",
       "topDocuments": [
-        "concept:SEC-REPORT-001",
         "concept:SEC-PENTEST-001",
+        "concept:SEC-REPORT-001",
         "tool:metasploit",
         "tool:pacu",
-        "tool:coercer"
+        "tool:commix"
       ],
       "pass": true,
       "checks": {
@@ -1800,7 +1802,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "التقرير وإثبات النتائج (Reporting & Evidence): توثيق نتائج الاختبار في تقرير قابل للتنفيذ: لكل نتيجة وصف تقني، أثر قابل "
+      "answerPreview": "منهجية اختبار الاختراق (Penetration Testing Methodology): إطار عمل منظم لاختبار أمن الهدف داخل نطاق مصرح به، وتمر مراحله"
     },
     {
       "id": "b088",
@@ -1814,8 +1816,8 @@
         "concept:SEC-RECON-001",
         "tool:eslint-security",
         "concept:SEC-WEB-TEST-001",
-        "concept:SEC-MOBILE-TEST-001",
-        "concept:SEC-PENTEST-001"
+        "concept:SEC-PENTEST-001",
+        "concept:SEC-MOBILE-TEST-001"
       ],
       "pass": true,
       "checks": {
