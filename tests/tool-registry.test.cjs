@@ -32,11 +32,14 @@ test('researcher catalogue: all 798 documented tools resolve and keep honest rev
 });
 
 test('researcher catalogue tools do not invent technical facts and carry the ethics notice',()=>{
-  const fuzzilli=Registry.getTool('Fuzzilli');
-  assert.equal(fuzzilli.knowledgeStatus,'catalogued-needs-review');
-  assert.equal(fuzzilli.purpose,null);
-  assert.match(fuzzilli.summary,/موسوعة الباحث/);
-  assert.match(fuzzilli.risk,/لم تُراجَع مخاطر/);
+  // اختيار ديناميكي: التوثيق التدريجي يرقّي الأدوات ويكسر التثبيت على أداة بعينها
+  // (درس fuzzilli — صارت موثقة في الدفعة التاسعة). عند اكتمال التوثيق تُزال هذه الحالة.
+  const unreviewed=Registry.TOOLS.find((t)=>t.reviewStatus==='catalogued');
+  assert.ok(unreviewed,'توجد أداة مفهرسة دون مراجعة على الأقل');
+  assert.equal(unreviewed.knowledgeStatus,'catalogued-needs-review');
+  assert.equal(unreviewed.purpose,null);
+  assert.match(unreviewed.summary,/اسم الأداة وارد في قائمة الباحث|موسوعة الباحث/);
+  assert.match(unreviewed.risk,/لم تُراجَع مخاطر|التنفيذ غير مفعّل/);
   const eyewitness=Registry.getTool('EyeWitness');
   assert.match(eyewitness.summary,/الاستطلاع/);
 });
@@ -134,20 +137,21 @@ test('batch-1 documented tools carry the full review schema',()=>{
 });
 
 test('catalogued tools keep empty review fields instead of guesses',()=>{
-  const fuzzilli=Registry.getTool('fuzzilli');
-  assert.equal(fuzzilli.reviewStatus,'catalogued');
-  assert.deepEqual(fuzzilli.supportedPlatforms,[]);
-  assert.deepEqual(fuzzilli.dependencies,[]);
-  assert.deepEqual(fuzzilli.relatedTools,[]);
-  assert.equal(fuzzilli.toolVersion,null);
-  assert.equal(fuzzilli.lastReviewed,null);
+  // اختيار ديناميكي لأداة مفهرسة دون مراجعة (انظر ملاحظة fuzzilli في الاختبار السابق)
+  const unreviewed=Registry.TOOLS.find((t)=>t.reviewStatus==='catalogued');
+  assert.ok(unreviewed,'توجد أداة مفهرسة دون مراجعة على الأقل');
+  assert.deepEqual(unreviewed.supportedPlatforms,[]);
+  assert.deepEqual(unreviewed.dependencies,[]);
+  assert.deepEqual(unreviewed.relatedTools,[]);
+  assert.equal(unreviewed.toolVersion,null);
+  assert.equal(unreviewed.lastReviewed,null);
 });
 
 test('every tool uses one of the five review_status states and documented set is growing',()=>{
   const allowed=new Set(['catalogued','documented','verified','outdated','deprecated']);
   for (const tool of Registry.TOOLS) assert.ok(allowed.has(tool.reviewStatus),`${tool.id}: ${tool.reviewStatus}`);
   const documented=Registry.TOOLS.filter((t)=>t.reviewStatus==='documented');
-  assert.ok(documented.length>=356,`documented=${documented.length}`);
+  assert.ok(documented.length>=396,`documented=${documented.length}`);
   // كل أداة موثّقة يجب أن تحمل مرجعاً رسمياً وتاريخ مراجعة
   for (const tool of documented) {
     assert.ok(tool.documentation,`${tool.id} missing documentation ref`);
