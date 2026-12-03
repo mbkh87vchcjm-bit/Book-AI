@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-01T19:56:34.421Z",
+  "ranAt": "2026-12-03T14:56:59.250Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -102,7 +102,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "CleverHans — اسم الأداة وارد في قائمة الباحث؛ لم تكتمل مراجعة توثيقها الفني بعد.\nOffline operation: غير متحقق؛ لا تفترض "
+      "answerPreview": "CleverHans — مكتبة بحثية لهجمات التعلم الآلي المتين (من مختبرات Google/Mila).\nPurpose: تنفيذ وتقييم هجمات الإدخالات المع"
     },
     {
       "id": "b003",
@@ -175,7 +175,7 @@
         "tool:mimikatz",
         "tool:netcat",
         "tool:socat",
-        "concept:SEC-API-TOKEN-001"
+        "tool:cortex"
       ],
       "pass": true,
       "checks": {
@@ -370,11 +370,7 @@
       "expectedTool": "thunder client",
       "predictedIntent": "tool_lookup",
       "topDocuments": [
-        "tool:thunder-client",
-        "tool:mimikatz",
-        "tool:netcat",
-        "tool:socat",
-        "concept:SEC-API-TOKEN-001"
+        "tool:thunder-client"
       ],
       "pass": true,
       "checks": {
@@ -432,10 +428,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:gcp-cli",
+        "tool:google-cloud-cli",
         "tool:azure-cli",
-        "tool:aws-cli",
-        "tool:chromadb",
-        "tool:google-cloud-cli"
+        "tool:hugging-face-cli",
+        "tool:aws-cdk"
       ],
       "pass": true,
       "checks": {
@@ -572,7 +568,7 @@
         "tool:mimikatz",
         "tool:netcat",
         "tool:socat",
-        "concept:SEC-API-TOKEN-001"
+        "tool:cortex"
       ],
       "pass": true,
       "checks": {
@@ -637,7 +633,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Hash-Identifier — اسم الأداة وارد في قائمة الباحث؛ لم تكتمل مراجعة توثيقها الفني بعد.\nالعمل دون إنترنت: غير متحقق؛ لا تف"
+      "answerPreview": "Hash-Identifier — أداة بسيطة لتحديد نوع الهاش من نمطه (تنبؤ أولي سريع).\nالغرض: تصنيف الهاشات المستخرجة لاختيار أداة الكس"
     },
     {
       "id": "b030",
@@ -652,7 +648,7 @@
         "tool:mimikatz",
         "tool:netcat",
         "tool:socat",
-        "concept:SEC-API-TOKEN-001"
+        "tool:cortex"
       ],
       "pass": true,
       "checks": {
@@ -985,8 +981,8 @@
         "tool:azure-cli",
         "tool:cartography",
         "tool:gcp-cli",
-        "tool:aws-cli",
-        "tool:google-cloud-cli"
+        "tool:google-cloud-cli",
+        "tool:hugging-face-cli"
       ],
       "pass": true,
       "checks": {
@@ -1147,6 +1143,7 @@
       "topDocuments": [
         "concept:SEC-HASH-001",
         "concept:AI-TOKEN-001",
+        "tool:guymager",
         "tool:ftk-imager"
       ],
       "pass": true,
@@ -1168,6 +1165,7 @@
       "topDocuments": [
         "concept:SEC-HASH-001",
         "concept:AI-TOKEN-001",
+        "tool:guymager",
         "tool:ftk-imager"
       ],
       "pass": true,
@@ -1265,8 +1263,8 @@
         "concept:SEC-VULN-001",
         "concept:SEC-CVE-001",
         "concept:SEC-CVSS-001",
-        "concept:SEC-SCA-001",
-        "concept:SEC-SUPPLY-CHAIN-001"
+        "concept:SEC-SUPPLY-CHAIN-001",
+        "concept:SEC-SCAN-001"
       ],
       "pass": true,
       "checks": {
@@ -1371,7 +1369,7 @@
         "concept:SEC-AUTHN-001",
         "concept:SEC-BAC-001",
         "concept:SEC-AUTH-FAIL-001",
-        "concept:SEC-RBAC-001"
+        "concept:SEC-IDOR-001"
       ],
       "pass": true,
       "checks": {
@@ -1543,9 +1541,9 @@
       "topDocuments": [
         "concept:SEC-CRED-001",
         "tool:john",
-        "tool:hash-identifier",
         "tool:7zcrack",
-        "tool:age"
+        "tool:age",
+        "tool:bitlocker"
       ],
       "pass": true,
       "checks": {
@@ -1565,9 +1563,9 @@
       "topDocuments": [
         "concept:SEC-WEB-TEST-001",
         "concept:SEC-EXPLOIT-001",
-        "concept:SEC-PENTEST-001",
         "tool:ropgadget",
-        "tool:one-gadget"
+        "concept:SEC-PENTEST-001",
+        "tool:photon"
       ],
       "pass": true,
       "checks": {
@@ -1687,7 +1685,7 @@
         "tool:metasploit",
         "concept:SEC-WEB-TEST-001",
         "concept:SEC-NET-TEST-001",
-        "concept:SEC-EXPLOIT-001"
+        "concept:SEC-MOBILE-TEST-001"
       ],
       "pass": true,
       "checks": {
@@ -1709,8 +1707,8 @@
         "concept:SEC-WEB-TEST-001",
         "concept:SEC-MOBILE-TEST-001",
         "concept:SEC-OWASP-TOP10-001",
-        "concept:SEC-ASVS-001",
-        "tool:owasp-zap"
+        "tool:katana",
+        "concept:SEC-ASVS-001"
       ],
       "pass": true,
       "checks": {
@@ -1752,7 +1750,7 @@
         "concept:SEC-LOGGING-001",
         "concept:SEC-INSECURE-DESIGN-001",
         "tool:impacket",
-        "tool:mimikatz"
+        "tool:sherlock"
       ],
       "pass": true,
       "checks": {
@@ -1771,10 +1769,10 @@
       "expectedTool": null,
       "predictedIntent": "concept_definition",
       "topDocuments": [
-        "concept:SEC-REPORT-001",
         "concept:SEC-PENTEST-001",
+        "concept:SEC-REPORT-001",
         "tool:metasploit",
-        "tool:commix",
+        "tool:pacu",
         "tool:sqlmap"
       ],
       "pass": true,
@@ -1783,7 +1781,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "التقرير وإثبات النتائج (Reporting & Evidence): توثيق نتائج الاختبار في تقرير قابل للتنفيذ: لكل نتيجة وصف تقني، أثر قابل "
+      "answerPreview": "منهجية اختبار الاختراق (Penetration Testing Methodology): إطار عمل منظم لاختبار أمن الهدف داخل نطاق مصرح به، وتمر مراحله"
     },
     {
       "id": "b088",

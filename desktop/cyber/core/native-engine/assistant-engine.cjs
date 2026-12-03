@@ -149,7 +149,7 @@ function createAssistantEngine(options) {
           matchedConceptRecords: conceptRecords.length,
           evidenceCoverage: validation.coverage,
           usedConversationContext: understanding.isFollowUp,
-          topDocuments: retrieval.slice(0, 5).map((doc) => ({id: doc.id, title: doc.title, score: doc.score}))
+          topDocuments: retrieval.map((doc) => ({id: doc.id, title: doc.title, score: doc.score, pinned: doc.pinnedEntityDoc === true}))
         },
         tools: toolRecords,
         concepts: conceptRecords,
