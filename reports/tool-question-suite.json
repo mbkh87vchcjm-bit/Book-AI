@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-03T16:12:31.855Z",
+  "ranAt": "2026-12-03T16:34:11.312Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -172,10 +172,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:ollama",
-        "tool:sagemath",
-        "tool:mimikatz",
+        "tool:xortool",
+        "tool:rsactftool",
         "tool:langchain",
-        "tool:netcat"
+        "tool:mimikatz"
       ],
       "pass": true,
       "checks": {
@@ -202,7 +202,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Qdrant — الأداة مسجلة في موسوعة الباحث ضمن فئة «الذكاء الاصطناعي والبحث المعرفي» (دفعة 3)؛ تفاصيلها الفنية قيد المراجعة."
+      "answerPreview": "Qdrant — قاعدة بيانات متجهات مفتوحة المصدر للاسترجاع الدلالي مع فلاتر وهوية موثوقة للبيانات.\nPurpose: تخزين واسترجاع الت"
     },
     {
       "id": "b008",
@@ -272,10 +272,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:graphql-map",
+        "tool:graphql-voyager",
         "tool:altair-graphql",
         "tool:graphql-cop",
-        "tool:graphql-playground",
-        "tool:graphql-voyager"
+        "tool:graphql-playground"
       ],
       "pass": true,
       "checks": {
@@ -417,7 +417,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "CloudMapper — الأداة مسجلة في موسوعة الباحث ضمن فئة «السحابة والحاويات» (دفعة 3)؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دو"
+      "answerPreview": "CloudMapper — أداة من Duo Labs لرسم خرائط بنية AWS وتحليل الموارد المكشوفة والمسارات الشبكية.\nالغرض: فهم البنية السحابية"
     },
     {
       "id": "b019",
@@ -430,9 +430,9 @@
       "topDocuments": [
         "tool:google-cloud-cli",
         "tool:azure-cli",
-        "tool:cloudgoat",
-        "tool:opa-gatekeeper",
-        "tool:hugging-face-cli"
+        "tool:hugging-face-cli",
+        "tool:scoutsuite",
+        "tool:aws-cli"
       ],
       "pass": true,
       "checks": {
@@ -459,7 +459,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Kubeaudit — الأداة مسجلة في موسوعة الباحث ضمن فئة «السحابة والحاويات» (دفعة 3)؛ تفاصيلها الفنية قيد المراجعة.\nOffline op"
+      "answerPreview": "Kubeaudit — أداة تدقيق أمني لمجموعات Kubernetes تعمل على الملفات أو التجمعات العاملة لتصنيف إعدادات الأمان.\nPurpose: الت"
     },
     {
       "id": "b021",
@@ -566,10 +566,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:outguess",
-        "tool:sagemath",
+        "tool:xortool",
+        "tool:rsactftool",
         "tool:mimikatz",
-        "tool:netcat",
-        "tool:payloadallthethings"
+        "tool:sagemath"
       ],
       "pass": true,
       "checks": {
@@ -646,10 +646,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:hydra",
-        "tool:sagemath",
+        "tool:xortool",
+        "tool:rsactftool",
         "tool:mimikatz",
-        "tool:netcat",
-        "tool:payloadallthethings"
+        "tool:sagemath"
       ],
       "pass": true,
       "checks": {
@@ -733,7 +733,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Xortool — الأداة مسجلة في موسوعة الباحث ضمن فئة «التشفير وكلمات السر» (دفعة 3)؛ تفاصيلها الفنية قيد المراجعة.\nOffline op"
+      "answerPreview": "Xortool — أداة تحليل نصوص معمّاة بـXOR تكتشف طول المفتاح المحتمل وتستخرج المفتاح المتكرر.\nPurpose: تحليل معمّيات XOR في "
     },
     {
       "id": "b035",
@@ -1143,9 +1143,9 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-HASH-001",
+        "concept:SEC-ENCRYPT-001",
         "concept:AI-TOKEN-001",
         "concept:SEC-INTEGRITY-001",
-        "concept:SEC-ENCRYPT-001",
         "tool:openssl"
       ],
       "pass": true,
@@ -1227,7 +1227,8 @@
         "concept:SEC-SAST-001",
         "concept:SEC-THREAT-001",
         "concept:SEC-DAST-001",
-        "concept:SEC-IAST-001"
+        "concept:SEC-IAST-001",
+        "tool:cloudmapper"
       ],
       "pass": true,
       "checks": {
@@ -1270,8 +1271,8 @@
         "concept:SEC-VULN-001",
         "concept:SEC-CVE-001",
         "concept:SEC-CVSS-001",
-        "concept:SEC-SQLI-001",
-        "concept:SEC-INJECTION-001"
+        "concept:SEC-SCAN-001",
+        "concept:SEC-HARDENING-001"
       ],
       "pass": true,
       "checks": {
@@ -1398,6 +1399,7 @@
       "expectedTool": null,
       "predictedIntent": "source_question",
       "topDocuments": [
+        "tool:llamaindex",
         "tool:ollama",
         "tool:dig",
         "concept:AI-CONTEXT-001",
@@ -1409,7 +1411,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "من السجل المحلي «Ollama»: جودة الإجابة والسرعة تعتمدان على النموذج والذاكرة والعتاد\n\n\n\nالمصادر المعتمدة (سجلات مِداد الم"
+      "answerPreview": "من السجل المحلي «LlamaIndex»: جودة الإجابة مرتبطة بجودة الفهرسة؛ لا يُعتمد دون التحقق من الإسناد\n\n\n\nالمصادر المعتمدة (سج"
     },
     {
       "id": "b068",
@@ -1441,6 +1443,7 @@
       "topDocuments": [
         "concept:SEC-CVE-001",
         "concept:SEC-IOC-001",
+        "tool:ghauri",
         "concept:SEC-AUTHN-001"
       ],
       "pass": true,
@@ -1449,7 +1452,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "معرّف الثغرة العامة (CVE): معرّف قياسي لسجل ثغرة أو تعرض معروف يتيح الإشارة إلى الحالة نفسها بين قواعد البيانات والمنتجا"
+      "answerPreview": "Ghauri — أداة متخصصة في اكتشاف واستغلال ثغرات حقن SQL آلياً بدعم قواعد بيانات متعددة.\nالغرض: اختبار مقاومة تطبيقات الويب"
     },
     {
       "id": "b070",
@@ -1578,8 +1581,8 @@
         "concept:SEC-WEB-TEST-001",
         "concept:SEC-AUTHN-001",
         "concept:SEC-EXPLOIT-001",
-        "tool:cewl",
-        "tool:ropgadget"
+        "concept:SEC-DAST-001",
+        "concept:SEC-PENTEST-001"
       ],
       "pass": true,
       "checks": {
@@ -1679,7 +1682,8 @@
       "predictedIntent": "follow_up",
       "topDocuments": [
         "tool:insomnia",
-        "concept:SEC-SQLI-001"
+        "concept:SEC-SQLI-001",
+        "tool:cloudmapper"
       ],
       "pass": true,
       "checks": {
@@ -1699,8 +1703,8 @@
         "concept:SEC-PENTEST-001",
         "tool:metasploit",
         "tool:certipy",
-        "concept:SEC-EXPLOIT-001",
-        "tool:coercer"
+        "tool:sliver",
+        "concept:SEC-NET-TEST-001"
       ],
       "pass": true,
       "checks": {
@@ -1721,9 +1725,9 @@
       "topDocuments": [
         "concept:SEC-WEB-TEST-001",
         "concept:SEC-MOBILE-TEST-001",
+        "tool:skipfish",
         "concept:SEC-OWASP-TOP10-001",
-        "concept:SEC-ASVS-001",
-        "tool:katana"
+        "concept:SEC-ASVS-001"
       ],
       "pass": true,
       "checks": {
@@ -1784,8 +1788,8 @@
       "expectedTool": null,
       "predictedIntent": "concept_definition",
       "topDocuments": [
-        "concept:SEC-PENTEST-001",
         "concept:SEC-REPORT-001",
+        "concept:SEC-PENTEST-001",
         "tool:metasploit",
         "tool:pacu",
         "tool:coercer"
@@ -1796,7 +1800,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "منهجية اختبار الاختراق (Penetration Testing Methodology): إطار عمل منظم لاختبار أمن الهدف داخل نطاق مصرح به، وتمر مراحله"
+      "answerPreview": "التقرير وإثبات النتائج (Reporting & Evidence): توثيق نتائج الاختبار في تقرير قابل للتنفيذ: لكل نتيجة وصف تقني، أثر قابل "
     },
     {
       "id": "b088",
@@ -1810,8 +1814,8 @@
         "concept:SEC-RECON-001",
         "tool:eslint-security",
         "concept:SEC-WEB-TEST-001",
-        "concept:SEC-PENTEST-001",
-        "concept:SEC-MOBILE-TEST-001"
+        "concept:SEC-MOBILE-TEST-001",
+        "concept:SEC-PENTEST-001"
       ],
       "pass": true,
       "checks": {
