@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-03T16:57:50.605Z",
+  "ranAt": "2026-12-04T11:54:56.784Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -172,10 +172,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:ollama",
-        "tool:xortool",
-        "tool:pkcrack",
-        "tool:rsactftool",
-        "tool:langchain"
+        "tool:langchain",
+        "tool:mimikatz",
+        "tool:uncompyle6",
+        "tool:jwt-cracker"
       ],
       "pass": true,
       "checks": {
@@ -273,9 +273,9 @@
       "topDocuments": [
         "tool:graphql-map",
         "tool:graphql-cop",
+        "tool:inql",
         "tool:graphql-voyager",
-        "tool:graphqler",
-        "tool:altair-graphql"
+        "tool:graphqler"
       ],
       "pass": true,
       "checks": {
@@ -566,10 +566,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:outguess",
-        "tool:xortool",
-        "tool:pkcrack",
-        "tool:rsactftool",
-        "tool:mimikatz"
+        "tool:mimikatz",
+        "tool:uncompyle6",
+        "tool:jwt-cracker",
+        "tool:facedancer"
       ],
       "pass": true,
       "checks": {
@@ -646,10 +646,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:hydra",
-        "tool:xortool",
-        "tool:pwncat",
-        "tool:pkcrack",
-        "tool:rsactftool"
+        "tool:mimikatz",
+        "tool:uncompyle6",
+        "tool:jwt-cracker",
+        "tool:facedancer"
       ],
       "pass": true,
       "checks": {
@@ -695,7 +695,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Patator — الأداة مسجلة في موسوعة الباحث ضمن فئة «التشفير وكلمات السر» (دفعة 5)؛ تفاصيلها الفنية قيد المراجعة.\nOffline op"
+      "answerPreview": "Patator — أداة قوة غاشمة متعددة البروتوكولات (Python) تدعم HTTP وSSH وFTP وغيرها ببنية مرنة.\nPurpose: اختبار قوة كلمات ا"
     },
     {
       "id": "b033",
@@ -849,7 +849,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "PhotoRec — الأداة مسجلة في موسوعة الباحث ضمن فئة «التحليل الجنائي»؛ تفاصيلها الفنية قيد المراجعة.\nOffline operation: غير"
+      "answerPreview": "PhotoRec — أداة مفتوحة المصدر لاستعادة الملفات المحذوفة أو التالفة من الأقراص والبطاقات (جزء من TestDisk).\nPurpose: استع"
     },
     {
       "id": "b041",
@@ -1003,8 +1003,8 @@
       "expectedTool": null,
       "predictedIntent": "tool_compare",
       "topDocuments": [
-        "tool:veracrypt",
-        "tool:xortool"
+        "tool:xortool",
+        "tool:veracrypt"
       ],
       "pass": true,
       "checks": {
@@ -1144,9 +1144,9 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-HASH-001",
+        "concept:SEC-ENCRYPT-001",
         "concept:AI-TOKEN-001",
         "concept:SEC-INTEGRITY-001",
-        "concept:SEC-ENCRYPT-001",
         "tool:openssl"
       ],
       "pass": true,
@@ -1271,9 +1271,9 @@
       "topDocuments": [
         "concept:SEC-VULN-001",
         "concept:SEC-CVE-001",
-        "concept:SEC-CVSS-001",
         "concept:SEC-RISK-001",
-        "concept:SEC-SCA-001"
+        "concept:SEC-CVSS-001",
+        "concept:SEC-INSECURE-DESIGN-001"
       ],
       "pass": true,
       "checks": {
@@ -1400,8 +1400,8 @@
       "expectedTool": null,
       "predictedIntent": "source_question",
       "topDocuments": [
-        "tool:ollama",
         "tool:llamaindex",
+        "tool:ollama",
         "tool:dig",
         "concept:AI-CONTEXT-001",
         "tool:hping3"
@@ -1412,7 +1412,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "من السجل المحلي «Ollama»: جودة الإجابة والسرعة تعتمدان على النموذج والذاكرة والعتاد\n\n\n\nالمصادر المعتمدة (سجلات مِداد الم"
+      "answerPreview": "من السجل المحلي «LlamaIndex»: جودة الإجابة مرتبطة بجودة الفهرسة؛ لا يُعتمد دون التحقق من الإسناد\n\n\n\nالمصادر المعتمدة (سج"
     },
     {
       "id": "b068",
@@ -1442,9 +1442,9 @@
       "expectedTool": null,
       "predictedIntent": "no_answer_check",
       "topDocuments": [
-        "concept:SEC-CVE-001",
         "tool:ghauri",
         "concept:SEC-IOC-001",
+        "concept:SEC-CVE-001",
         "concept:SEC-AUTHN-001"
       ],
       "pass": true,
@@ -1463,7 +1463,9 @@
       "expectedIntent": "no_answer_check",
       "expectedTool": null,
       "predictedIntent": "no_answer_check",
-      "topDocuments": [],
+      "topDocuments": [
+        "tool:raspberry-pi-pico"
+      ],
       "pass": true,
       "checks": {
         "intent": true,
@@ -1520,8 +1522,8 @@
       "topDocuments": [
         "tool:nmap",
         "concept:SEC-PENTEST-001",
-        "concept:SEC-AUTHN-001",
-        "concept:SEC-RECON-001"
+        "concept:SEC-RECON-001",
+        "concept:SEC-AUTHN-001"
       ],
       "pass": true,
       "checks": {
@@ -1558,9 +1560,9 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-CRED-001",
+        "tool:truecrypt",
         "tool:7zcrack",
         "tool:age",
-        "tool:bitlocker",
         "tool:crowbar"
       ],
       "pass": true,
@@ -1661,8 +1663,8 @@
         "tool:honggfuzz",
         "tool:radamsa",
         "tool:libfuzzer",
-        "tool:boofuzz",
-        "tool:sulley"
+        "tool:sulley",
+        "tool:boofuzz"
       ],
       "pass": true,
       "checks": {
@@ -1679,11 +1681,11 @@
       "expectedTool": null,
       "predictedIntent": "follow_up",
       "topDocuments": [
-        "tool:apatedns",
         "tool:insomnia",
         "concept:SEC-SQLI-001",
         "tool:hydrabus",
-        "tool:cloudmapper"
+        "tool:cloudmapper",
+        "tool:apatedns"
       ],
       "pass": true,
       "checks": {
@@ -1769,7 +1771,7 @@
         "concept:SEC-AUTHN-001",
         "concept:SEC-LOGGING-001",
         "concept:SEC-INSECURE-DESIGN-001",
-        "concept:SEC-SECRET-001"
+        "tool:ophcrack"
       ],
       "pass": true,
       "checks": {
@@ -1790,9 +1792,9 @@
       "topDocuments": [
         "concept:SEC-PENTEST-001",
         "concept:SEC-REPORT-001",
-        "tool:metasploit",
         "tool:pacu",
-        "tool:coercer"
+        "tool:coercer",
+        "tool:metasploit"
       ],
       "pass": true,
       "checks": {
