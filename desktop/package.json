@@ -9,7 +9,7 @@
     "start:dev": "electron . --enable-logging",
     "electron:version": "electron --version",
     "dist:win": "electron-builder --win nsis portable --x64",
-    "test:cyber": "node --test ../tests/cyber-ast.test.cjs ../tests/dependency-inventory.test.cjs ../tests/sbom-export.test.cjs ../tests/cyber-phase2-integration.test.cjs ../tests/tool-registry.test.cjs ../tests/cyber-knowledge.test.cjs ../tests/native-engine.test.cjs ../tests/assistant-context.test.cjs ../tests/conversation-memory.test.cjs"
+    "test:cyber": "node --test ../tests/cyber-ast.test.cjs ../tests/dependency-inventory.test.cjs ../tests/sbom-export.test.cjs ../tests/cyber-phase2-integration.test.cjs ../tests/tool-registry.test.cjs ../tests/cyber-knowledge.test.cjs ../tests/native-engine.test.cjs ../tests/assistant-context.test.cjs ../tests/conversation-memory.test.cjs ../tests/knowledge-ingest.test.cjs"
   },
   "devDependencies": {
     "electron": "45.5.0",
@@ -62,6 +62,8 @@
     }
   },
   "dependencies": {
-    "@babel/parser": "7.29.15"
+    "@babel/parser": "7.29.15",
+    "mammoth": "^1.13.0",
+    "pdf-parse": "^2.4.5"
   }
 }

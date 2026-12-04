@@ -163,7 +163,10 @@ function buildIndex(options) {
         metadata: {
           documentId: String(doc.documentId || doc.id || ''),
           page: doc.page || null, chunkId: doc.chunkId || null,
-          source: doc.source || null
+          source: doc.source || null,
+          docName: doc.docName || null, docVersion: doc.docVersion || null,
+          category: doc.category || null, format: doc.format || null,
+          sectionTitle: doc.sectionTitle || null, position: doc.position || null
         }
       });
     }

@@ -297,18 +297,21 @@ test('dataset validator and cleaner protect the training pipeline', () => {
   assert.equal(dropped[0].reason, 'duplicate');
 });
 
-test('knowledge index builder chunks references with stable identifiers', () => {
+test('knowledge index builder chunks references with stable identifiers', async () => {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'midad-index-'));
   const refsDir = path.join(tempDir, 'references');
   fs.mkdirSync(refsDir, {recursive: true});
   fs.writeFileSync(path.join(refsDir, 'guide.md'), '# دليل\n\nفقرة أولى تحتوي معلومات أمنية موثقة.\n\nفقرة ثانية بمعلومات إضافية عن الأدوات.', 'utf8');
   const Builder = require('../desktop/cyber/core/training/build-knowledge-index.cjs');
-  const result = Builder.buildKnowledgeIndex({referencesDir: refsDir, modelsDir: path.join(tempDir, 'models')});
+  const result = await Builder.buildKnowledgeIndex({referencesDir: refsDir, modelsDir: path.join(tempDir, 'models')});
   assert.equal(result.ok, true);
   assert.ok(result.chunks >= 1);
   const index = JSON.parse(fs.readFileSync(path.join(tempDir, 'models', 'knowledge-index.v1.json'), 'utf8'));
-  assert.match(index.documents[0].id, /^ref:guide:c\d+$/);
-  assert.equal(index.documents[0].documentId, 'DOC-guide');
+  // المخطط الجديد: هوية فريدة (الامتداد جزء منها) + رقم الصفحة/الموضع في كل مقطع
+  assert.match(index.documents[0].id, /^ref:guide-md(:p\d+)?:c\d+$/);
+  assert.equal(index.documents[0].documentId, 'DOC-guide-md');
+  assert.equal(index.documents[0].docName, 'guide');
+  assert.ok(Number.isInteger(index.documents[0].position.start), 'position tracked');
 });
 
 // ————— تثبيت وثائق الكيانات (الدفعة الثانية) — ارتدادات الترتيب مع نمو الفهرس —————

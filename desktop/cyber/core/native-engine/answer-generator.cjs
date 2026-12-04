@@ -215,16 +215,25 @@ function renderFindingGuidance(block, language) {
   return lines.concat(conceptLines).join('\n');
 }
 
-/** صياغة الاقتباس من مصدر. */
+/** صياغة الاقتباس من مصدر — مع الموقع الدقيق (قسم/صفحة/موضع المحارف). */
 function renderSourceQuote(block, language) {
   const meta = block.doc.metadata || {};
   const snippet = block.doc.snippet || (block.facts && block.facts[0] && block.facts[0].claim) || '';
-  if (language === 'en') {
-    return 'From the local record «' + block.doc.title + '»: ' + snippet +
-      (meta.page ? ' (page ' + meta.page + ')' : '');
+  const location = [];
+  if (meta.page) location.push(language === 'en' ? 'page ' + meta.page : 'صفحة ' + meta.page);
+  if (meta.sectionTitle) location.push('«' + meta.sectionTitle + '»');
+  if (meta.position && Number.isInteger(meta.position.start)) {
+    location.push(language === 'en'
+      ? 'chars ' + meta.position.start + '-' + meta.position.end
+      : 'الموضع ' + meta.position.start + '-' + meta.position.end);
   }
-  return 'من السجل المحلي «' + block.doc.title + '»: ' + snippet +
-    (meta.page ? ' (صفحة ' + meta.page + ')' : '');
+  const locationText = location.length
+    ? (language === 'en' ? ' (' + location.join(', ') + ')' : ' (' + location.join('، ') + ')')
+    : '';
+  if (language === 'en') {
+    return 'From the local record «' + block.doc.title + '»' + locationText + ': ' + snippet;
+  }
+  return 'من السجل المحلي «' + block.doc.title + '»' + locationText + ': ' + snippet;
 }
 
 /** صياغة طلب التوضيح عند متابعة بلا سياق. */
@@ -296,17 +305,30 @@ function generate(planResult, options) {
 
   // قائمة المصادر والتذييل
   const citations = planResult.citations || [];
+  /* موقع المصدر الدقيق (P0): كل اسناد يعرض الوثيقة والصفحة والقسم وموضع النص */
+  const citationLocation = (citation) => {
+    const parts = [];
+    if (citation.docName) parts.push(citation.docName);
+    if (citation.page) parts.push(language === 'en' ? 'page ' + citation.page : 'صفحة ' + citation.page);
+    if (citation.sectionTitle) parts.push(language === 'en' ? 'section «' + citation.sectionTitle + '»' : 'قسم «' + citation.sectionTitle + '»');
+    if (citation.position && Number.isInteger(citation.position.start)) {
+      parts.push(language === 'en'
+        ? 'chars ' + citation.position.start + '-' + citation.position.end
+        : 'الموضع ' + citation.position.start + '-' + citation.position.end);
+    }
+    return parts.length ? ' (' + parts.join(language === 'en' ? ', ' : '، ') + ')' : '';
+  };
   const footer = [];
   if (citations.length) {
     if (language === 'en') {
       footer.push('Sources relied upon (local Midad records):');
       for (const citation of citations) {
-        footer.push('• ' + citation.title + (citation.source ? ' — ' + citation.source : ''));
+        footer.push('• ' + citation.title + (citation.source ? ' — ' + citation.source : '') + citationLocation(citation));
       }
     } else {
       footer.push('المصادر المعتمدة (سجلات مِداد المحلية):');
       for (const citation of citations) {
-        footer.push('• ' + citation.title + (citation.source ? ' — ' + citation.source : ''));
+        footer.push('• ' + citation.title + (citation.source ? ' — ' + citation.source : '') + citationLocation(citation));
       }
     }
   }

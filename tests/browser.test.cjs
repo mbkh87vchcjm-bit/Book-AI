@@ -7,7 +7,17 @@ const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
-const {chromium} = require('playwright-core');
+
+// حارس التخطي: حزمة playwright-core اختيارية (بيئة اختبار المتصفح فقط) —
+// عند غيابها يُسجَّل اختبار مُتخطّى بدل إسقاط الحزمة كاملة.
+let chromium;
+try {
+  ({chromium} = require('playwright-core'));
+} catch (error) {
+  require('node:test')('browser suite skipped', {skip: 'playwright-core غير مثبّت — بيئة اختبار المتصفح اختيارية'}, () => {});
+  module.exports = {};
+  return;
+}
 
 const web = path.resolve(__dirname, '../app/src/main/assets/web');
 const fixture = name => path.resolve(__dirname, 'fixtures', name);

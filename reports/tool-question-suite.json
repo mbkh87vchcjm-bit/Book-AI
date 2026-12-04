@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-04T11:54:56.784Z",
+  "ranAt": "2026-12-04T13:38:29.343Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -1483,8 +1483,7 @@
       "expectedTool": null,
       "predictedIntent": "general_explain",
       "topDocuments": [
-        "concept:SEC-RECON-001",
-        "concept:SEC-SUPPLY-CHAIN-001"
+        "concept:SEC-RECON-001"
       ],
       "pass": true,
       "checks": {

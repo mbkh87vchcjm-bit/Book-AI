@@ -47,7 +47,18 @@ function plan(understanding, pack) {
 
   const cite = (doc) => {
     if (!doc) return null;
-    const ref = {documentId: doc.id, title: doc.title, source: (doc.metadata && (doc.metadata.documentation || doc.metadata.source)) || null};
+    const meta = doc.metadata || {};
+    const ref = {
+      documentId: doc.id,
+      title: doc.title,
+      source: (meta.documentation || meta.source) || null,
+      // إسناد الدقة (P0): الصفحة والموضع ورقم المقطع — كل ادعاء يعود لموقعه الدقيق
+      page: meta.page || null,
+      position: meta.position || null,
+      chunkId: meta.chunkId || null,
+      docName: meta.docName || null,
+      sectionTitle: meta.sectionTitle || null
+    };
     if (!citations.some((item) => item.documentId === ref.documentId)) citations.push(ref);
     return ref;
   };

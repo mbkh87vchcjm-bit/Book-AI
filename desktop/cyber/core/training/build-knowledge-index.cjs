@@ -3,87 +3,57 @@
 /*
  * باني فهرس المعرفة — يقطع ملفات مراجع الباحث إلى فقرات قابلة للاستشهاد،
  * ويحفظها في models/knowledge-index.v1.json لتُدمج في فهرس المحرك.
- * كل قطعة تحمل معرّف وثيقته ورقم صفحتها إن وُجد، فيبقى كل ادعاء قابلاً للردّ إلى مصدره.
+ * كل قطعة تحمل إسنادها الكامل (اسم الوثيقة، الإصدار، التصنيف، الصيغة، رقم الصفحة،
+ * العنوان، موضع النص) فيبقى كل ادعاء قابلاً للردّ إلى مصدره الدقيق.
+ * التحليل والتقطيع يمر عبر وحدة knowledge-ingest (PDF/DOCX/MD/HTML/TXT/JSON/CSV).
  */
 
 const fs = require('node:fs');
 const path = require('node:path');
 
-const MAX_CHUNK_CHARS = 900;
-const MIN_CHUNK_CHARS = 40;
+const {ingestReferences} = require('../knowledge-ingest/ingest.cjs');
+const {chunkPages, paragraphsOf, MAX_CHUNK_CHARS, MIN_CHUNK_CHARS} = require('../knowledge-ingest/chunker.cjs');
 
+/* توافق خلفي: مُقسِّم النص السابق (تستخدمه الاختبارات القديمة) */
 function chunkText(text) {
-  const chunks = [];
-  let current = '';
-  for (const paragraph of String(text || '').split(/\n\s*\n/)) {
-    const clean = paragraph.replace(/\s+/g, ' ').trim();
-    if (!clean) continue;
-    if (current && current.length + clean.length + 1 <= MAX_CHUNK_CHARS) {
-      current += ' ' + clean;
-    } else {
-      if (current.length >= MIN_CHUNK_CHARS) chunks.push(current);
-      current = clean;
-    }
-  }
-  if (current.length >= MIN_CHUNK_CHARS) chunks.push(current);
-  // تقسيم الفقرات الطويلة جداً على حدود الجمل
-  const result = [];
-  for (const chunk of chunks) {
-    if (chunk.length <= MAX_CHUNK_CHARS) {
-      result.push(chunk);
-      continue;
-    }
-    let piece = '';
-    for (const sentence of chunk.split(/(?<=[.!?؟])\s+/)) {
-      if (piece && piece.length + sentence.length > MAX_CHUNK_CHARS) {
-        result.push(piece);
-        piece = sentence;
-      } else {
-        piece = piece ? piece + ' ' + sentence : sentence;
-      }
-    }
-    if (piece) result.push(piece);
-  }
-  return result;
+  return chunkPages(
+    [{page: null, title: null, text: String(text || ''), position: {start: 0, end: String(text || '').length}}],
+    {docName: 'adhoc'}
+  ).map((item) => item.text);
 }
+void paragraphsOf; void MAX_CHUNK_CHARS; void MIN_CHUNK_CHARS;
 
-function buildKnowledgeIndex(options) {
+async function buildKnowledgeIndex(options) {
   const settings = options || {};
   const root = path.resolve(__dirname, '..', '..', '..', '..');
   const referencesDir = settings.referencesDir || path.join(root, 'datasets', 'references');
   const modelsDir = settings.modelsDir || path.join(root, 'models');
-  const documents = [];
 
-  if (fs.existsSync(referencesDir)) {
-    for (const name of fs.readdirSync(referencesDir)) {
-      const extension = path.extname(name).toLowerCase();
-      if (!['.txt', '.md', '.json', '.html', '.csv'].includes(extension)) continue;
-      const filePath = path.join(referencesDir, name);
-      try {
-        const raw = fs.readFileSync(filePath, 'utf8');
-        const text = extension === '.html' ? raw.replace(/<[^>]+>/g, ' ') : raw;
-        const title = path.basename(name, extension);
-        const chunks = chunkText(text);
-        chunks.forEach((chunk, index) => {
-          documents.push({
-            id: 'ref:' + title + ':c' + String(index + 1).padStart(3, '0'),
-            documentId: 'DOC-' + title,
-            chunkId: 'DOC-' + title + '-C' + String(index + 1).padStart(3, '0'),
-            title,
-            source: name,
-            page: null,
-            text: chunk
-          });
-        });
-      } catch (_) { /* ملف غير مقروء يُتجاوز */ }
-    }
-  }
+  const ingest = await ingestReferences({referencesDir, outDir: path.join(referencesDir, 'index')});
+  const documents = (ingest.chunksList || []).map((chunk) => ({
+    id: chunk.id,
+    documentId: chunk.documentId,
+    chunkId: chunk.chunkId,
+    docName: chunk.docName,
+    docVersion: chunk.docVersion || null,
+    category: chunk.category || null,
+    format: chunk.format || null,
+    title: chunk.docName + (chunk.title ? ' — ' + chunk.title : ''),
+    sectionTitle: chunk.title || null,
+    source: chunk.docName + (chunk.format ? '.' + chunk.format : ''),
+    page: chunk.page || null,
+    position: chunk.position || null,
+    needsOcr: Boolean(chunk.needsOcr),
+    text: chunk.text
+  }));
 
   const index = {
     version: 1,
     builtAt: new Date().toISOString(),
     referencesDir: referencesDir,
     documentCount: documents.length,
+    ingestedFiles: ingest.documents,
+    warnings: ingest.warnings || [],
     documents
   };
   fs.mkdirSync(modelsDir, {recursive: true});
@@ -91,11 +61,16 @@ function buildKnowledgeIndex(options) {
   fs.writeFileSync(target, JSON.stringify(index), 'utf8');
   const TrainIntents = require('./train-intents.cjs');
   TrainIntents.updateManifest(modelsDir, 'knowledge-index.v1.json', {chunks: documents.length}, ['datasets/references/ (مراجع الباحث — مصنّفة حسب المجال)']);
-  return {ok: true, target, chunks: documents.length};
+  return {ok: true, target, chunks: documents.length, files: ingest.documents, warnings: ingest.warnings || []};
 }
 
 module.exports = {buildKnowledgeIndex, chunkText};
 
 if (require.main === module) {
-  console.log(JSON.stringify(buildKnowledgeIndex(), null, 2));
+  buildKnowledgeIndex().then((result) => {
+    console.log(JSON.stringify({ok: result.ok, target: result.target, chunks: result.chunks, files: result.files, warnings: result.warnings}, null, 2));
+  }).catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
 }

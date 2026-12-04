@@ -85,9 +85,18 @@ function createAssistantEngine(options) {
       'tool_lookup', 'tool_compare', 'concept_definition', 'concept_compare',
       'source_question', 'general_explain', 'finding_interpretation', 'follow_up'
     ]);
+    // التثبيت: كل مطابقة صريحة (exact/fuzzy/alias/محادثة) تُثبَّت؛ والمطابقة العامة (generic)
+    // تُثبَّت فقط إذا ظهر سطحها حرفياً في السؤال — فالمطابقات العامة غير المباشرة ضجيج
+    // (مثل ربط «النظام المصاب» بمفهوم CVSS) بينما «عرف مفهوم التشفير» ذكر صريح يستحق التثبيت.
+    const qLower = String(question || '').toLowerCase();
+    const strong = (entity) => {
+      if (!entity.method) return false;
+      if (entity.method !== 'generic') return true;
+      return Boolean(entity.surface) && qLower.includes(String(entity.surface).toLowerCase());
+    };
     const wantedEntityIds = pinnableIntents.has(understanding.intent) ? [
-      ...understanding.entities.tools.map((tool) => 'tool:' + tool.id),
-      ...understanding.entities.concepts.map((concept) => 'concept:' + concept.id)
+      ...understanding.entities.tools.filter(strong).map((tool) => 'tool:' + tool.id),
+      ...understanding.entities.concepts.filter(strong).map((concept) => 'concept:' + concept.id)
     ] : [];
     const seenDocIds = new Set(retrieval.map((doc) => doc.id));
     for (const wantedId of wantedEntityIds) {
@@ -149,7 +158,18 @@ function createAssistantEngine(options) {
           matchedConceptRecords: conceptRecords.length,
           evidenceCoverage: validation.coverage,
           usedConversationContext: understanding.isFollowUp,
-          topDocuments: retrieval.map((doc) => ({id: doc.id, title: doc.title, score: doc.score, pinned: doc.pinnedEntityDoc === true}))
+          topDocuments: retrieval.map((doc) => ({
+            id: doc.id, title: doc.title, score: doc.score, pinned: doc.pinnedEntityDoc === true,
+            // موقع المصدر الدقيق (P0): القارئ يرى أين يوجد الدليل بالضبط
+            type: doc.type,
+            text: doc.type === 'reference' ? String(doc.snippet || '').slice(0, 160) : undefined,
+            metadata: doc.type === 'reference' && doc.metadata ? {
+              documentId: doc.metadata.documentId, docName: doc.metadata.docName,
+              page: doc.metadata.page, sectionTitle: doc.metadata.sectionTitle,
+              position: doc.metadata.position, chunkId: doc.metadata.chunkId,
+              category: doc.metadata.category, format: doc.metadata.format
+            } : undefined
+          }))
         },
         tools: toolRecords,
         concepts: conceptRecords,

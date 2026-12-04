@@ -68,8 +68,10 @@ const RULES = Object.freeze([
       'في الصفحة', 'بالصفحة', 'حسب المرجع', 'في المرجع', 'من المصدر', 'حسب المصدر', 'رقم الصفحة',
       'المصدر الرسمي', 'التوثيق الرسمي', 'ما مصدر', 'مصدر هذه', 'مصدر هذه الإجابة', 'مصدر هذه المعلومة',
       'من أين حصلت', 'من اين حصلت', 'من أين جبت',
+      'يذكر المرجع', 'يقول المرجع', 'ورد في المرجع', 'المرجع عن', 'ماذا يذكر', 'ماذا يقول',
       'in the document', 'in the reference', 'according to the source',
-      'page number', 'which page', 'the documentation states', 'the reference says', 'from the book',
+      'page number', 'which page', 'the documentation states', 'the reference says', 'the reference mentions',
+      'what does the reference', 'from the book',
       'where did this information', 'where did you get', 'where is this from', 'what is the source', 'source of this'
     ]
   },
