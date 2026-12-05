@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-05T12:54:40.299Z",
+  "ranAt": "2026-12-05T13:22:27.826Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -121,7 +121,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "DVC — الأداة مسجلة في موسوعة الباحث ضمن فئة «الذكاء الاصطناعي والبحث المعرفي» (دفعة 6)؛ تفاصيلها الفنية قيد المراجعة.\nال"
+      "answerPreview": "DVC — أداة إدارة بيانات ونسخ مشاريع التعلم الآلي (data versioning + pipelines) فوق Git.\nالغرض: تتبع بيانات التدريب وأناب"
     },
     {
       "id": "b004",
@@ -174,8 +174,8 @@
         "tool:ollama",
         "tool:langchain",
         "tool:mimikatz",
-        "tool:decompyle3",
-        "tool:process-hacker"
+        "tool:process-hacker",
+        "tool:decompyle3"
       ],
       "pass": true,
       "checks": {
@@ -275,8 +275,8 @@
         "tool:graphql-map",
         "tool:graphql-cop",
         "tool:graphql-voyager",
-        "tool:altair-graphql",
-        "tool:graphql-playground"
+        "tool:graphql-playground",
+        "tool:altair-graphql"
       ],
       "pass": true,
       "checks": {
@@ -432,8 +432,8 @@
         "tool:google-cloud-cli",
         "tool:azure-cli",
         "tool:aws-cli",
-        "tool:aws-cdk",
-        "tool:scoutsuite"
+        "tool:scoutsuite",
+        "tool:aws-cdk"
       ],
       "pass": true,
       "checks": {
@@ -568,8 +568,8 @@
       "topDocuments": [
         "tool:outguess",
         "tool:mimikatz",
-        "tool:decompyle3",
         "tool:process-hacker",
+        "tool:decompyle3",
         "tool:uncompyle6"
       ],
       "pass": true,
@@ -578,7 +578,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "OutGuess — الأداة مسجلة في موسوعة الباحث ضمن فئة «التشفير وكلمات السر»؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دون إنترنت: "
+      "answerPreview": "OutGuess — أداة إخفاء بيانات في الصور (JPEG/PPM) مع الحفاظ على الإحصاءات (أداة مؤرَّفة).\nالغرض: إخفاء واستخراج رسائل في "
     },
     {
       "id": "b027",
@@ -649,8 +649,8 @@
         "tool:hydra",
         "tool:crowbar",
         "tool:mimikatz",
-        "tool:decompyle3",
-        "tool:process-hacker"
+        "tool:process-hacker",
+        "tool:decompyle3"
       ],
       "pass": true,
       "checks": {
@@ -678,7 +678,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Minisign — الأداة مسجلة في موسوعة الباحث ضمن فئة «التشفير وكلمات السر» (دفعة 6)؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دون"
+      "answerPreview": "Minisign — أداة توقيع ملفات بسيطة وآمنة (Ed25519) مع تحقق سهل.\nالغرض: توقيع الملفات والإصدارات والتحقق من سلامتها وانتما"
     },
     {
       "id": "b032",
@@ -716,7 +716,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Sops — الأداة مسجلة في موسوعة الباحث ضمن فئة «التشفير وكلمات السر» (دفعة 6)؛ تفاصيلها الفنية قيد المراجعة.\nOffline opera"
+      "answerPreview": "Sops — أداة إدارة ملفات إعدادات مشفرة (Secrets OPerationS) مع مزودي مفاتيح متعددين.\nPurpose: حفظ إشارات الأسرار في المست"
     },
     {
       "id": "b034",
@@ -872,7 +872,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "CAINE — الأداة مسجلة في موسوعة الباحث ضمن فئة «التحليل الجنائي والاستجابة» (دفعة 4)؛ تفاصيلها الفنية قيد المراجعة.\nOffli"
+      "answerPreview": "CAINE — توزيعة جنائيات رقمية (Computer Aided Investigative Environment) مبنية على لينكس.\nPurpose: توفير بيئة إنقاذ وتحقي"
     },
     {
       "id": "b042",
@@ -1406,10 +1406,10 @@
       "predictedIntent": "source_question",
       "topDocuments": [
         "tool:dig",
+        "tool:haystack",
         "tool:llamaindex",
         "tool:ollama",
-        "concept:AI-CONTEXT-001",
-        "tool:hping3"
+        "concept:AI-CONTEXT-001"
       ],
       "pass": true,
       "checks": {
@@ -1587,10 +1587,7 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-AUTHN-001",
-        "concept:SEC-WEB-TEST-001",
-        "concept:SEC-DAST-001",
-        "concept:SEC-EXPLOIT-001",
-        "tool:one-gadget"
+        "concept:SEC-WEB-TEST-001"
       ],
       "pass": true,
       "checks": {
@@ -1712,8 +1709,8 @@
       "topDocuments": [
         "concept:SEC-PENTEST-001",
         "tool:cobalt-strike",
-        "concept:SEC-NET-TEST-001",
         "tool:brute-ratel",
+        "concept:SEC-NET-TEST-001",
         "concept:SEC-WEB-TEST-001"
       ],
       "pass": true,
