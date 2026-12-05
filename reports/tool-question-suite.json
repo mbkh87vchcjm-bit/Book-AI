@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-05T13:44:51.774Z",
+  "ranAt": "2026-12-05T13:54:58.469Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -253,7 +253,8 @@
       "topDocuments": [
         "tool:clairvoyance",
         "tool:clair",
-        "tool:crackmapexec"
+        "tool:crackmapexec",
+        "tool:teensy"
       ],
       "pass": true,
       "checks": {
@@ -498,7 +499,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "OPA Gatekeeper — الأداة مسجلة في موسوعة الباحث ضمن فئة «السحابة»؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دون إنترنت: غير مت"
+      "answerPreview": "OPA Gatekeeper — محرّك فرض سياسات Kubernetes (Gatekeeper) مبني على Open Policy Agent بسياسات Rego قابلة للتدقيق.\nالغرض: "
     },
     {
       "id": "b023",
@@ -670,7 +671,8 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:minisign",
-        "tool:crackmapexec"
+        "tool:crackmapexec",
+        "tool:teensy"
       ],
       "pass": true,
       "checks": {
@@ -786,7 +788,8 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:mimikatz",
-        "tool:crackmapexec"
+        "tool:crackmapexec",
+        "tool:teensy"
       ],
       "pass": true,
       "checks": {
@@ -893,7 +896,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "CrowdStrike Falcon — الأداة مسجلة في موسوعة الباحث ضمن فئة «التحليل الجنائي والاستجابة» (دفعة 6)؛ تفاصيلها الفنية قيد ال"
+      "answerPreview": "CrowdStrike Falcon — منصة حماية واستجابة للتهديدات (Falcon من CrowdStrike) بوكيل سحابي وكشف سلوكي وصيد للتهديدات.\nPurpos"
     },
     {
       "id": "b043",
@@ -944,8 +947,8 @@
       "expectedTool": null,
       "predictedIntent": "tool_compare",
       "topDocuments": [
-        "tool:meilisearch",
-        "tool:milvus"
+        "tool:milvus",
+        "tool:meilisearch"
       ],
       "pass": true,
       "checks": {
@@ -1047,8 +1050,8 @@
       "expectedTool": null,
       "predictedIntent": "tool_compare",
       "topDocuments": [
-        "tool:tflint",
-        "tool:terrascan"
+        "tool:terrascan",
+        "tool:tflint"
       ],
       "pass": true,
       "checks": {
@@ -1149,8 +1152,8 @@
       "topDocuments": [
         "concept:SEC-HASH-001",
         "concept:SEC-EXPLOIT-001",
-        "concept:AI-TOKEN-001",
         "concept:SEC-REPORT-001",
+        "concept:AI-TOKEN-001",
         "tool:rainbowcrack"
       ],
       "pass": true,
@@ -1587,10 +1590,7 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-AUTHN-001",
-        "concept:SEC-WEB-TEST-001",
-        "concept:SEC-DAST-001",
-        "concept:SEC-EXPLOIT-001",
-        "tool:one-gadget"
+        "concept:SEC-WEB-TEST-001"
       ],
       "pass": true,
       "checks": {
