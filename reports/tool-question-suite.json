@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-05T13:54:58.469Z",
+  "ranAt": "2026-12-05T14:04:20.640Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -160,7 +160,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "LangSmith — الأداة مسجلة في موسوعة الباحث ضمن فئة «الذكاء الاصطناعي والبحث المعرفي» (دفعة 6)؛ تفاصيلها الفنية قيد المراج"
+      "answerPreview": "LangSmith — منصة مراقبة وتقييم تطبيقات LLM من فريق LangChain (LangSmith) بسجلات ومقارنات وتجارب.\nPurpose: تتبع تطبيقات ا"
     },
     {
       "id": "b006",
@@ -240,7 +240,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Apollo Studio — الأداة مسجلة في موسوعة الباحث ضمن فئة «API»؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دون إنترنت: غير متحقق؛ "
+      "answerPreview": "Apollo Studio — بيئة تطوير GraphQL من Apollo (GraphOS Studio سابقاً) لاستكشاف المخططات ومراقبة الاستعلامات.\nالغرض: بناء "
     },
     {
       "id": "b010",
@@ -537,7 +537,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Sysdig — الأداة مسجلة في موسوعة الباحث ضمن فئة «السحابة والحاويات» (دفعة 5)؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دون إنت"
+      "answerPreview": "Sysdig — منصة مراقبة وأمان للحاويات والسحابة (Sysdig) بالرؤية على مستوى النظام والعمليات.\nالغرض: مراقبة أداء وأمان أحمال"
     },
     {
       "id": "b025",
@@ -1175,8 +1175,8 @@
       "topDocuments": [
         "concept:SEC-HASH-001",
         "concept:AI-TOKEN-001",
-        "concept:SEC-INTEGRITY-001",
         "tool:rainbowcrack",
+        "concept:SEC-INTEGRITY-001",
         "concept:SEC-ENCRYPT-001"
       ],
       "pass": true,
@@ -1493,7 +1493,8 @@
       "expectedTool": null,
       "predictedIntent": "general_explain",
       "topDocuments": [
-        "concept:SEC-RECON-001"
+        "concept:SEC-RECON-001",
+        "tool:zoomeye"
       ],
       "pass": true,
       "checks": {
