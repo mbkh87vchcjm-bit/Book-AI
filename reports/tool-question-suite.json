@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-05T13:22:27.826Z",
+  "ranAt": "2026-12-05T13:44:51.774Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -173,9 +173,9 @@
       "topDocuments": [
         "tool:ollama",
         "tool:langchain",
+        "tool:raspberry-pi",
         "tool:mimikatz",
-        "tool:process-hacker",
-        "tool:decompyle3"
+        "tool:process-hacker"
       ],
       "pass": true,
       "checks": {
@@ -303,7 +303,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "HTTP Toolkit — الأداة مسجلة في موسوعة الباحث ضمن فئة «API»؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دون إنترنت: غير متحقق؛ ل"
+      "answerPreview": "HTTP Toolkit — مجموعة أدوات مفتوحة المصدر لالتقاط وتصحيح وطلبات HTTP/HTTPS مع تحليل تلقائي (HTTP Toolkit).\nالغرض: اعتراض"
     },
     {
       "id": "b013",
@@ -379,7 +379,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Thunder Client — الأداة مسجلة في موسوعة الباحث ضمن فئة «API» (دفعة 5)؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دون إنترنت: غ"
+      "answerPreview": "Thunder Client — عميل REST API خفيف داخل VS Code بمخزن محلي ومزامنة Git (الأكثر تثبيتاً في سوق الإضافات).\nالغرض: بناء وا"
     },
     {
       "id": "b017",
@@ -555,7 +555,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "TFSec — الأداة مسجلة في موسوعة الباحث ضمن فئة «السحابة»؛ تفاصيلها الفنية قيد المراجعة.\nOffline operation: غير متحقق؛ لا "
+      "answerPreview": "TFSec — أداة أمنية لفحص تعريفات البنية التحتية ككود (Terraform) وكشف الإعدادات الخاطئة.\nPurpose: الكشف المبكر عن إعدادات"
     },
     {
       "id": "b026",
@@ -567,10 +567,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:outguess",
+        "tool:raspberry-pi",
         "tool:mimikatz",
         "tool:process-hacker",
-        "tool:decompyle3",
-        "tool:uncompyle6"
+        "tool:decompyle3"
       ],
       "pass": true,
       "checks": {
@@ -648,9 +648,9 @@
       "topDocuments": [
         "tool:hydra",
         "tool:crowbar",
+        "tool:raspberry-pi",
         "tool:mimikatz",
-        "tool:process-hacker",
-        "tool:decompyle3"
+        "tool:process-hacker"
       ],
       "pass": true,
       "checks": {
@@ -1047,8 +1047,8 @@
       "expectedTool": null,
       "predictedIntent": "tool_compare",
       "topDocuments": [
-        "tool:terrascan",
-        "tool:tflint"
+        "tool:tflint",
+        "tool:terrascan"
       ],
       "pass": true,
       "checks": {
@@ -1148,10 +1148,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-HASH-001",
+        "concept:SEC-EXPLOIT-001",
         "concept:AI-TOKEN-001",
-        "tool:rainbowcrack",
-        "concept:SEC-INTEGRITY-001",
-        "concept:SEC-ENCRYPT-001"
+        "concept:SEC-REPORT-001",
+        "tool:rainbowcrack"
       ],
       "pass": true,
       "checks": {
@@ -1448,10 +1448,10 @@
       "predictedIntent": "no_answer_check",
       "topDocuments": [
         "tool:holehe",
+        "tool:droidlysis",
+        "tool:autorecon",
         "tool:exiftool",
-        "concept:SEC-CVE-001",
-        "concept:SEC-AUTHN-001",
-        "tool:ghauri"
+        "concept:SEC-CVE-001"
       ],
       "pass": true,
       "checks": {
@@ -1587,7 +1587,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-AUTHN-001",
-        "concept:SEC-WEB-TEST-001"
+        "concept:SEC-WEB-TEST-001",
+        "concept:SEC-DAST-001",
+        "concept:SEC-EXPLOIT-001",
+        "tool:one-gadget"
       ],
       "pass": true,
       "checks": {
@@ -1731,10 +1734,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-WEB-TEST-001",
+        "tool:webinspect",
         "tool:uniscan",
         "concept:SEC-MOBILE-TEST-001",
-        "concept:SEC-OWASP-TOP10-001",
-        "concept:SEC-ASVS-001"
+        "concept:SEC-OWASP-TOP10-001"
       ],
       "pass": true,
       "checks": {
