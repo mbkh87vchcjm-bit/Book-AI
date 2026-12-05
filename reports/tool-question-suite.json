@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-05T14:23:23.573Z",
+  "ranAt": "2026-12-05T14:35:54.465Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -83,7 +83,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Portkey — الأداة مسجلة في موسوعة الباحث ضمن فئة «الذكاء الاصطناعي»؛ تفاصيلها الفنية قيد المراجعة.\nOffline operation: غير"
+      "answerPreview": "Portkey — بوابة تحكم لتطبيقات LLM (Portkey) بموجهات وتنويع مزوّدين ومراقبة وتكلفة.\nPurpose: إدارة استدعاءات النماذج عبر "
     },
     {
       "id": "b002",
@@ -262,7 +262,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Clairvoyance — الأداة مسجلة في موسوعة الباحث ضمن فئة «API» (دفعة 3)؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دون إنترنت: غير"
+      "answerPreview": "Clairvoyance — أداة تجاوز قيود Introspection في GraphQL (Clairvoyance من Escape) باستخراج المخطط رغم الحجب.\nالغرض: استخر"
     },
     {
       "id": "b011",
@@ -598,7 +598,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "ZipCrack — الأداة مسجلة في موسوعة الباحث ضمن فئة «التشفير وكلمات السر»؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دون إنترنت: "
+      "answerPreview": "ZipCrack — أداة كسر كلمات مرور ZIP (ZipCrack) بسرعة عالية بوضعَي القاموس والقوة الغاشمة (Go).\nالغرض: اختبار قوة تشفير أر"
     },
     {
       "id": "b028",
@@ -947,8 +947,8 @@
       "expectedTool": null,
       "predictedIntent": "tool_compare",
       "topDocuments": [
-        "tool:milvus",
-        "tool:meilisearch"
+        "tool:meilisearch",
+        "tool:milvus"
       ],
       "pass": true,
       "checks": {
@@ -1494,7 +1494,6 @@
       "expectedTool": null,
       "predictedIntent": "general_explain",
       "topDocuments": [
-        "concept:SEC-RECON-001",
         "tool:zoomeye"
       ],
       "pass": true,
@@ -1503,7 +1502,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "الاستطلاع وجمع المعلومات (Reconnaissance): جمع أكبر قدر من المعلومات عن الهدف قبل لمسه مباشرة، ويُقسم إلى استطلاع سلبي ("
+      "answerPreview": "ZoomEye — محرك بحث لخريطة الفضاء السيبراني (ZoomEye من Knownsec) يرصد الأجهزة والخدمات المكشوفة.\nالغرض: البحث عن أنظمة و"
     },
     {
       "id": "b072",
@@ -1573,7 +1572,7 @@
         "tool:crackstation",
         "tool:rarcrack",
         "tool:ophcrack",
-        "tool:pdfcrack"
+        "tool:zipcrack"
       ],
       "pass": true,
       "checks": {
@@ -1737,9 +1736,9 @@
       "topDocuments": [
         "concept:SEC-WEB-TEST-001",
         "tool:webinspect",
+        "tool:grabber",
         "tool:appspider",
-        "tool:uniscan",
-        "concept:SEC-MOBILE-TEST-001"
+        "tool:uniscan"
       ],
       "pass": true,
       "checks": {
@@ -1780,8 +1779,8 @@
         "concept:SEC-CRED-001",
         "tool:rarcrack",
         "tool:ophcrack",
-        "tool:veracrypt",
-        "tool:impacket"
+        "tool:zipcrack",
+        "tool:veracrypt"
       ],
       "pass": true,
       "checks": {
