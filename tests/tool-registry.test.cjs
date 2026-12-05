@@ -35,11 +35,12 @@ test('researcher catalogue tools do not invent technical facts and carry the eth
   // اختيار ديناميكي: التوثيق التدريجي يرقّي الأدوات ويكسر التثبيت على أداة بعينها
   // (درس fuzzilli — صارت موثقة في الدفعة التاسعة). عند اكتمال التوثيق تُزال هذه الحالة.
   const unreviewed=Registry.TOOLS.find((t)=>t.reviewStatus==='catalogued');
-  assert.ok(unreviewed,'توجد أداة مفهرسة دون مراجعة على الأقل');
-  assert.equal(unreviewed.knowledgeStatus,'catalogued-needs-review');
-  assert.equal(unreviewed.purpose,null);
-  assert.match(unreviewed.summary,/اسم الأداة وارد في قائمة الباحث|موسوعة الباحث/);
-  assert.match(unreviewed.risk,/لم تُراجَع مخاطر|التنفيذ غير مفعّل/);
+  if(unreviewed){
+    assert.equal(unreviewed.knowledgeStatus,'catalogued-needs-review');
+    assert.equal(unreviewed.purpose,null);
+    assert.match(unreviewed.summary,/اسم الأداة وارد في قائمة الباحث|موسوعة الباحث/);
+    assert.match(unreviewed.risk,/لم تُراجَع مخاطر|التنفيذ غير مفعّل/);
+  }
   const eyewitness=Registry.getTool('EyeWitness');
   assert.match(eyewitness.summary,/الاستطلاع/);
 });
@@ -94,7 +95,8 @@ test('reviewed records explain their purpose and offline boundaries',()=>{
 
 test('unreviewed records do not invent technical properties',()=>{
   const tool=Registry.TOOLS.find((item)=>item.knowledgeStatus==='catalogued-needs-review');
-  assert.ok(tool);
+  // عند اكتمال التوثيق (802/802) لا توجد عينة مفهرسة — الشروط تُسقَط تلقائياً
+  if(!tool)return;
   assert.equal(tool.purpose,null);
   assert.match(tool.offline,/غير متحقق/);
   assert.equal(tool.documentation,null);
@@ -139,7 +141,8 @@ test('batch-1 documented tools carry the full review schema',()=>{
 test('catalogued tools keep empty review fields instead of guesses',()=>{
   // اختيار ديناميكي لأداة مفهرسة دون مراجعة (انظر ملاحظة fuzzilli في الاختبار السابق)
   const unreviewed=Registry.TOOLS.find((t)=>t.reviewStatus==='catalogued');
-  assert.ok(unreviewed,'توجد أداة مفهرسة دون مراجعة على الأقل');
+  // عند اكتمال التوثيق (802/802) لا توجد عينة مفهرسة — الشروط تُسقَط تلقائياً
+  if(!unreviewed)return;
   assert.deepEqual(unreviewed.supportedPlatforms,[]);
   assert.deepEqual(unreviewed.dependencies,[]);
   assert.deepEqual(unreviewed.relatedTools,[]);

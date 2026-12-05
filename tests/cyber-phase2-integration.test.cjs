@@ -71,6 +71,7 @@ test('tool registry marks every entry as non-executable and distinguishes unrevi
   const registry = require('../desktop/cyber/core/tool-registry.cjs');
   assert.ok(registry.TOOLS.length >= 200);
   assert.ok(registry.TOOLS.every((tool) => tool.executionEnabled === false));
-  assert.ok(registry.TOOLS.some((tool) => tool.knowledgeStatus === 'catalogued-needs-review'));
+  // عند اكتمال التوثيق (802/802) لا يبقى شيء مفهرس — التمييز يُفحص لكل ما تبقى مفهرساً إن وُجد
+  assert.ok(registry.TOOLS.filter((tool) => tool.knowledgeStatus === 'catalogued-needs-review').every((tool) => tool.reviewStatus === 'catalogued'));
   assert.ok(registry.TOOLS.some((tool) => tool.knowledgeStatus === 'reviewed-summary'));
 });

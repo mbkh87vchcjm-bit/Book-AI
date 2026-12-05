@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-05T14:35:54.465Z",
+  "ranAt": "2026-12-05T14:44:28.452Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -1234,10 +1234,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-SAST-001",
-        "concept:SEC-THREAT-001",
         "concept:SEC-DAST-001",
         "concept:SEC-IAST-001",
-        "tool:cloudbrute"
+        "concept:SEC-THREAT-001",
+        "tool:drupalscan"
       ],
       "pass": true,
       "checks": {
@@ -1475,7 +1475,8 @@
       "predictedIntent": "no_answer_check",
       "topDocuments": [
         "tool:greynoise",
-        "tool:raspberry-pi-pico"
+        "tool:raspberry-pi-pico",
+        "tool:7zcrack"
       ],
       "pass": true,
       "checks": {
@@ -1780,7 +1781,7 @@
         "tool:rarcrack",
         "tool:ophcrack",
         "tool:zipcrack",
-        "tool:veracrypt"
+        "tool:7zcrack"
       ],
       "pass": true,
       "checks": {
