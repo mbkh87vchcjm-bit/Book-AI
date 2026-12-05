@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-05T12:39:05.855Z",
+  "ranAt": "2026-12-05T12:54:40.299Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -432,7 +432,7 @@
         "tool:google-cloud-cli",
         "tool:azure-cli",
         "tool:aws-cli",
-        "tool:hugging-face-cli",
+        "tool:aws-cdk",
         "tool:scoutsuite"
       ],
       "pass": true,
@@ -1233,7 +1233,7 @@
         "concept:SEC-THREAT-001",
         "concept:SEC-DAST-001",
         "concept:SEC-IAST-001",
-        "tool:cloudmapper"
+        "tool:cloudbrute"
       ],
       "pass": true,
       "checks": {
@@ -1276,8 +1276,8 @@
         "concept:SEC-VULN-001",
         "concept:SEC-CVE-001",
         "concept:SEC-CVSS-001",
-        "concept:SEC-INSECURE-DESIGN-001",
-        "concept:SEC-RISK-001"
+        "concept:SEC-RISK-001",
+        "concept:SEC-INSECURE-DESIGN-001"
       ],
       "pass": true,
       "checks": {
@@ -1341,6 +1341,7 @@
         "concept:SEC-ENCRYPT-001",
         "concept:SEC-HASH-001",
         "tool:openssl",
+        "tool:dcfldd",
         "concept:SEC-INTEGRITY-001"
       ],
       "pass": true,
