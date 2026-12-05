@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-05T14:04:20.640Z",
+  "ranAt": "2026-12-05T14:14:40.440Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -221,7 +221,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Vespa — الأداة مسجلة في موسوعة الباحث ضمن فئة «الذكاء الاصطناعي والبحث المعرفي» (دفعة 5)؛ تفاصيلها الفنية قيد المراجعة.\n"
+      "answerPreview": "Vespa — محرك بحث وتوصية مفتوح المصدر (Vespa) للبيانات الكبيرة مع ترتيب مدمج للنماذج.\nالغرض: بناء محركات بحث واسترجاع عال"
     },
     {
       "id": "b009",
@@ -1110,8 +1110,9 @@
       "expectedTool": null,
       "predictedIntent": "tool_compare",
       "topDocuments": [
+        "tool:socket",
         "tool:snyk",
-        "tool:socket"
+        "tool:deepcode"
       ],
       "pass": true,
       "checks": {
@@ -1736,9 +1737,9 @@
       "topDocuments": [
         "concept:SEC-WEB-TEST-001",
         "tool:webinspect",
+        "tool:appspider",
         "tool:uniscan",
-        "concept:SEC-MOBILE-TEST-001",
-        "concept:SEC-OWASP-TOP10-001"
+        "concept:SEC-MOBILE-TEST-001"
       ],
       "pass": true,
       "checks": {
