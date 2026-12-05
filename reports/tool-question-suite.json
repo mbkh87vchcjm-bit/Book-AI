@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-05T14:14:40.440Z",
+  "ranAt": "2026-12-05T14:23:23.573Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -172,10 +172,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:ollama",
+        "tool:beagleboard",
         "tool:langchain",
         "tool:raspberry-pi",
-        "tool:mimikatz",
-        "tool:process-hacker"
+        "tool:mimikatz"
       ],
       "pass": true,
       "checks": {
@@ -285,7 +285,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "GraphQL Map — الأداة مسجلة في موسوعة الباحث ضمن فئة «API» (دفعة 4)؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دون إنترنت: غير "
+      "answerPreview": "GraphQL Map — أداة اختبار GraphQL (GraphQLmap من Doyensec) للاستعلام والحقن في نقاط نهاية GraphQL.\nالغرض: اختبار مقاومة "
     },
     {
       "id": "b012",
@@ -480,7 +480,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "Kubeval — الأداة مسجلة في موسوعة الباحث ضمن فئة «السحابة»؛ تفاصيلها الفنية قيد المراجعة.\nالعمل دون إنترنت: غير متحقق؛ لا"
+      "answerPreview": "Kubeval — أداة تحقق مفتوحة المصدر (kubeval) من صحة تعريفات Kubernetes مقابل مخططات الإصدارات.\nالغرض: التحقق المبكر من صح"
     },
     {
       "id": "b022",
@@ -1452,10 +1452,10 @@
       "predictedIntent": "no_answer_check",
       "topDocuments": [
         "tool:holehe",
+        "tool:andropytool",
         "tool:droidlysis",
         "tool:autorecon",
-        "tool:exiftool",
-        "concept:SEC-CVE-001"
+        "tool:exiftool"
       ],
       "pass": true,
       "checks": {
@@ -1571,9 +1571,9 @@
       "topDocuments": [
         "concept:SEC-CRED-001",
         "tool:crackstation",
+        "tool:rarcrack",
         "tool:ophcrack",
-        "tool:pdfcrack",
-        "tool:rainbowcrack"
+        "tool:pdfcrack"
       ],
       "pass": true,
       "checks": {
@@ -1674,7 +1674,7 @@
         "concept:SEC-INJECTION-001",
         "tool:afl",
         "tool:arjun",
-        "tool:radamsa"
+        "tool:param-miner"
       ],
       "pass": true,
       "checks": {
@@ -1778,10 +1778,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-CRED-001",
+        "tool:rarcrack",
         "tool:ophcrack",
         "tool:veracrypt",
-        "tool:impacket",
-        "concept:SEC-LOGGING-001"
+        "tool:impacket"
       ],
       "pass": true,
       "checks": {
