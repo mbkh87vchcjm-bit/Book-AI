@@ -22,6 +22,7 @@ function normalize(value) {
     .toLowerCase()
     .replace(ARABIC_DIACRITICS, '')
     .replace(/[أإآٱ]/g, 'ا')
+    .replace(/[ؤئ]/g, '')
     .replace(/ى/g, 'ي')
     .replace(/ة/g, 'ه')
     .replace(/[^\p{L}\p{N}+#./_-]+/gu, ' ')

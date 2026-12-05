@@ -27,8 +27,8 @@ const IDF_COVERAGE_THRESHOLD = 0.28;
 // وتُستخدم في توسيع الاستعلام ومطابقة التغطية، فـ«الكود» تجد «المصدر» و«code».
 const SYNONYM_FAMILIES = Object.freeze([
   ['كود', 'الكود', 'شيفرة', 'الشيفرة', 'برمجي', 'برمجية', 'code', 'source', 'sourcecode', 'مصدر', 'المصدر'],
-  ['تحليل', 'التحليل', 'تحلل', 'يحلل', 'analysis', 'analyze', 'review', 'audit', 'مراجعة'],
-  ['فحص', 'الفحص', 'تفحص', 'افحص', 'مسح', 'scan', 'scanning', 'scanner'],
+  ['تحليل', 'التحليل', 'تحاليل', 'تحلل', 'يحلل', 'analysis', 'analyze', 'review', 'audit', 'مراجعة'],
+  ['فحص', 'الفحص', 'فحوص', 'تفحص', 'افحص', 'مسح', 'scan', 'scanning', 'scanner'],
   ['ثغرة', 'الثغرة', 'ثغرات', 'weakness', 'vulnerability', 'vulnerabilities', 'flaw'],
   ['امان', 'امن', 'الامن', 'security', 'secure', 'safety'],
   ['شبكة', 'الشبكة', 'شبكات', 'network', 'traffic'],
@@ -49,26 +49,32 @@ const SYNONYM_FAMILIES = Object.freeze([
   ['مصادقة', 'المصادقة', 'authentication', 'authn', 'login', 'identity'],
   ['صلاحيات', 'الصلاحيات', 'تفويض', 'authorization', 'authz', 'access', 'permissions'],
   ['استطلاع', 'الاستطلاع', 'recon', 'osint', 'reconnaissance'],
-  ['اسرار', 'الاسرار', 'أسرار', 'secrets', 'secret', 'keys', 'مفاتيح'],
+  ['اسرار', 'الاسرار', 'أسرار', 'secrets', 'secret', 'keys', 'مفاتيح', 'مفتاح'],
   ['بصمة', 'fingerprint', 'digest'],
   ['استخبارات', 'threat', 'intelligence', 'ioc']
 ]);
 
 // قاموس مسطح مشتق من العائلات (للتوافق وتوسيع سريع ثنائي الاتجاه)
+// يُفهرس أيضاً تحت الجذور الصرفية (P1) حتى تلتقي «الشبكات» بـ«شبكة» و«network».
 const BASE_SYNONYMS = Object.freeze((() => {
   const map = {};
-  for (const family of SYNONYM_FAMILIES) {
-    for (const member of family) {
-      const key = Normalizer.normalize(member);
-      if (!key) continue;
-      if (!map[key]) map[key] = [];
-      for (const other of family) {
-        const normalizedOther = Normalizer.normalize(other);
-        if (normalizedOther && normalizedOther !== key && !map[key].includes(normalizedOther)) {
-          map[key].push(normalizedOther);
-        }
-      }
+  const add = (key, values) => {
+    if (!key) return;
+    if (!map[key]) map[key] = [];
+    for (const value of values) {
+      if (value && value !== key && !map[key].includes(value)) map[key].push(value);
     }
+  };
+  for (const family of SYNONYM_FAMILIES) {
+    const forms = new Set();
+    for (const member of family) {
+      const normalized = Normalizer.normalize(member);
+      if (!normalized) continue;
+      forms.add(normalized);
+      const stem = Tokenizer.stemArabic(normalized);
+      if (stem) forms.add(stem);
+    }
+    for (const key of forms) add(key, Array.from(forms));
   }
   return map;
 })());
@@ -98,20 +104,25 @@ function buildIndex(options) {
   // يكفي الاسم والاسم البديل والتصنيف حتى لا تطابق «توثيق» القالبية كل سؤال.
   for (const tool of Registry.TOOLS) {
     const reviewed = tool.knowledgeStatus === 'reviewed-summary';
-    const text = reviewed
+    const titleText = [
+      tool.name, tool.id, (tool.aliases || []).join(' '),
+      tool.categoryName, tool.categoryEnglish
+    ].join(' ');
+    const bodyText = reviewed
       ? [
-          tool.name, tool.id, (tool.aliases || []).join(' '),
-          tool.categoryName, tool.categoryEnglish,
           tool.summary, tool.purpose || '',
           (tool.inputs || []).join(' '), (tool.outputs || []).join(' '),
           tool.offline || '', tool.network || '', tool.risk || '', tool.limits || ''
         ].join(' ')
-      : [tool.name, tool.id, (tool.aliases || []).join(' '), tool.categoryName, tool.categoryEnglish].join(' ');
+      : '';
+    const text = (titleText + ' ' + bodyText).trim();
     documents.push({
       id: 'tool:' + tool.id,
       type: 'tool',
       title: tool.name,
       text,
+      titleText,
+      bodyText,
       metadata: {
         toolId: tool.id, name: tool.name, knowledgeStatus: tool.knowledgeStatus,
         documentation: tool.documentation, category: tool.categoryName,
@@ -124,8 +135,10 @@ function buildIndex(options) {
 
   // ثانياً: مفاهيم الأمن السيبراني
   for (const concept of Knowledge.concepts) {
-    const text = [
-      concept.term, concept.ar, (concept.aliases || []).join(' '),
+    const titleText = [
+      concept.term, concept.ar, (concept.aliases || []).join(' ')
+    ].join(' ');
+    const bodyText = [
       concept.domain, concept.definition, concept.distinction, concept.example,
       // حقول التوسعة: تُفهرس لتحسين الاسترجاع ودعم إجابات أعمق
       (concept.types || []).map((t) => t.name + ' ' + t.note).join(' '),
@@ -133,11 +146,14 @@ function buildIndex(options) {
       (concept.similarTerms || []).map((s) => s.term + ' ' + s.difference).join(' '),
       (concept.limits || []).join(' ')
     ].join(' ');
+    const text = (titleText + ' ' + bodyText).trim();
     documents.push({
       id: 'concept:' + concept.id,
       type: 'concept',
       title: concept.term + ' — ' + concept.ar,
       text,
+      titleText,
+      bodyText,
       metadata: {
         conceptId: concept.id, term: concept.term, arabic: concept.ar,
         definition: concept.definition, distinction: concept.distinction,
@@ -155,11 +171,16 @@ function buildIndex(options) {
   const externalIndex = settings.knowledgeIndex || loadKnowledgeIndex(settings.modelsDir);
   if (externalIndex && Array.isArray(externalIndex.documents)) {
     for (const doc of externalIndex.documents) {
+      const titleText = [
+        String(doc.title || 'مرجع'), String(doc.sectionTitle || ''), String(doc.docName || '')
+      ].join(' ');
       documents.push({
         id: String(doc.id || ('ref:' + documents.length)),
         type: 'reference',
         title: String(doc.title || 'مرجع'),
         text: String(doc.text || ''),
+        titleText,
+        bodyText: String(doc.text || ''),
         metadata: {
           documentId: String(doc.documentId || doc.id || ''),
           page: doc.page || null, chunkId: doc.chunkId || null,
@@ -172,23 +193,42 @@ function buildIndex(options) {
     }
   }
 
-  // احتساب إحصاءات BM25 و TF-IDF
+  // احتساب إحصاءات BM25F و TF-IDF — مع إحصاءات حقلية (عنوان/متن) للترجيح
   const docFrequencies = new Map();
+  const fieldLengths = {title: [], body: []};
+  // أسماء الخصائص الحقلية: العنوان/المتن في الوثيقة عنوانان مختلفان عن حقل العرض title
+  const FIELD_PROPS = {title: 'titleText', body: 'bodyText'};
   const tokenized = documents.map((doc) => {
     const tokens = indexTokens(doc.text);
     const counts = new Map();
     for (const token of tokens) counts.set(token, (counts.get(token) || 0) + 1);
     for (const token of counts.keys()) docFrequencies.set(token, (docFrequencies.get(token) || 0) + 1);
     const length = tokens.length;
-    return {doc, tokens: counts, length};
+    const fields = {};
+    for (const fieldName of ['title', 'body']) {
+      const fieldTokens = indexTokens(doc[FIELD_PROPS[fieldName]] || '');
+      const fieldCounts = new Map();
+      for (const token of fieldTokens) fieldCounts.set(token, (fieldCounts.get(token) || 0) + 1);
+      fields[fieldName] = {tokens: fieldCounts, length: fieldTokens.length};
+      fieldLengths[fieldName].push(fieldTokens.length);
+    }
+    return {doc, tokens: counts, length, fields};
   });
   const totalDocs = documents.length || 1;
   const averageLength = tokenized.reduce((sum, item) => sum + item.length, 0) / totalDocs || 1;
+  const averageFieldLength = {
+    title: (fieldLengths.title.reduce((sum, n) => sum + n, 0) / totalDocs) || 1,
+    body: (fieldLengths.body.reduce((sum, n) => sum + n, 0) / totalDocs) || 1
+  };
   const idf = new Map();
   for (const [token, df] of docFrequencies) {
     idf.set(token, Math.log(1 + (totalDocs - df + 0.5) / (df + 0.5)));
   }
-  return {documents: tokenized, idf, totalDocs, averageLength, docFrequencies};
+  return {
+    documents: tokenized, idf, totalDocs, averageLength, averageFieldLength, docFrequencies,
+    // أوزان الحقول الفعّالة: المُعاد ترجيحها (P2) أو الافتراضية (P1)
+    bm25fFields: settings.retrievalWeights || loadRetrievalWeights(settings.modelsDir) || BM25F_FIELDS
+  };
 }
 
 function indexTokens(text) {
@@ -229,14 +269,18 @@ function loadSemanticModel(modelsDir) {
 
 /**
  * توسيع الاستعلام بمترادفات + أقرب الكلمات من المتجهات المدرّبة.
+ * extraSynonyms (اختياري): مرادفات مُؤكَّدة من alias-miner (P2) تُدمج مع القاموس.
  */
-function expandQuery(tokens, semanticModel) {
+function expandQuery(tokens, semanticModel, extraSynonyms) {
   const expanded = new Map(); // كلمة ← وزن
+  // مفاتيح المرادفات الإضافية تُطبَّع دائماً (مثل مفاتيح القاموس الأساسي)
+  const extraFor = (key) => (extraSynonyms && (extraSynonyms[key] || extraSynonyms[Normalizer.normalize(key)])) || [];
+  const synonymsFor = (key) => (BASE_SYNONYMS[key] || []).concat(extraFor(key));
   for (const token of tokens) {
     expanded.set(token.stem, 1);
     // الشكل الأصلي المجرّد (مثل: بتشفير) بوزن أخف حتى لا يثقل المقام
     if (token.term !== token.stem && !expanded.has(token.term)) expanded.set(token.term, 0.4);
-    for (const synonym of BASE_SYNONYMS[token.term] || BASE_SYNONYMS[token.stem] || []) {
+    for (const synonym of synonymsFor(token.term).concat(synonymsFor(token.stem))) {
       const key = Normalizer.normalize(synonym);
       if (!expanded.has(key)) expanded.set(key, 0.6);
     }
@@ -261,15 +305,44 @@ function expandQuery(tokens, semanticModel) {
   return expanded;
 }
 
-function bm25Score(entry, queryWeights, index) {
+// أوزان الحقول في BM25F (P1): العنوان (الاسم/المرادفات/عنوان القسم) أثقل
+// من المتن، وطول كل حقل يُطبَّع مستقلاً بمعامل تسطيح خاص به.
+// يمكن إعادة ترجيحها من models/retrieval-weights.v1.json (P2 — دورة التدريب
+// الذاتي تُحسِّنها وفق أزواج الملاءمة من تغذية المستخدم).
+const BM25F_FIELDS = Object.freeze({
+  title: {weight: 2.4, b: 0.4},
+  body: {weight: 1, b: 0.75}
+});
+
+function loadRetrievalWeights(modelsDir) {
+  const target = modelsDir
+    ? path.join(modelsDir, 'retrieval-weights.v1.json')
+    : path.join(__dirname, '..', '..', '..', '..', 'models', 'retrieval-weights.v1.json');
+  try {
+    const data = JSON.parse(fs.readFileSync(target, 'utf8'));
+    return data && data.fields ? data.fields : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function bm25fScore(entry, queryWeights, index) {
+  const fields = (index && index.bm25fFields) || BM25F_FIELDS;
   let score = 0;
   for (const [term, weight] of queryWeights) {
-    const tf = entry.tokens.get(term);
-    if (!tf) continue;
+    let pseudoTf = 0;
+    for (const [fieldName, fieldOptions] of Object.entries(fields)) {
+      const field = entry.fields && entry.fields[fieldName];
+      if (!field) continue;
+      const tf = field.tokens.get(term);
+      if (!tf) continue;
+      const avgField = (index.averageFieldLength && index.averageFieldLength[fieldName]) || 1;
+      pseudoTf += fieldOptions.weight * tf * (BM25_K1 + 1) /
+        (tf + BM25_K1 * (1 - fieldOptions.b + fieldOptions.b * field.length / avgField));
+    }
+    if (!pseudoTf) continue;
     const idf = index.idf.get(term) || 0;
-    const norm = tf * (BM25_K1 + 1) /
-      (tf + BM25_K1 * (1 - BM25_B + BM25_B * entry.length / index.averageLength));
-    score += weight * idf * norm;
+    score += weight * idf * pseudoTf;
   }
   return score;
 }
@@ -309,7 +382,7 @@ function search(queryState, index, options) {
   const focus = queryState.focus && queryState.focus.length
     ? queryState.focus
     : Tokenizer.significantTokens(queryState.text || '');
-  const queryWeights = expandQuery(focus, semanticModel);
+  const queryWeights = expandQuery(focus, semanticModel, settings.extraSynonyms);
   const queryTokenList = Array.from(queryWeights.keys());
   const queryVector = tfidfVector(queryTokenList, index);
 
@@ -318,7 +391,10 @@ function search(queryState, index, options) {
   const coreTerms = [];
   for (const token of focus) {
     const family = new Set([token.stem, token.term]);
-    for (const related of BASE_SYNONYMS[token.stem] || BASE_SYNONYMS[token.term] || []) family.add(related);
+    for (const related of (BASE_SYNONYMS[token.stem] || BASE_SYNONYMS[token.term] || [])
+        .concat((settings.extraSynonyms && (settings.extraSynonyms[token.stem] || settings.extraSynonyms[token.term])) || [])) {
+      family.add(related);
+    }
     coreTerms.push({stem: token.stem, family});
   }
   let queryIdfTotal = 0;
@@ -332,7 +408,7 @@ function search(queryState, index, options) {
   const coverageThreshold = (strictIntent && !hasNamedEntity) ? 0.45 : IDF_COVERAGE_THRESHOLD;
   for (const entry of index.documents) {
     if (settings.types && !settings.types.includes(entry.doc.type)) continue;
-    const bm25 = bm25Score(entry, queryWeights, index);
+    const bm25 = bm25fScore(entry, queryWeights, index);
     const entryVector = tfidfVector(entry.tokens.keys(), index);
     const cosine = cosineMap(queryVector, entryVector);
     const metadata = entry.doc.metadata || {};
@@ -347,10 +423,23 @@ function search(queryState, index, options) {
       nameBoost = 40;
     }
     let entityBoost = 0;
+    // ذراع التضمينات الدلالية (P1): تشابه المتجهات الكمي مع e5 — يُضاف فقط
+    // عند توفّر موفّر ومتجهات؛ غيابه تدهور رشيق بلا أثر على بقية الذراعين.
+    let vectorScore = 0;
+    if (settings.queryEmbedding && settings.docEmbeddings) {
+      const docVector = typeof settings.docEmbeddings.get === 'function'
+        ? settings.docEmbeddings.get(entry.doc.id)
+        : settings.docEmbeddings[entry.doc.id];
+      if (docVector) {
+        const similarity = cosineSimilarity(settings.queryEmbedding, docVector);
+        vectorScore = Math.max(0, similarity) * (settings.vectorWeight != null ? settings.vectorWeight : 15);
+      }
+    }
     // دفعة الكيان بحسب يقين المطابقة: التامة على اسم محدد قوية،
     // والسياقية والضبابية على أسماء مقبولة، أما الكلمات العامة فإشارة ضعيفة.
     const entityBoostFor = (entity) => {
       if (entity.method === 'exact') return 32;
+      if (entity.method === 'alias-confirmed') return 28; // مرادف مُؤكَّد بشرياً (P2)
       if (entity.method === 'conversation-context') return 22;
       if (entity.method === 'fuzzy') return 20;
       return 8; // generic
@@ -382,10 +471,12 @@ function search(queryState, index, options) {
 
     // دفعة نوعية بحسب النية — لا تمنح وحدها نقاطاً لسجل بلا أي تطابق
     let typeBoost = 0;
-    const lexicalScore = bm25 + cosine * 8 + nameBoost + entityBoost;
+    const lexicalScore = bm25 + cosine * 8 + nameBoost + entityBoost + vectorScore;
     if (lexicalScore <= 0.01) continue;
     if (queryState.intent === 'tool_lookup' && entry.doc.type === 'tool') typeBoost = 6;
     if (queryState.intent === 'concept_definition' && entry.doc.type === 'concept') typeBoost = 6;
+    // سؤال المصدر صريح عن وثيقة المستخدم — المقطع المرجعي أحرى بالصدارة
+    if (queryState.intent === 'source_question' && entry.doc.type === 'reference') typeBoost = 10;
 
     const score = lexicalScore + typeBoost;
     if (score <= 0.01) continue;
@@ -402,6 +493,7 @@ function search(queryState, index, options) {
       breakdown: {
         bm25: Math.round(bm25 * 1000) / 1000,
         cosine: Math.round(cosine * 1000) / 1000,
+        vector: Math.round(vectorScore * 1000) / 1000,
         nameBoost, entityBoost, typeBoost,
         idfCoverage: Math.round(idfCoverage * 1000) / 1000
       }

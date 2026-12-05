@@ -1,0 +1,20 @@
+# رخصة نماذج Qwen2.5 (Apache-2.0)
+
+النماذج المُستخدَمة في وضع «التفكير العميق» التوليدي (اختياري تماماً):
+
+| النموذج | الملف (GGUF) | الحجم التقريبي | الوضع | الرخصة |
+|---|---|---|---|---|
+| Qwen2.5-0.5B-Instruct | `qwen2.5-0.5b-instruct-q4_k_m.gguf` | ~350MB | Lite التوليدي | Apache-2.0 |
+| Qwen2.5-1.5B-Instruct | `qwen2.5-1.5b-instruct-q4_k_m.gguf` | ~1GB | Deep | Apache-2.0 |
+
+- **المنبع:** https://huggingface.co/Qwen (ملفات GGUF المُحوَّلة من Qwen/Qwen2.5-Instruct).
+- **الرخصة:** Apache License, Version 2.0 — نصها الكامل:
+  https://www.apache.org/licenses/LICENSE-2.0
+- **حقوق:** إتاحة حرة للاستعمال والتعديل وإعادة التوزيع (بما فيها التجاري)
+  مع شروط الإبقاء على إشعار الرخصة وعدم منح ضمانات باسم المُصدِّر.
+- **الالتزام في هذه الحزمة:** يُسجَّل الملف وsha256 و`license` في
+  `models/llm/manifest.json` عند الجلب عبر `training/fetch-llm-model.cjs`،
+  وتُرفق هذه الوثيقة مع حزمة تثبيت ويندوز (المرحلة 8). الملفات الكبيرة
+  (`.gguf`) محليّة فقط (gitignore) ولا تُرفع إلى المستودع.
+- المُحوِّل والزمن التشغيلي `node-llama-cpp` برخصة MIT (انظر
+  `docs/model-licenses/node-llama-cpp/LICENSE`).

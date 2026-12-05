@@ -91,4 +91,33 @@ function checkClaimSupport(claim, facts) {
     : {supported: false, reason: 'no-matching-fact'};
 }
 
-module.exports = {validate, checkClaimSupport, CONTENT_BLOCK_TYPES};
+/**
+ * تصنيف سند الادعاء (مخطط الخطة الأصلي — P3، ضمانة 3.3-2):
+ *  - direct    : أغلب مصطلحات الادعاء حرفياً ضمن كتلة أدلة (اقتباس/تغطية ≥ 0.8)
+ *  - derived   : استنتاج مشتق (تغطية ≥ 0.4) — يبقى لكن يُوسم «مشتق»
+ *  - unverified: بلا سند كافٍ — يُحذف أو يتحول امتناعاً، ولا يُعرض أبداً كحقيقة
+ * التصنيف حتمي (تغطية مصطلحات) — والتناقض يُلحقه reflection بحقل conflicting.
+ */
+function classifyClaimSupport(claim, evidenceTexts) {
+  const Normalizer = require('./text-normalizer.cjs');
+  const normalizedClaim = Normalizer.normalize(String(claim || ''));
+  const claimTerms = normalizedClaim.split(' ').filter((term) => term.length >= 3);
+  if (!claimTerms.length) return {support_type: 'unverified', coverage: 0, bestEvidenceIndex: -1};
+  const texts = (evidenceTexts || []).map((text) => Normalizer.normalize(String(text || '')));
+  let best = {coverage: 0, index: -1};
+  texts.forEach((text, index) => {
+    if (!text) return;
+    let hits = 0;
+    for (const term of claimTerms) if (text.includes(term)) hits += 1;
+    const coverage = hits / claimTerms.length;
+    if (coverage > best.coverage) best = {coverage, index};
+  });
+  const support_type = best.coverage >= 0.8 ? 'direct' : (best.coverage >= 0.4 ? 'derived' : 'unverified');
+  return {
+    support_type,
+    coverage: Math.round(best.coverage * 100) / 100,
+    bestEvidenceIndex: best.index
+  };
+}
+
+module.exports = {validate, checkClaimSupport, classifyClaimSupport, CONTENT_BLOCK_TYPES};

@@ -41,7 +41,10 @@ test('tokenizer stems Arabic prefixes and filters stopwords', () => {
   assert.ok(tokens.some((token) => token.kind === 'toolish'));
   // التوحيد ثم إزالة البادئة ثم اللاحقة: بالشيفرة ← شيفره ← شيفر
   assert.equal(Tokenizer.stemArabic('بالشيفرة'), 'شيفر');
-  assert.equal(Tokenizer.stemArabic('أدواتها'), 'ادوات');
+  // الصرف (P1) يزيل الضمير ثم الجمع فيدورين: أدواتها ← أدوات ← أدو
+  // (و«أدوات» وحدها تتجذّر للجذر نفسه — توحيد مقصود)
+  assert.equal(Tokenizer.stemArabic('أدواتها'), 'ادو');
+  assert.equal(Tokenizer.stemArabic('أدواتها'), Tokenizer.stemArabic('أدوات'));
   assert.ok(Tokenizer.isStopword('التي'));
   const significant = Tokenizer.significantTokens('ما وظيفة أداة التحليل');
   assert.ok(significant.every((token) => token.stem !== 'ما'));

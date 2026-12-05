@@ -97,7 +97,14 @@ function sampleNegative(cumulative, random) {
 function trainSemanticModel(options) {
   const settings = options || {};
   const modelsDir = settings.modelsDir || path.resolve(__dirname, '..', '..', '..', '..', 'models');
-  const sentences = collectCorpus(settings);
+  const epochs = Number.isSafeInteger(settings.epochs) && settings.epochs > 0 ? settings.epochs : EPOCHS;
+  let sentences = collectCorpus(settings);
+  // التدريب التدريجي (P2): جُمل إضافية من تغذية المستخدم (مفردات جديدة)
+  // تُدرَّب بدورات إضافية مع المدونة الأصلية — بلا نسيان كارثي.
+  for (const extra of settings.extraSentences || []) {
+    const tokens = Tokenizer.significantTokens(String(extra || '')).map((token) => token.stem);
+    if (tokens.length >= 3) sentences.push(tokens);
+  }
   if (!sentences.length) return {ok: false, error: 'empty-corpus'};
 
   const {vocab, cumulative} = buildVocabulary(sentences);
@@ -133,7 +140,7 @@ function trainSemanticModel(options) {
   }
 
   let learningRate = LEARNING_RATE;
-  for (let epoch = 0; epoch < EPOCHS; epoch += 1) {
+  for (let epoch = 0; epoch < epochs; epoch += 1) {
     // خلط الأزواج ببذرة العصر (قابليت التكرار)
     for (let i = pairs.length - 1; i > 0; i -= 1) {
       const j = Math.floor(random() * (i + 1));
@@ -176,7 +183,7 @@ function trainSemanticModel(options) {
     dim: DIM,
     window: WINDOW,
     negatives: NEGATIVES,
-    epochs: EPOCHS,
+    epochs,
     vocabularySize: vocabSize,
     trainingPairs: pairs.length,
     corpusSentences: sentences.length,

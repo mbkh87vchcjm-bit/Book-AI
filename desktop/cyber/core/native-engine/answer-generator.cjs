@@ -57,7 +57,14 @@ function statusNote(status, language) {
 }
 
 function joinList(items) {
-  return (items || []).filter(Boolean).join('، ');
+  // آمن ضد الحقول النصية (أحياناً تكون الحقول نصاً لا مصفوفة في السجلات)
+  const list = Array.isArray(items) ? items : (items ? [items] : []);
+  return list.filter(Boolean).join('، ');
+}
+
+/** تحويل أي قيمة إلى مصفوفة (نص ← عنصر واحد) — صحة العرض لا تُعرَّض للانهيار. */
+function asArray(value) {
+  return Array.isArray(value) ? value : (value ? [value] : []);
 }
 
 // تنويه الأمانة العلمية: عند اقتباس سجل مكتوب بالعربية داخل إجابة إنجليزية
@@ -113,7 +120,7 @@ function renderToolBrief(block, language) {
 function renderConceptProfile(block, language) {
   const meta = block.doc.metadata || {};
   // ترجمة معرفات المفاهيم المتناقضة إلى أسمائها المعروفة
-  const conceptNames = (ids) => (ids || []).map((id) => {
+  const conceptNames = (ids) => asArray(ids).map((id) => {
     const concept = Knowledge.concepts.find((item) => item.id === id);
     return concept ? (language === 'en' ? concept.term : concept.ar) : id;
   });
@@ -124,15 +131,15 @@ function renderConceptProfile(block, language) {
     const sep = lang === 'en' ? '; ' : '؛ ';
     const listSep = lang === 'en' ? ', ' : '، ';
     if (meta.types && meta.types.length) {
-      out.push(fieldLabel('types', lang) + ': ' + meta.types.map((t) => t.name + ' (' + t.note + ')').join(sep));
+      out.push(fieldLabel('types', lang) + ': ' + asArray(meta.types).map((t) => (typeof t === 'string' ? t : t.name + ' (' + t.note + ')')).join(sep));
     }
     if (meta.mechanism) out.push(fieldLabel('mechanism', lang) + ': ' + meta.mechanism);
-    if (meta.uses && meta.uses.length) out.push(fieldLabel('uses', lang) + ': ' + meta.uses.join(listSep));
+    if (meta.uses && meta.uses.length) out.push(fieldLabel('uses', lang) + ': ' + asArray(meta.uses).join(listSep));
     if (meta.similarTerms && meta.similarTerms.length) {
-      out.push(fieldLabel('similarTerms', lang) + ': ' + meta.similarTerms.map((s) => s.term + ' — ' + s.difference).join(sep));
+      out.push(fieldLabel('similarTerms', lang) + ': ' + asArray(meta.similarTerms).map((s) => (typeof s === 'string' ? s : s.term + ' — ' + s.difference)).join(sep));
     }
-    if (meta.limits && meta.limits.length) out.push(fieldLabel('limits', lang) + ': ' + meta.limits.join(listSep));
-    if (meta.sources && meta.sources.length) out.push(fieldLabel('sources', lang) + ': ' + meta.sources.join(listSep));
+    if (meta.limits && meta.limits.length) out.push(fieldLabel('limits', lang) + ': ' + asArray(meta.limits).join(listSep));
+    if (meta.sources && meta.sources.length) out.push(fieldLabel('sources', lang) + ': ' + asArray(meta.sources).join(listSep));
     return out;
   };
   if (language === 'en') {
@@ -284,6 +291,65 @@ function renderOutOfScope(language) {
  * توليد الإجابة الكاملة من المخطط.
  * يُرجع: {answer, citations, disclosure}
  */
+/**
+ * عارض التحليل العميق (P3): خطوات الاستدلال المسندة، نتيجة الاتساق
+ * الذاتي، التناقضات المُصرَّح بها، والفجوات المعلنة (لا تُملأ بالتخمين).
+ */
+function renderDeepAnalysis(block, language) {
+  const lines = [];
+  const kindLabels = {
+    compare: 'مقارنة', sequence: 'تسلسل', multi: 'متعدد الجوانب', simple: 'بسيط'
+  };
+  if (language === 'en') {
+    lines.push('## Deep analysis (evidence-grounded)');
+    if (block.decomposition) {
+      lines.push('Decomposition: ' + (block.decomposition.kind || 'simple') + ' — main question answered through ' + (block.steps || []).length + ' sub-step(s).');
+    }
+  } else {
+    lines.push('## تحليل عميق (مقيّد بالأدلة)');
+    if (block.decomposition) {
+      lines.push('تفكيك السؤال: ' + (kindLabels[block.decomposition.kind] || 'بسيط') + ' — يُجاب عبر ' + (block.steps || []).length + ' خطوة فرعية.');
+    }
+  }
+  for (const [index, step] of (block.steps || []).entries()) {
+    lines.push('');
+    lines.push('### ' + (index + 1) + ') ' + step.question);
+    if (step.answer) {
+      lines.push('');
+      lines.push('> ' + step.answer);
+      const sources = (step.citations || []).map((citation) =>
+        citation.title + (citation.page ? (language === 'en' ? ', page ' + citation.page : '، صفحة ' + citation.page) : '')
+      );
+      if (sources.length) {
+        lines.push(language === 'en' ? 'Source: ' + sources.join(' | ') : 'المصدر: ' + sources.join(' | '));
+      }
+      lines.push(language === 'en' ? 'Support: ' + (step.support_type || 'direct') : 'نوع السند: ' + (step.support_type === 'derived' ? 'مشتق' : 'مباشر'));
+    } else {
+      lines.push(language === 'en' ? '_No sufficient evidence for this sub-question (declared gap)._' : '_لا يكفي الدليل على هذا السؤال الفرعي (فجوة مُعلنة)._');
+    }
+  }
+  if (block.consistency) {
+    lines.push('');
+    lines.push(language === 'en'
+      ? '### Self-consistency: ' + Math.round((block.consistency.agreement || 0) * 100) + '% agreement across ' + (block.consistency.paths || 0) + ' independent paths.'
+      : '### الاتساق الذاتي: تطابق ' + Math.round((block.consistency.agreement || 0) * 100) + '% عبر ' + (block.consistency.paths || 0) + ' مسارات مستقلة.');
+  }
+  if (block.contradictions && block.contradictions.length) {
+    lines.push('');
+    lines.push(language === 'en' ? '### Conflicting evidence (declared, not hidden):' : '### أدلة متناقضة (مُصرَّح بها، لا مُخفاة):');
+    for (const contradiction of block.contradictions) {
+      lines.push('- ' + contradiction.claimA + '  ⇄  ' + contradiction.claimB + ' (' + contradiction.reason + ')');
+    }
+    lines.push(language === 'en' ? 'No arbitrary choice was made between conflicting sources.' : 'لم يُحسم أي طرف تعسفاً بين المصادر المتناقضة.');
+  }
+  if (block.gaps && block.gaps.length) {
+    lines.push('');
+    lines.push(language === 'en' ? '### Declared gaps:' : '### فجوات مُعلنة:');
+    for (const gap of block.gaps) lines.push('- ' + gap);
+  }
+  return lines.join('\n');
+}
+
 function generate(planResult, options) {
   const language = planResult.language === 'en' ? 'en' : 'ar';
   const sections = [];
@@ -298,6 +364,7 @@ function generate(planResult, options) {
       case PLAN_KINDS.NO_ANSWER: sections.push(renderNoAnswer(block, language)); break;
       case PLAN_KINDS.NEEDS_CONTEXT: sections.push(renderNeedsContext(language)); break;
       case PLAN_KINDS.INSUFFICIENT: sections.push(renderInsufficient(block, language)); break;
+      case PLAN_KINDS.DEEP_ANALYSIS: sections.push(renderDeepAnalysis(block, language)); break;
       case PLAN_KINDS.OUT_OF_SCOPE: sections.push(renderOutOfScope(language)); break;
       default: break;
     }

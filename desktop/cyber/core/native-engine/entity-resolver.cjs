@@ -183,6 +183,33 @@ function fuzzyFind(map, key) {
 }
 
 /**
+ * مرادفات مُؤكَّدة ديناميكياً (P2 — alias-miner بعد تأكيد بشري):
+ * سطح ← معرّف أداة/مفهوم. تُحقن عند إنشاء المحرك وتُستشار في حل الكيانات
+ * بدرجة قوية مميزة ('alias-confirmed') — لا تعمل إلا بعد التأكيد البشري.
+ */
+const dynamicEntityAliases = new Map(); // surface مطبَّع ← {surface, target}
+
+function registerDynamicAliases(list) {
+  dynamicEntityAliases.clear();
+  for (const item of list || []) {
+    const surface = Normalizer.normalize(item.surface);
+    if (surface && item.target) dynamicEntityAliases.set(surface, {surface: String(item.surface), target: String(item.target)});
+  }
+  return dynamicEntityAliases.size;
+}
+
+function findRecordByTarget(lookup, target) {
+  const clean = String(target || '').replace(/^(tool:|concept:)/, '');
+  for (const value of lookup.tools.values()) {
+    if (value.tool && value.tool.id === clean) return {kind: 'tool', entry: value};
+  }
+  for (const value of lookup.concepts.values()) {
+    if (value.concept && value.concept.id === clean) return {kind: 'concept', entry: value};
+  }
+  return null;
+}
+
+/**
  * تحليل الكيانات في سؤال.
  * يُرجع: {tools:[{id,name,surface,method,score}], concepts:[...], categories:[...]}
  */
@@ -282,6 +309,18 @@ function resolve(question) {
     }
   }
 
+  // 4) المرادفات المُؤكَّدة (P2): سطح مؤكد يربط السؤال بأداة/مفهوم مقصود
+  for (const [surface, alias] of dynamicEntityAliases) {
+    if (!normalized.includes(surface)) continue;
+    const found = findRecordByTarget(lookup, alias.target);
+    if (!found) continue;
+    if (found.kind === 'tool' && !tools.has(found.entry.tool.id)) {
+      pushTool(found.entry, alias.surface, 'alias-confirmed', 90);
+    } else if (found.kind === 'concept' && !concepts.has(found.entry.concept.id)) {
+      pushConcept(found.entry, alias.surface, 'alias-confirmed', 90);
+    }
+  }
+
   return {
     // الترتيب: أولاً بموضع الذكر في السؤال (ليتبع المقارنة ترتيب السؤال)، ثم بالدرجة
     tools: Array.from(tools.values()).sort((a, b) => a.position - b.position || b.score - a.score),
@@ -290,4 +329,4 @@ function resolve(question) {
   };
 }
 
-module.exports = {resolve, editDistance, ARABIC_TOOL_ALIASES, CONCEPT_CUES};
+module.exports = {resolve, editDistance, registerDynamicAliases, ARABIC_TOOL_ALIASES, CONCEPT_CUES};

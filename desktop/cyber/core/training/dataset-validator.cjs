@@ -49,6 +49,25 @@ function validateIntents(filePath) {
   return {file: path.basename(filePath), type: 'intents', total: rows.length, errors, rows};
 }
 
+/** تحقق من ملف أمثلة الإجابة (إجابات استخراجية مسندة — P4). */
+function validateAnswers(filePath) {
+  const {rows, errors} = readJsonl(filePath);
+  const seenIds = new Set();
+  rows.forEach((row, index) => {
+    const line = index + 1;
+    if (!row.id || typeof row.id !== 'string') errors.push({line, error: 'missing-id'});
+    else if (seenIds.has(row.id)) errors.push({line, error: 'duplicate-id', id: row.id});
+    else seenIds.add(row.id);
+    if (!row.question || typeof row.question !== 'string') errors.push({line, error: 'missing-question'});
+    if (!row.answer || typeof row.answer !== 'string') errors.push({line, error: 'missing-answer'});
+    if (!['ar', 'en', 'mixed'].includes(row.language)) errors.push({line, error: 'invalid-language'});
+    if (!row.evidence || !row.evidence.document_id) errors.push({line, error: 'evidence-missing-document'});
+    // الضمانة: كل إجابة تحمل اقتباساً مسنداً — بلا اقتباس لا صف
+    if (!row.evidence || !row.evidence.quote) errors.push({line, error: 'evidence-missing-quote'});
+  });
+  return {file: path.basename(filePath), type: 'answers', total: rows.length, errors, rows};
+}
+
 /** تحقق من ملف مجموعات الاسترجاع. */
 function validateRetrieval(filePath) {
   const {rows, errors} = readJsonl(filePath);
@@ -118,6 +137,7 @@ function validateDatasetDir(datasetsDir) {
     ['intents/intent_examples.jsonl', validateIntents],
     ['retrieval/retrieval_relevance.jsonl', validateRetrieval],
     ['relations/relation_examples.jsonl', validateRelations],
+    ['answers/answer_examples.jsonl', validateAnswers],
     ['evaluation/evaluation_questions.jsonl', validateEvaluation],
     ['aliases/aliases.csv', validateAliases]
   ];
@@ -133,6 +153,6 @@ function validateDatasetDir(datasetsDir) {
 }
 
 module.exports = {
-  validateIntents, validateRetrieval, validateRelations,
+  validateIntents, validateRetrieval, validateRelations, validateAnswers,
   validateEvaluation, validateAliases, validateDatasetDir, readJsonl
 };

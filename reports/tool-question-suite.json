@@ -2,7 +2,7 @@
   "suite": "tool-question-suite-v1",
   "suiteFile": "datasets/evaluation/tool_question_suite.jsonl",
   "isolation": "بطارية غير مُدرَّب عليها — منفصلة عن بيانات التدريب وعن أسئلة التقييم النهائي",
-  "ranAt": "2026-12-04T13:38:29.343Z",
+  "ranAt": "2026-12-05T12:39:05.855Z",
   "summary": {
     "total": 88,
     "passed": 88,
@@ -174,8 +174,8 @@
         "tool:ollama",
         "tool:langchain",
         "tool:mimikatz",
-        "tool:uncompyle6",
-        "tool:jwt-cracker"
+        "tool:decompyle3",
+        "tool:process-hacker"
       ],
       "pass": true,
       "checks": {
@@ -252,7 +252,8 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:clairvoyance",
-        "tool:clair"
+        "tool:clair",
+        "tool:crackmapexec"
       ],
       "pass": true,
       "checks": {
@@ -273,9 +274,9 @@
       "topDocuments": [
         "tool:graphql-map",
         "tool:graphql-cop",
-        "tool:inql",
         "tool:graphql-voyager",
-        "tool:graphqler"
+        "tool:altair-graphql",
+        "tool:graphql-playground"
       ],
       "pass": true,
       "checks": {
@@ -430,7 +431,7 @@
       "topDocuments": [
         "tool:google-cloud-cli",
         "tool:azure-cli",
-        "tool:forseti-security",
+        "tool:aws-cli",
         "tool:hugging-face-cli",
         "tool:scoutsuite"
       ],
@@ -567,9 +568,9 @@
       "topDocuments": [
         "tool:outguess",
         "tool:mimikatz",
-        "tool:uncompyle6",
-        "tool:jwt-cracker",
-        "tool:facedancer"
+        "tool:decompyle3",
+        "tool:process-hacker",
+        "tool:uncompyle6"
       ],
       "pass": true,
       "checks": {
@@ -646,10 +647,10 @@
       "predictedIntent": "tool_lookup",
       "topDocuments": [
         "tool:hydra",
+        "tool:crowbar",
         "tool:mimikatz",
-        "tool:uncompyle6",
-        "tool:jwt-cracker",
-        "tool:facedancer"
+        "tool:decompyle3",
+        "tool:process-hacker"
       ],
       "pass": true,
       "checks": {
@@ -668,7 +669,8 @@
       "expectedTool": "minisign",
       "predictedIntent": "tool_lookup",
       "topDocuments": [
-        "tool:minisign"
+        "tool:minisign",
+        "tool:crackmapexec"
       ],
       "pass": true,
       "checks": {
@@ -783,7 +785,8 @@
       "expectedTool": "mimikatz",
       "predictedIntent": "tool_lookup",
       "topDocuments": [
-        "tool:mimikatz"
+        "tool:mimikatz",
+        "tool:crackmapexec"
       ],
       "pass": true,
       "checks": {
@@ -841,7 +844,8 @@
       "expectedTool": "photorec",
       "predictedIntent": "tool_lookup",
       "topDocuments": [
-        "tool:photorec"
+        "tool:photorec",
+        "tool:testdisk"
       ],
       "pass": true,
       "checks": {
@@ -982,9 +986,9 @@
       "topDocuments": [
         "tool:azure-cli",
         "tool:cartography",
-        "tool:adversarial-robustness-toolbox-art",
         "tool:google-cloud-cli",
-        "tool:hugging-face-cli"
+        "tool:aws-cli",
+        "tool:adversarial-robustness-toolbox-art"
       ],
       "pass": true,
       "checks": {
@@ -1003,8 +1007,8 @@
       "expectedTool": null,
       "predictedIntent": "tool_compare",
       "topDocuments": [
-        "tool:xortool",
-        "tool:veracrypt"
+        "tool:veracrypt",
+        "tool:xortool"
       ],
       "pass": true,
       "checks": {
@@ -1144,10 +1148,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-HASH-001",
-        "concept:SEC-ENCRYPT-001",
         "concept:AI-TOKEN-001",
+        "tool:rainbowcrack",
         "concept:SEC-INTEGRITY-001",
-        "tool:openssl"
+        "concept:SEC-ENCRYPT-001"
       ],
       "pass": true,
       "checks": {
@@ -1169,8 +1173,8 @@
         "concept:SEC-HASH-001",
         "concept:AI-TOKEN-001",
         "concept:SEC-INTEGRITY-001",
-        "concept:SEC-ENCRYPT-001",
-        "tool:openssl"
+        "tool:rainbowcrack",
+        "concept:SEC-ENCRYPT-001"
       ],
       "pass": true,
       "checks": {
@@ -1271,9 +1275,9 @@
       "topDocuments": [
         "concept:SEC-VULN-001",
         "concept:SEC-CVE-001",
-        "concept:SEC-RISK-001",
         "concept:SEC-CVSS-001",
-        "concept:SEC-INSECURE-DESIGN-001"
+        "concept:SEC-INSECURE-DESIGN-001",
+        "concept:SEC-RISK-001"
       ],
       "pass": true,
       "checks": {
@@ -1334,8 +1338,8 @@
       "expectedTool": null,
       "predictedIntent": "concept_compare",
       "topDocuments": [
-        "concept:SEC-HASH-001",
         "concept:SEC-ENCRYPT-001",
+        "concept:SEC-HASH-001",
         "tool:openssl",
         "concept:SEC-INTEGRITY-001"
       ],
@@ -1400,9 +1404,9 @@
       "expectedTool": null,
       "predictedIntent": "source_question",
       "topDocuments": [
+        "tool:dig",
         "tool:llamaindex",
         "tool:ollama",
-        "tool:dig",
         "concept:AI-CONTEXT-001",
         "tool:hping3"
       ],
@@ -1412,7 +1416,7 @@
         "document": true,
         "answered": true
       },
-      "answerPreview": "من السجل المحلي «LlamaIndex»: جودة الإجابة مرتبطة بجودة الفهرسة؛ لا يُعتمد دون التحقق من الإسناد\n\n\n\nالمصادر المعتمدة (سج"
+      "answerPreview": "من السجل المحلي «dig»: dig dig  الاستطلاع والمعلومات مفتوحة المصدر OSINT & Reconnaissance أداة DNS كلاسيكية لتنفيذ استعل"
     },
     {
       "id": "b068",
@@ -1442,10 +1446,11 @@
       "expectedTool": null,
       "predictedIntent": "no_answer_check",
       "topDocuments": [
-        "tool:ghauri",
-        "concept:SEC-IOC-001",
+        "tool:holehe",
+        "tool:exiftool",
         "concept:SEC-CVE-001",
-        "concept:SEC-AUTHN-001"
+        "concept:SEC-AUTHN-001",
+        "tool:ghauri"
       ],
       "pass": true,
       "checks": {
@@ -1464,6 +1469,7 @@
       "expectedTool": null,
       "predictedIntent": "no_answer_check",
       "topDocuments": [
+        "tool:greynoise",
         "tool:raspberry-pi-pico"
       ],
       "pass": true,
@@ -1521,7 +1527,6 @@
       "topDocuments": [
         "tool:nmap",
         "concept:SEC-PENTEST-001",
-        "concept:SEC-RECON-001",
         "concept:SEC-AUTHN-001"
       ],
       "pass": true,
@@ -1559,10 +1564,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-CRED-001",
-        "tool:truecrypt",
-        "tool:7zcrack",
-        "tool:age",
-        "tool:crowbar"
+        "tool:crackstation",
+        "tool:ophcrack",
+        "tool:pdfcrack",
+        "tool:rainbowcrack"
       ],
       "pass": true,
       "checks": {
@@ -1580,15 +1585,18 @@
       "expectedTool": null,
       "predictedIntent": "concept_definition",
       "topDocuments": [
+        "concept:SEC-AUTHN-001",
         "concept:SEC-WEB-TEST-001",
-        "concept:SEC-AUTHN-001"
+        "concept:SEC-DAST-001",
+        "concept:SEC-EXPLOIT-001",
+        "tool:one-gadget"
       ],
       "pass": true,
       "checks": {
         "answered": true,
         "noRefusal": true
       },
-      "answerPreview": "منهجية اختبار تطبيقات الويب (Web Application Security Testing): اختبار تطبيق ويب وفق منهجية OWASP: أولاً رسم سطح الهجوم "
+      "answerPreview": "المصادقة (Authentication): التحقق من أن المستخدم أو الكيان هو فعلاً من يدّعي أنه هو.\nالتمييز: تجيب عن سؤال: من أنت؟ ولا "
     },
     {
       "id": "b077",
@@ -1659,11 +1667,11 @@
       "expectedTool": null,
       "predictedIntent": "follow_up",
       "topDocuments": [
-        "tool:honggfuzz",
-        "tool:radamsa",
-        "tool:libfuzzer",
-        "tool:sulley",
-        "tool:boofuzz"
+        "concept:SEC-INPUT-001",
+        "concept:SEC-INJECTION-001",
+        "tool:afl",
+        "tool:arjun",
+        "tool:radamsa"
       ],
       "pass": true,
       "checks": {
@@ -1680,8 +1688,8 @@
       "expectedTool": null,
       "predictedIntent": "follow_up",
       "topDocuments": [
-        "tool:insomnia",
         "concept:SEC-SQLI-001",
+        "tool:insomnia",
         "tool:hydrabus",
         "tool:cloudmapper",
         "tool:apatedns"
@@ -1703,9 +1711,9 @@
       "topDocuments": [
         "concept:SEC-PENTEST-001",
         "tool:cobalt-strike",
+        "concept:SEC-NET-TEST-001",
         "tool:brute-ratel",
-        "tool:metasploit",
-        "tool:certipy"
+        "concept:SEC-WEB-TEST-001"
       ],
       "pass": true,
       "checks": {
@@ -1725,7 +1733,7 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-WEB-TEST-001",
-        "tool:skipfish",
+        "tool:uniscan",
         "concept:SEC-MOBILE-TEST-001",
         "concept:SEC-OWASP-TOP10-001",
         "concept:SEC-ASVS-001"
@@ -1767,10 +1775,10 @@
       "predictedIntent": "concept_definition",
       "topDocuments": [
         "concept:SEC-CRED-001",
-        "concept:SEC-AUTHN-001",
-        "concept:SEC-LOGGING-001",
-        "concept:SEC-INSECURE-DESIGN-001",
-        "tool:ophcrack"
+        "tool:ophcrack",
+        "tool:veracrypt",
+        "tool:impacket",
+        "concept:SEC-LOGGING-001"
       ],
       "pass": true,
       "checks": {
@@ -1791,9 +1799,9 @@
       "topDocuments": [
         "concept:SEC-PENTEST-001",
         "concept:SEC-REPORT-001",
-        "tool:pacu",
         "tool:coercer",
-        "tool:metasploit"
+        "tool:metasploit",
+        "tool:cobalt-strike"
       ],
       "pass": true,
       "checks": {
@@ -1815,8 +1823,8 @@
         "concept:SEC-RECON-001",
         "tool:eslint-security",
         "concept:SEC-WEB-TEST-001",
-        "concept:SEC-MOBILE-TEST-001",
-        "concept:SEC-PENTEST-001"
+        "concept:SEC-DAST-001",
+        "concept:SEC-MOBILE-TEST-001"
       ],
       "pass": true,
       "checks": {

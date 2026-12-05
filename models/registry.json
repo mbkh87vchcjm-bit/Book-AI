@@ -1,0 +1,100 @@
+{
+  "versions": [
+    {
+      "id": "snapshot-1796395648750",
+      "createdAt": "2026-12-04T14:47:28.759Z",
+      "artifacts": {
+        "intent-model.v1.json": {
+          "sha256": "73aa2de5b1e9eddeff3b8fa0e5beb25daaa856fa0da56444c024593e6a17e45e",
+          "bytes": 73868
+        },
+        "semantic-model.v1.json": {
+          "sha256": "99f22d6c53cda6483017a9078c2bb4b4d91e0ed1d3377d4420130be1a5c184a2",
+          "bytes": 656070
+        },
+        "knowledge-index.v1.json": {
+          "sha256": "8fa91315a80e400bb4e49f9974c084dac73af795d7e5c0f3fa4a2671341197b8",
+          "bytes": 1382
+        },
+        "manifest.json": {
+          "sha256": "30c6780432a7be1c371092d591bf1849a7e24d838319b639a976a823a2bf2cec",
+          "bytes": 1203
+        }
+      },
+      "metrics": null,
+      "datasetSources": [],
+      "note": "نسخة ما قبل دورة التدريب الذاتي",
+      "status": "superseded",
+      "activatedAt": "2026-12-04T14:48:17.045Z"
+    },
+    {
+      "id": "snapshot-1796395719527",
+      "createdAt": "2026-12-04T14:48:39.538Z",
+      "artifacts": {
+        "intent-model.v1.json": {
+          "sha256": "73aa2de5b1e9eddeff3b8fa0e5beb25daaa856fa0da56444c024593e6a17e45e",
+          "bytes": 73868
+        },
+        "semantic-model.v1.json": {
+          "sha256": "99f22d6c53cda6483017a9078c2bb4b4d91e0ed1d3377d4420130be1a5c184a2",
+          "bytes": 656070
+        },
+        "knowledge-index.v1.json": {
+          "sha256": "8fa91315a80e400bb4e49f9974c084dac73af795d7e5c0f3fa4a2671341197b8",
+          "bytes": 1382
+        },
+        "manifest.json": {
+          "sha256": "30c6780432a7be1c371092d591bf1849a7e24d838319b639a976a823a2bf2cec",
+          "bytes": 1203
+        }
+      },
+      "metrics": null,
+      "datasetSources": [],
+      "note": "نسخة ما قبل دورة التدريب الذاتي",
+      "status": "snapshot"
+    },
+    {
+      "id": "v-202612041449-23f1",
+      "createdAt": "2026-12-04T14:49:28.411Z",
+      "artifacts": {
+        "intent-model.v1.json": {
+          "sha256": "73aa2de5b1e9eddeff3b8fa0e5beb25daaa856fa0da56444c024593e6a17e45e",
+          "bytes": 73868
+        },
+        "semantic-model.v1.json": {
+          "sha256": "99f22d6c53cda6483017a9078c2bb4b4d91e0ed1d3377d4420130be1a5c184a2",
+          "bytes": 656070
+        },
+        "knowledge-index.v1.json": {
+          "sha256": "8fa91315a80e400bb4e49f9974c084dac73af795d7e5c0f3fa4a2671341197b8",
+          "bytes": 1382
+        },
+        "manifest.json": {
+          "sha256": "30c6780432a7be1c371092d591bf1849a7e24d838319b639a976a823a2bf2cec",
+          "bytes": 1203
+        }
+      },
+      "metrics": {
+        "evaluation": {
+          "intentAccuracy": 1,
+          "intentMacroF1": 1,
+          "recallAt5": 1,
+          "abstentionAccuracy": 1,
+          "citationValidity": 1
+        },
+        "battery": {
+          "passed": 88,
+          "total": 88
+        }
+      },
+      "datasetSources": [
+        "datasets/intents/intent_examples.jsonl",
+        "datasets/retrieval/retrieval_relevance.jsonl",
+        "datasets/aliases/aliases.confirmed.json"
+      ],
+      "note": "دورة تدريب ذاتي",
+      "status": "active",
+      "activatedAt": "2026-12-04T14:49:28.413Z"
+    }
+  ]
+}

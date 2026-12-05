@@ -20,7 +20,8 @@ test('Windows Electron package is pinned and has a start command', () => {
   assert.equal(packageJson.devDependencies.electron, '45.5.0');
   assert.equal(packageJson.devDependencies['electron-builder'], '26.18.0');
   assert.equal(packageJson.dependencies['@babel/parser'], '7.29.15');
-  assert.equal(packageJson.scripts['dist:win'], 'electron-builder --win nsis portable --x64');
+  // P5: سجل التراخيص يُولَّد قبل البناء، ثم نفس أهداف البناء المعتمدة
+  assert.equal(packageJson.scripts['dist:win'], 'node cyber/core/packaging/licenses-manifest.cjs && electron-builder --win nsis portable --x64');
   assert.equal(packageJson.build.appId, 'com.midad.cyber');
   assert.equal(packageJson.build.asar, true);
   assert.deepEqual(packageJson.build.win.target.map((item) => item.target), ['nsis', 'portable']);

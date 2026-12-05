@@ -745,3 +745,63 @@
 {"id": "q745", "text": "اشرح طريقة اختبار الشبكات", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-NET-TEST-001"}]}
 {"id": "q746", "text": "كيف أثبت النتيجة في تقرير الاختبار؟", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-REPORT-001"}]}
 {"id": "q747", "text": "ما هي منهجية اختبار تطبيقات الويب وفق OWASP؟", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-WEB-TEST-001"}]}
+{"id":"i-sp-fd3591eb71","text":"ما وظيفة Subfinder؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-fa3c34539a","text":"متى يُستخدم Subfinder؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-bc48469934","text":"ما الفرق بين Subfinder وAmass؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"subfinder"},{"type":"tool","id":"amass"}]}
+{"id":"i-sp-28d9130c3b","text":"ما وظيفة Amass؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"amass"}]}
+{"id":"i-sp-1ac4af5faf","text":"متى يُستخدم Amass؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"amass"}]}
+{"id":"i-sp-1df8c80c53","text":"ما الفرق بين Amass وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"amass"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-f054c5d932","text":"ما وظيفة httpx؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"httpx"}]}
+{"id":"i-sp-0b164e1f40","text":"متى يُستخدم httpx؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"httpx"}]}
+{"id":"i-sp-1b251c3bae","text":"ما الفرق بين httpx وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"httpx"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-6fb4582537","text":"ما وظيفة Naabu؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"naabu"}]}
+{"id":"i-sp-aba102dc2f","text":"متى يُستخدم Naabu؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"naabu"}]}
+{"id":"i-sp-788269922e","text":"ما الفرق بين Naabu وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"naabu"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-e145ab4b94","text":"ما وظيفة Nuclei؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"nuclei"}]}
+{"id":"i-sp-534b343fee","text":"متى يُستخدم Nuclei؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"nuclei"}]}
+{"id":"i-sp-d9e582b7a0","text":"ما الفرق بين Nuclei وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"nuclei"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-2a187ad50b","text":"ما وظيفة theHarvester؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"theharvester"}]}
+{"id":"i-sp-a37a99644d","text":"متى يُستخدم theHarvester؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"theharvester"}]}
+{"id":"i-sp-fc9c7bea95","text":"ما الفرق بين theHarvester وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"theharvester"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-bfe4bc3508","text":"ما وظيفة Shodan؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"shodan"}]}
+{"id":"i-sp-aadf32114f","text":"متى يُستخدم Shodan؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"shodan"}]}
+{"id":"i-sp-b7ccbc02df","text":"ما الفرق بين Shodan وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"shodan"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-1efafbe54f","text":"ما وظيفة Censys؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"censys"}]}
+{"id":"i-sp-c431d0d6b8","text":"متى يُستخدم Censys؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"censys"}]}
+{"id":"i-sp-4a56549146","text":"ما الفرق بين Censys وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"censys"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-6709211cc5","text":"ما وظيفة Recon-ng؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"recon-ng"}]}
+{"id":"i-sp-583b3b63d5","text":"متى يُستخدم Recon-ng؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"recon-ng"}]}
+{"id":"i-sp-1b4d6b78cb","text":"ما الفرق بين Recon-ng وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"recon-ng"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-4113424982","text":"ما وظيفة SpiderFoot؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"spiderfoot"}]}
+{"id":"i-sp-493879e2af","text":"متى يُستخدم SpiderFoot؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"spiderfoot"}]}
+{"id":"i-sp-9d63c65cfa","text":"ما الفرق بين SpiderFoot وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"spiderfoot"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-3ed4b9ddd7","text":"ما وظيفة Photon؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"photon"}]}
+{"id":"i-sp-640a0c9988","text":"متى يُستخدم Photon؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"photon"}]}
+{"id":"i-sp-2f1a617953","text":"ما الفرق بين Photon وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"photon"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-ed667d46a3","text":"ما وظيفة Sherlock؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"sherlock"}]}
+{"id":"i-sp-24f3ad1439","text":"متى يُستخدم Sherlock؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"sherlock"}]}
+{"id":"i-sp-f822464c8d","text":"ما الفرق بين Sherlock وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"sherlock"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-edcbc19413","text":"ما وظيفة Holehe؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"holehe"}]}
+{"id":"i-sp-90340ae9ef","text":"متى يُستخدم Holehe؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"holehe"}]}
+{"id":"i-sp-5531972dcf","text":"ما الفرق بين Holehe وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"holehe"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-9868f35af2","text":"ما وظيفة GHunt؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"ghunt"}]}
+{"id":"i-sp-f457992367","text":"متى يُستخدم GHunt؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"ghunt"}]}
+{"id":"i-sp-254930353c","text":"ما الفرق بين GHunt وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"ghunt"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-0e525040ca","text":"ما وظيفة Metagoofil؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"metagoofil"}]}
+{"id":"i-sp-793b64e95b","text":"متى يُستخدم Metagoofil؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"metagoofil"}]}
+{"id":"i-sp-5d02c994a8","text":"ما الفرق بين Metagoofil وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"metagoofil"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-385b317a11","text":"ما وظيفة WhatWeb؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"whatweb"}]}
+{"id":"i-sp-cc67156196","text":"متى يُستخدم WhatWeb؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"whatweb"}]}
+{"id":"i-sp-dfce38796a","text":"ما الفرق بين WhatWeb وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"whatweb"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-741f6c136d","text":"ما وظيفة DNSRecon؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"dnsrecon"}]}
+{"id":"i-sp-0f1fd2d28f","text":"متى يُستخدم DNSRecon؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"dnsrecon"}]}
+{"id":"i-sp-6f6643d078","text":"ما الفرق بين DNSRecon وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"dnsrecon"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-18f476ae6e","text":"ما وظيفة DNSenum؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"dnsenum"}]}
+{"id":"i-sp-c8821cf7ff","text":"متى يُستخدم DNSenum؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"dnsenum"}]}
+{"id":"i-sp-e9555d7e99","text":"ما الفرق بين DNSenum وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"dnsenum"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-e3a746ad67","text":"ما وظيفة Fierce؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"fierce"}]}
+{"id":"i-sp-8ca656e770","text":"متى يُستخدم Fierce؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"fierce"}]}
+{"id":"i-sp-1ece38dfa9","text":"ما الفرق بين Fierce وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"fierce"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-9ddc73c790","text":"ما وظيفة dig؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"dig"}]}
+{"id":"i-sp-dae54fa7a1","text":"متى يُستخدم dig؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"dig"}]}
+{"id":"i-sp-db74714aaf","text":"ما الفرق بين dig وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"dig"},{"type":"tool","id":"subfinder"}]}

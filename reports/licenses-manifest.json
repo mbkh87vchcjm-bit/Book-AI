@@ -1,0 +1,3051 @@
+{
+  "generatedAt": "2026-12-05T12:38:09.717Z",
+  "root": "/home/user/book-ai",
+  "packageCount": 433,
+  "packages": [
+    {
+      "name": "@babel/helper-string-parser",
+      "version": "7.29.15",
+      "license": "MIT",
+      "homepage": "https://github.com/babel/babel.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@babel/helper-string-parser/LICENSE"
+    },
+    {
+      "name": "@babel/helper-validator-identifier",
+      "version": "7.29.7",
+      "license": "MIT",
+      "homepage": "https://github.com/babel/babel.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@babel/helper-validator-identifier/LICENSE"
+    },
+    {
+      "name": "@babel/parser",
+      "version": "7.29.15",
+      "license": "MIT",
+      "homepage": "https://github.com/babel/babel.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@babel/parser/LICENSE"
+    },
+    {
+      "name": "@babel/types",
+      "version": "7.29.15",
+      "license": "MIT",
+      "homepage": "https://github.com/babel/babel.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@babel/types/LICENSE"
+    },
+    {
+      "name": "@electron-internal/extract-zip",
+      "version": "1.0.10",
+      "license": "MIT",
+      "homepage": "https://github.com/electron/extract-zip",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron-internal/extract-zip/LICENSE"
+    },
+    {
+      "name": "@electron/asar",
+      "version": "3.4.1",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron/asar.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/asar/LICENSE.md"
+    },
+    {
+      "name": "@electron/fuses",
+      "version": "1.8.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron/fuses.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/fuses/LICENSE"
+    },
+    {
+      "name": "@electron/get",
+      "version": "5.1.0",
+      "license": "MIT",
+      "homepage": "https://github.com/electron/get",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/get/LICENSE"
+    },
+    {
+      "name": "@electron/get",
+      "version": "3.1.0",
+      "license": "MIT",
+      "homepage": "https://github.com/electron/get",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/app-builder-lib/node_modules/@electron/get/LICENSE"
+    },
+    {
+      "name": "@electron/notarize",
+      "version": "2.5.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron/notarize.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/notarize/LICENSE"
+    },
+    {
+      "name": "@electron/osx-sign",
+      "version": "1.3.3",
+      "license": "BSD-2-Clause",
+      "homepage": "git+https://github.com/electron/osx-sign.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/osx-sign/LICENSE"
+    },
+    {
+      "name": "@electron/rebuild",
+      "version": "4.2.1",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron/rebuild.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/rebuild/LICENSE"
+    },
+    {
+      "name": "@electron/universal",
+      "version": "2.0.3",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron/universal.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/universal/LICENSE"
+    },
+    {
+      "name": "@electron/windows-sign",
+      "version": "1.2.2",
+      "license": "BSD-2-Clause",
+      "homepage": "git+https://github.com/electron/windows-sign.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/windows-sign/LICENSE"
+    },
+    {
+      "name": "@huggingface/jinja",
+      "version": "0.2.2",
+      "license": "MIT",
+      "homepage": "https://github.com/huggingface/huggingface.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@huggingface/jinja/LICENSE"
+    },
+    {
+      "name": "@huggingface/jinja",
+      "version": "0.5.13",
+      "license": "MIT",
+      "homepage": "https://github.com/huggingface/huggingface.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/node-llama-cpp/node_modules/@huggingface/jinja/LICENSE"
+    },
+    {
+      "name": "@isaacs/fs-minipass",
+      "version": "4.0.1",
+      "license": "ISC",
+      "homepage": "https://github.com/npm/fs-minipass.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@isaacs/fs-minipass/LICENSE"
+    },
+    {
+      "name": "@kwsites/file-exists",
+      "version": "1.1.1",
+      "license": "MIT",
+      "homepage": "git@github.com:kwsites/file-exists.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@kwsites/file-exists/LICENSE"
+    },
+    {
+      "name": "@kwsites/promise-deferred",
+      "version": "1.1.1",
+      "license": "MIT",
+      "homepage": "git://github.com/kwsites/promise-deferred.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@kwsites/promise-deferred/LICENSE"
+    },
+    {
+      "name": "@malept/cross-spawn-promise",
+      "version": "2.0.0",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/malept/cross-spawn-promise",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@malept/cross-spawn-promise/LICENSE"
+    },
+    {
+      "name": "@malept/flatpak-bundler",
+      "version": "0.4.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/malept/flatpak-bundler.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@malept/flatpak-bundler/LICENSE"
+    },
+    {
+      "name": "@napi-rs/canvas",
+      "version": "0.1.80",
+      "license": "MIT",
+      "homepage": "git+https://github.com/Brooooooklyn/canvas.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@napi-rs/canvas/LICENSE"
+    },
+    {
+      "name": "@napi-rs/canvas-linux-x64-gnu",
+      "version": "0.1.80",
+      "license": "MIT",
+      "homepage": "git+https://github.com/Brooooooklyn/canvas.git",
+      "licenseFile": null
+    },
+    {
+      "name": "@napi-rs/canvas-linux-x64-musl",
+      "version": "0.1.80",
+      "license": "MIT",
+      "homepage": "git+https://github.com/Brooooooklyn/canvas.git",
+      "licenseFile": null
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "1.8.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/paulmillr/noble-hashes.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@noble/hashes/LICENSE"
+    },
+    {
+      "name": "@node-llama-cpp/linux-arm64",
+      "version": "3.22.4",
+      "license": "MIT",
+      "homepage": "git+https://github.com/withcatai/node-llama-cpp.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@node-llama-cpp/linux-arm64/LICENSE"
+    },
+    {
+      "name": "@node-llama-cpp/linux-armv7l",
+      "version": "3.22.4",
+      "license": "MIT",
+      "homepage": "git+https://github.com/withcatai/node-llama-cpp.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@node-llama-cpp/linux-armv7l/LICENSE"
+    },
+    {
+      "name": "@node-llama-cpp/linux-x64",
+      "version": "3.22.4",
+      "license": "MIT",
+      "homepage": "git+https://github.com/withcatai/node-llama-cpp.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@node-llama-cpp/linux-x64/LICENSE"
+    },
+    {
+      "name": "@node-llama-cpp/linux-x64-cuda",
+      "version": "3.22.4",
+      "license": "MIT",
+      "homepage": "git+https://github.com/withcatai/node-llama-cpp.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@node-llama-cpp/linux-x64-cuda/LICENSE"
+    },
+    {
+      "name": "@node-llama-cpp/linux-x64-cuda-ext",
+      "version": "3.22.4",
+      "license": "MIT",
+      "homepage": "git+https://github.com/withcatai/node-llama-cpp.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@node-llama-cpp/linux-x64-cuda-ext/LICENSE"
+    },
+    {
+      "name": "@node-llama-cpp/linux-x64-vulkan",
+      "version": "3.22.4",
+      "license": "MIT",
+      "homepage": "git+https://github.com/withcatai/node-llama-cpp.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@node-llama-cpp/linux-x64-vulkan/LICENSE"
+    },
+    {
+      "name": "@peculiar/asn1-schema",
+      "version": "2.11.1",
+      "license": "MIT",
+      "homepage": "https://github.com/PeculiarVentures/asn1-schema",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@peculiar/asn1-schema/LICENSE"
+    },
+    {
+      "name": "@peculiar/json-schema",
+      "version": "1.1.12",
+      "license": "MIT",
+      "homepage": "git+https://github.com/PeculiarVentures/json-schema.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@peculiar/json-schema/LICENSE"
+    },
+    {
+      "name": "@peculiar/utils",
+      "version": "2.0.3",
+      "license": "MIT",
+      "homepage": "https://github.com/PeculiarVentures/pvtsutils",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@peculiar/utils/LICENSE"
+    },
+    {
+      "name": "@peculiar/webcrypto",
+      "version": "1.7.2",
+      "license": "MIT",
+      "homepage": "https://github.com/PeculiarVentures/webcrypto",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@peculiar/webcrypto/LICENSE.md"
+    },
+    {
+      "name": "@protobufjs/aspromise",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/dcodeIO/protobuf.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@protobufjs/aspromise/LICENSE"
+    },
+    {
+      "name": "@protobufjs/base64",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/dcodeIO/protobuf.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@protobufjs/base64/LICENSE"
+    },
+    {
+      "name": "@protobufjs/codegen",
+      "version": "2.0.5",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/dcodeIO/protobuf.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@protobufjs/codegen/LICENSE"
+    },
+    {
+      "name": "@protobufjs/eventemitter",
+      "version": "1.1.1",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/dcodeIO/protobuf.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@protobufjs/eventemitter/LICENSE"
+    },
+    {
+      "name": "@protobufjs/fetch",
+      "version": "1.1.1",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/dcodeIO/protobuf.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@protobufjs/fetch/LICENSE"
+    },
+    {
+      "name": "@protobufjs/float",
+      "version": "1.0.2",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/dcodeIO/protobuf.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@protobufjs/float/LICENSE"
+    },
+    {
+      "name": "@protobufjs/inquire",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/dcodeIO/protobuf.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@protobufjs/inquire/LICENSE"
+    },
+    {
+      "name": "@protobufjs/path",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/dcodeIO/protobuf.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@protobufjs/path/LICENSE"
+    },
+    {
+      "name": "@protobufjs/pool",
+      "version": "1.1.0",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/dcodeIO/protobuf.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@protobufjs/pool/LICENSE"
+    },
+    {
+      "name": "@protobufjs/utf8",
+      "version": "1.1.2",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/protobufjs/protobuf.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@protobufjs/utf8/LICENSE"
+    },
+    {
+      "name": "@reflink/reflink",
+      "version": "0.1.19",
+      "license": "MIT",
+      "homepage": "https://github.com/pnpm/reflink",
+      "licenseFile": null
+    },
+    {
+      "name": "@reflink/reflink-linux-x64-gnu",
+      "version": "0.1.19",
+      "license": "MIT",
+      "homepage": "https://github.com/pnpm/reflink.git",
+      "licenseFile": null
+    },
+    {
+      "name": "@reflink/reflink-linux-x64-musl",
+      "version": "0.1.19",
+      "license": "MIT",
+      "homepage": "https://github.com/pnpm/reflink.git",
+      "licenseFile": null
+    },
+    {
+      "name": "@simple-git/args-pathspec",
+      "version": "1.0.4",
+      "license": "MIT",
+      "homepage": "git+https://github.com/steveukx/git-js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@simple-git/args-pathspec/LICENSE"
+    },
+    {
+      "name": "@simple-git/argv-parser",
+      "version": "3.0.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/steveukx/git-js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@simple-git/argv-parser/LICENSE"
+    },
+    {
+      "name": "@sindresorhus/is",
+      "version": "4.6.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/is",
+      "licenseFile": null
+    },
+    {
+      "name": "@szmarczak/http-timer",
+      "version": "4.0.6",
+      "license": "MIT",
+      "homepage": "git+https://github.com/szmarczak/http-timer.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@szmarczak/http-timer/LICENSE"
+    },
+    {
+      "name": "@tinyhttp/content-disposition",
+      "version": "2.2.4",
+      "license": "MIT",
+      "homepage": "https://github.com/tinyhttp/tinyhttp.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@tinyhttp/content-disposition/LICENSE"
+    },
+    {
+      "name": "@types/cacheable-request",
+      "version": "6.0.3",
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@types/cacheable-request/LICENSE"
+    },
+    {
+      "name": "@types/debug",
+      "version": "4.1.13",
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@types/debug/LICENSE"
+    },
+    {
+      "name": "@types/fs-extra",
+      "version": "9.0.13",
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@types/fs-extra/LICENSE"
+    },
+    {
+      "name": "@types/http-cache-semantics",
+      "version": "4.2.0",
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@types/http-cache-semantics/LICENSE"
+    },
+    {
+      "name": "@types/keyv",
+      "version": "3.1.4",
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@types/keyv/LICENSE"
+    },
+    {
+      "name": "@types/long",
+      "version": "4.0.2",
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@types/long/LICENSE"
+    },
+    {
+      "name": "@types/ms",
+      "version": "2.1.0",
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@types/ms/LICENSE"
+    },
+    {
+      "name": "@types/node",
+      "version": "24.19.4",
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@types/node/LICENSE"
+    },
+    {
+      "name": "@types/responselike",
+      "version": "1.0.3",
+      "license": "MIT",
+      "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@types/responselike/LICENSE"
+    },
+    {
+      "name": "@xenova/transformers",
+      "version": "2.17.2",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/xenova/transformers.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@xenova/transformers/LICENSE"
+    },
+    {
+      "name": "@xmldom/xmldom",
+      "version": "0.8.15",
+      "license": "MIT",
+      "homepage": "git://github.com/xmldom/xmldom.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@xmldom/xmldom/LICENSE"
+    },
+    {
+      "name": "abbrev",
+      "version": "4.0.0",
+      "license": "ISC",
+      "homepage": "git+https://github.com/npm/abbrev-js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/abbrev/LICENSE"
+    },
+    {
+      "name": "adm-zip",
+      "version": "0.6.1",
+      "license": "MIT",
+      "homepage": "https://github.com/cthackers/adm-zip.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/adm-zip/LICENSE"
+    },
+    {
+      "name": "agent-base",
+      "version": "7.1.4",
+      "license": "MIT",
+      "homepage": "https://github.com/TooTallNate/proxy-agents.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/agent-base/LICENSE"
+    },
+    {
+      "name": "ajv",
+      "version": "8.20.0",
+      "license": "MIT",
+      "homepage": "ajv-validator/ajv",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/ajv/LICENSE"
+    },
+    {
+      "name": "ansi-escapes",
+      "version": "6.2.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/ansi-escapes",
+      "licenseFile": null
+    },
+    {
+      "name": "ansi-regex",
+      "version": "5.0.1",
+      "license": "MIT",
+      "homepage": "chalk/ansi-regex",
+      "licenseFile": null
+    },
+    {
+      "name": "ansi-regex",
+      "version": "6.6.0",
+      "license": "MIT",
+      "homepage": "chalk/ansi-regex",
+      "licenseFile": null
+    },
+    {
+      "name": "ansi-styles",
+      "version": "4.3.0",
+      "license": "MIT",
+      "homepage": "chalk/ansi-styles",
+      "licenseFile": null
+    },
+    {
+      "name": "ansi-styles",
+      "version": "6.2.3",
+      "license": "MIT",
+      "homepage": "chalk/ansi-styles",
+      "licenseFile": null
+    },
+    {
+      "name": "app-builder-lib",
+      "version": "26.18.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron-userland/electron-builder.git",
+      "licenseFile": null
+    },
+    {
+      "name": "argparse",
+      "version": "2.0.1",
+      "license": "Python-2.0",
+      "homepage": "nodeca/argparse",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/argparse/LICENSE"
+    },
+    {
+      "name": "argparse",
+      "version": "1.0.10",
+      "license": "MIT",
+      "homepage": "nodeca/argparse",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/mammoth/node_modules/argparse/LICENSE"
+    },
+    {
+      "name": "asn1js",
+      "version": "3.1.0",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/PeculiarVentures/ASN1.js",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/asn1js/LICENSE"
+    },
+    {
+      "name": "async",
+      "version": "3.2.6",
+      "license": "MIT",
+      "homepage": "https://github.com/caolan/async.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/async/LICENSE"
+    },
+    {
+      "name": "async-exit-hook",
+      "version": "2.0.1",
+      "license": "MIT",
+      "homepage": "https://github.com/tapppi/async-exit-hook.git",
+      "licenseFile": null
+    },
+    {
+      "name": "async-retry",
+      "version": "1.3.3",
+      "license": "MIT",
+      "homepage": "vercel/async-retry",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/async-retry/LICENSE.md"
+    },
+    {
+      "name": "asynckit",
+      "version": "0.4.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/alexindigo/asynckit.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/asynckit/LICENSE"
+    },
+    {
+      "name": "at-least-node",
+      "version": "1.0.0",
+      "license": "ISC",
+      "homepage": "git+https://github.com/RyanZim/at-least-node.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/at-least-node/LICENSE"
+    },
+    {
+      "name": "aws4",
+      "version": "1.13.2",
+      "license": "MIT",
+      "homepage": "github:mhart/aws4",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/aws4/LICENSE"
+    },
+    {
+      "name": "b4a",
+      "version": "1.9.1",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/holepunchto/b4a.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/b4a/LICENSE"
+    },
+    {
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "license": "MIT",
+      "homepage": "git://github.com/juliangruber/balanced-match.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/asar/node_modules/balanced-match/LICENSE.md"
+    },
+    {
+      "name": "balanced-match",
+      "version": "4.0.4",
+      "license": "MIT",
+      "homepage": "git://github.com/juliangruber/balanced-match.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/balanced-match/LICENSE.md"
+    },
+    {
+      "name": "bare-buffer",
+      "version": "3.7.4",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/holepunchto/bare-buffer.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/bare-buffer/LICENSE"
+    },
+    {
+      "name": "bare-events",
+      "version": "2.10.3",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/holepunchto/bare-events.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/bare-events/LICENSE"
+    },
+    {
+      "name": "bare-fs",
+      "version": "4.8.8",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/holepunchto/bare-fs.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/bare-fs/LICENSE"
+    },
+    {
+      "name": "bare-path",
+      "version": "3.1.3",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/holepunchto/bare-path.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/bare-path/LICENSE"
+    },
+    {
+      "name": "bare-stream",
+      "version": "2.13.4",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/holepunchto/bare-stream.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/bare-stream/LICENSE"
+    },
+    {
+      "name": "bare-url",
+      "version": "2.7.0",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/holepunchto/bare-url.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/bare-url/LICENSE"
+    },
+    {
+      "name": "base64-js",
+      "version": "1.5.1",
+      "license": "MIT",
+      "homepage": "git://github.com/beatgammit/base64-js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/base64-js/LICENSE"
+    },
+    {
+      "name": "bl",
+      "version": "4.1.0",
+      "license": "MIT",
+      "homepage": "https://github.com/rvagg/bl.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/bl/LICENSE.md"
+    },
+    {
+      "name": "bluebird",
+      "version": "3.7.2",
+      "license": "MIT",
+      "homepage": "git://github.com/petkaantonov/bluebird.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/bluebird/LICENSE"
+    },
+    {
+      "name": "boolean",
+      "version": "3.2.0",
+      "license": "MIT",
+      "homepage": "git://github.com/thenativeweb/boolean.git",
+      "licenseFile": null
+    },
+    {
+      "name": "brace-expansion",
+      "version": "1.1.22",
+      "license": "MIT",
+      "homepage": "git://github.com/juliangruber/brace-expansion.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/asar/node_modules/brace-expansion/LICENSE"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "2.1.8",
+      "license": "MIT",
+      "homepage": "git://github.com/juliangruber/brace-expansion.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/universal/node_modules/brace-expansion/LICENSE"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "5.1.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/juliangruber/brace-expansion.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/brace-expansion/LICENSE"
+    },
+    {
+      "name": "buffer",
+      "version": "5.7.1",
+      "license": "MIT",
+      "homepage": "git://github.com/feross/buffer.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/buffer/LICENSE"
+    },
+    {
+      "name": "buffer-from",
+      "version": "1.1.2",
+      "license": "MIT",
+      "homepage": "LinusU/buffer-from",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/buffer-from/LICENSE"
+    },
+    {
+      "name": "builder-util",
+      "version": "26.16.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron-userland/electron-builder.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/builder-util/LICENSE"
+    },
+    {
+      "name": "builder-util-runtime",
+      "version": "9.7.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron-userland/electron-builder.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/builder-util-runtime/LICENSE"
+    },
+    {
+      "name": "bytes",
+      "version": "3.1.2",
+      "license": "MIT",
+      "homepage": "visionmedia/bytes.js",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/bytes/LICENSE"
+    },
+    {
+      "name": "bytestreamjs",
+      "version": "2.0.1",
+      "license": "BSD-3-Clause",
+      "homepage": "git://github.com/PeculiarVentures/ByteStream.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/bytestreamjs/LICENSE"
+    },
+    {
+      "name": "cacheable-lookup",
+      "version": "5.0.4",
+      "license": "MIT",
+      "homepage": "git+https://github.com/szmarczak/cacheable-lookup.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/cacheable-lookup/LICENSE"
+    },
+    {
+      "name": "cacheable-request",
+      "version": "7.0.4",
+      "license": "MIT",
+      "homepage": "lukechilds/cacheable-request",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/cacheable-request/LICENSE"
+    },
+    {
+      "name": "call-bind-apply-helpers",
+      "version": "1.0.2",
+      "license": "MIT",
+      "homepage": "git+https://github.com/ljharb/call-bind-apply-helpers.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/call-bind-apply-helpers/LICENSE"
+    },
+    {
+      "name": "chalk",
+      "version": "4.1.2",
+      "license": "MIT",
+      "homepage": "chalk/chalk",
+      "licenseFile": null
+    },
+    {
+      "name": "chalk",
+      "version": "5.6.2",
+      "license": "MIT",
+      "homepage": "chalk/chalk",
+      "licenseFile": null
+    },
+    {
+      "name": "chmodrp",
+      "version": "1.0.2",
+      "license": "MIT",
+      "homepage": "https://github.com/leonzalion/chmodrp.git",
+      "licenseFile": null
+    },
+    {
+      "name": "chownr",
+      "version": "3.0.0",
+      "license": "BlueOak-1.0.0",
+      "homepage": "git://github.com/isaacs/chownr.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/chownr/LICENSE.md"
+    },
+    {
+      "name": "chownr",
+      "version": "1.1.4",
+      "license": "ISC",
+      "homepage": "git://github.com/isaacs/chownr.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/prebuild-install/node_modules/chownr/LICENSE"
+    },
+    {
+      "name": "chromium-pickle-js",
+      "version": "0.2.0",
+      "license": "MIT",
+      "homepage": "https://github.com/electron/node-chromium-pickle-js.git",
+      "licenseFile": null
+    },
+    {
+      "name": "ci-info",
+      "version": "4.3.1",
+      "license": "MIT",
+      "homepage": "github:watson/ci-info",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/app-builder-lib/node_modules/ci-info/LICENSE"
+    },
+    {
+      "name": "ci-info",
+      "version": "4.5.0",
+      "license": "MIT",
+      "homepage": "github:watson/ci-info",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/ci-info/LICENSE"
+    },
+    {
+      "name": "cli-cursor",
+      "version": "5.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/cli-cursor",
+      "licenseFile": null
+    },
+    {
+      "name": "cli-spinners",
+      "version": "2.9.2",
+      "license": "MIT",
+      "homepage": "sindresorhus/cli-spinners",
+      "licenseFile": null
+    },
+    {
+      "name": "cli-spinners",
+      "version": "3.4.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/cli-spinners",
+      "licenseFile": null
+    },
+    {
+      "name": "cliui",
+      "version": "8.0.1",
+      "license": "ISC",
+      "homepage": "yargs/cliui",
+      "licenseFile": null
+    },
+    {
+      "name": "clone-response",
+      "version": "1.0.3",
+      "license": "MIT",
+      "homepage": "git+https://github.com/sindresorhus/clone-response.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/clone-response/LICENSE"
+    },
+    {
+      "name": "cmake-js",
+      "version": "8.0.0",
+      "license": "MIT",
+      "homepage": "git://github.com/cmake-js/cmake-js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/cmake-js/LICENSE"
+    },
+    {
+      "name": "color",
+      "version": "4.2.3",
+      "license": "MIT",
+      "homepage": "Qix-/color",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/color/LICENSE"
+    },
+    {
+      "name": "color-convert",
+      "version": "2.0.1",
+      "license": "MIT",
+      "homepage": "Qix-/color-convert",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/color-convert/LICENSE"
+    },
+    {
+      "name": "color-name",
+      "version": "1.1.4",
+      "license": "MIT",
+      "homepage": "git@github.com:colorjs/color-name.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/color-name/LICENSE"
+    },
+    {
+      "name": "color-string",
+      "version": "1.9.1",
+      "license": "MIT",
+      "homepage": "Qix-/color-string",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/color-string/LICENSE"
+    },
+    {
+      "name": "combined-stream",
+      "version": "1.0.8",
+      "license": "MIT",
+      "homepage": "git://github.com/felixge/node-combined-stream.git",
+      "licenseFile": null
+    },
+    {
+      "name": "commander",
+      "version": "5.1.0",
+      "license": "MIT",
+      "homepage": "https://github.com/tj/commander.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/commander/LICENSE"
+    },
+    {
+      "name": "commander",
+      "version": "10.0.1",
+      "license": "MIT",
+      "homepage": "https://github.com/tj/commander.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/ipull/node_modules/commander/LICENSE"
+    },
+    {
+      "name": "commander",
+      "version": "9.5.0",
+      "license": "MIT",
+      "homepage": "https://github.com/tj/commander.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/postject/node_modules/commander/LICENSE"
+    },
+    {
+      "name": "compare-version",
+      "version": "0.1.2",
+      "license": "MIT",
+      "homepage": "kevva/compare-version",
+      "licenseFile": null
+    },
+    {
+      "name": "concat-map",
+      "version": "0.0.1",
+      "license": "MIT",
+      "homepage": "git://github.com/substack/node-concat-map.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/concat-map/LICENSE"
+    },
+    {
+      "name": "core-util-is",
+      "version": "1.0.3",
+      "license": "MIT",
+      "homepage": "git://github.com/isaacs/core-util-is",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/core-util-is/LICENSE"
+    },
+    {
+      "name": "cross-dirname",
+      "version": "0.1.0",
+      "license": "MIT",
+      "homepage": "https://github.com/JumpLink/cross-dirname.git",
+      "licenseFile": null
+    },
+    {
+      "name": "cross-spawn",
+      "version": "7.1.2",
+      "license": "MIT",
+      "homepage": "git@github.com:moxystudio/node-cross-spawn.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/cross-spawn/LICENSE"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT",
+      "homepage": "git://github.com/debug-js/debug.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/debug/LICENSE"
+    },
+    {
+      "name": "decompress-response",
+      "version": "6.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/decompress-response",
+      "licenseFile": null
+    },
+    {
+      "name": "deep-extend",
+      "version": "0.6.0",
+      "license": "MIT",
+      "homepage": "git://github.com/unclechu/node-deep-extend.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/deep-extend/LICENSE"
+    },
+    {
+      "name": "defer-to-connect",
+      "version": "2.0.1",
+      "license": "MIT",
+      "homepage": "git+https://github.com/szmarczak/defer-to-connect.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/defer-to-connect/LICENSE"
+    },
+    {
+      "name": "define-data-property",
+      "version": "1.1.4",
+      "license": "MIT",
+      "homepage": "git+https://github.com/ljharb/define-data-property.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/define-data-property/LICENSE"
+    },
+    {
+      "name": "define-properties",
+      "version": "1.2.1",
+      "license": "MIT",
+      "homepage": "git://github.com/ljharb/define-properties.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/define-properties/LICENSE"
+    },
+    {
+      "name": "delayed-stream",
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "git://github.com/felixge/node-delayed-stream.git",
+      "licenseFile": null
+    },
+    {
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "license": "Apache-2.0",
+      "homepage": "git://github.com/lovell/detect-libc.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/detect-libc/LICENSE"
+    },
+    {
+      "name": "detect-node",
+      "version": "2.1.0",
+      "license": "MIT",
+      "homepage": "https://github.com/iliakan/detect-node",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/detect-node/LICENSE"
+    },
+    {
+      "name": "dingbat-to-unicode",
+      "version": "1.0.2",
+      "license": "BSD-2-Clause",
+      "homepage": "git+https://github.com/mwilliamson/dingbat-to-unicode.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/dingbat-to-unicode/LICENSE"
+    },
+    {
+      "name": "dir-compare",
+      "version": "4.2.0",
+      "license": "MIT",
+      "homepage": "https://github.com/gliviu/dir-compare",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/dir-compare/LICENSE"
+    },
+    {
+      "name": "dmg-builder",
+      "version": "26.18.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron-userland/electron-builder.git",
+      "licenseFile": null
+    },
+    {
+      "name": "dotenv",
+      "version": "16.6.1",
+      "license": "BSD-2-Clause",
+      "homepage": "git://github.com/motdotla/dotenv.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/dotenv/LICENSE"
+    },
+    {
+      "name": "dotenv-expand",
+      "version": "11.0.7",
+      "license": "BSD-2-Clause",
+      "homepage": "https://github.com/motdotla/dotenv-expand",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/dotenv-expand/LICENSE"
+    },
+    {
+      "name": "duck",
+      "version": "0.1.12",
+      "license": "BSD",
+      "homepage": "https://github.com/mwilliamson/duck.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/duck/LICENSE"
+    },
+    {
+      "name": "dunder-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "homepage": "git+https://github.com/es-shims/dunder-proto.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/dunder-proto/LICENSE"
+    },
+    {
+      "name": "duplexer2",
+      "version": "0.1.4",
+      "license": "BSD-3-Clause",
+      "homepage": "deoxxa/duplexer2",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/duplexer2/LICENSE.md"
+    },
+    {
+      "name": "ejs",
+      "version": "3.1.10",
+      "license": "Apache-2.0",
+      "homepage": "git://github.com/mde/ejs.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/ejs/LICENSE"
+    },
+    {
+      "name": "electron",
+      "version": "45.5.0",
+      "license": "MIT",
+      "homepage": "https://github.com/electron/electron",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/electron/LICENSE"
+    },
+    {
+      "name": "electron-builder",
+      "version": "26.18.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron-userland/electron-builder.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/electron-builder/LICENSE"
+    },
+    {
+      "name": "electron-builder-squirrel-windows",
+      "version": "26.18.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron-userland/electron-builder.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/electron-builder-squirrel-windows/LICENSE"
+    },
+    {
+      "name": "electron-publish",
+      "version": "26.18.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron-userland/electron-builder.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/electron-publish/LICENSE"
+    },
+    {
+      "name": "electron-winstaller",
+      "version": "5.4.0",
+      "license": "MIT",
+      "homepage": "https://github.com/electron/windows-installer",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/electron-winstaller/LICENSE"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "license": "MIT",
+      "homepage": "https://github.com/mathiasbynens/emoji-regex.git",
+      "licenseFile": null
+    },
+    {
+      "name": "emoji-regex",
+      "version": "10.6.0",
+      "license": "MIT",
+      "homepage": "https://github.com/mathiasbynens/emoji-regex.git",
+      "licenseFile": null
+    },
+    {
+      "name": "end-of-stream",
+      "version": "1.4.5",
+      "license": "MIT",
+      "homepage": "git://github.com/mafintosh/end-of-stream.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/end-of-stream/LICENSE"
+    },
+    {
+      "name": "env-paths",
+      "version": "2.2.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/env-paths",
+      "licenseFile": null
+    },
+    {
+      "name": "env-paths",
+      "version": "3.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/env-paths",
+      "licenseFile": null
+    },
+    {
+      "name": "env-var",
+      "version": "7.5.0",
+      "license": "MIT",
+      "homepage": "https://github.com/evanshortiss/env-var.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/env-var/LICENSE"
+    },
+    {
+      "name": "err-code",
+      "version": "2.0.3",
+      "license": "MIT",
+      "homepage": "git://github.com/IndigoUnited/js-err-code.git",
+      "licenseFile": null
+    },
+    {
+      "name": "es-define-property",
+      "version": "1.0.1",
+      "license": "MIT",
+      "homepage": "git+https://github.com/ljharb/es-define-property.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/es-define-property/LICENSE"
+    },
+    {
+      "name": "es-errors",
+      "version": "1.3.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/ljharb/es-errors.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/es-errors/LICENSE"
+    },
+    {
+      "name": "es-object-atoms",
+      "version": "1.1.2",
+      "license": "MIT",
+      "homepage": "git+https://github.com/ljharb/es-object-atoms.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/es-object-atoms/LICENSE"
+    },
+    {
+      "name": "es-set-tostringtag",
+      "version": "2.1.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/es-shims/es-set-tostringtag.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/es-set-tostringtag/LICENSE"
+    },
+    {
+      "name": "es6-error",
+      "version": "4.1.1",
+      "license": "MIT",
+      "homepage": "https://github.com/bjyoungblood/es6-error.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/es6-error/LICENSE.md"
+    },
+    {
+      "name": "escalade",
+      "version": "3.2.0",
+      "license": "MIT",
+      "homepage": "lukeed/escalade",
+      "licenseFile": null
+    },
+    {
+      "name": "escape-string-regexp",
+      "version": "4.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/escape-string-regexp",
+      "licenseFile": null
+    },
+    {
+      "name": "eventemitter3",
+      "version": "5.0.4",
+      "license": "MIT",
+      "homepage": "git://github.com/primus/eventemitter3.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/eventemitter3/LICENSE"
+    },
+    {
+      "name": "events-universal",
+      "version": "1.0.1",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/holepunchto/events-universal.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/events-universal/LICENSE"
+    },
+    {
+      "name": "expand-template",
+      "version": "2.0.3",
+      "license": "(MIT OR WTFPL)",
+      "homepage": "https://github.com/ralphtheninja/expand-template.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/expand-template/LICENSE"
+    },
+    {
+      "name": "exponential-backoff",
+      "version": "3.1.3",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/coveooss/exponential-backoff.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/exponential-backoff/LICENSE"
+    },
+    {
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "license": "MIT",
+      "homepage": "git+https://github.com/epoberezkin/fast-deep-equal.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/fast-deep-equal/LICENSE"
+    },
+    {
+      "name": "fast-fifo",
+      "version": "1.3.2",
+      "license": "MIT",
+      "homepage": "https://github.com/mafintosh/fast-fifo.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/fast-fifo/LICENSE"
+    },
+    {
+      "name": "fast-uri",
+      "version": "3.1.9",
+      "license": "BSD-3-Clause",
+      "homepage": "git+https://github.com/fastify/fast-uri.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/fast-uri/LICENSE"
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/thecodrr/fdir.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/fdir/LICENSE"
+    },
+    {
+      "name": "filelist",
+      "version": "1.0.6",
+      "license": "Apache-2.0",
+      "homepage": "git://github.com/mde/filelist.git",
+      "licenseFile": null
+    },
+    {
+      "name": "filename-reserved-regex",
+      "version": "3.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/filename-reserved-regex",
+      "licenseFile": null
+    },
+    {
+      "name": "filenamify",
+      "version": "6.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/filenamify",
+      "licenseFile": null
+    },
+    {
+      "name": "flatbuffers",
+      "version": "1.12.0",
+      "license": "SEE LICENSE IN LICENSE.txt",
+      "homepage": "git+https://github.com/google/flatbuffers.git",
+      "licenseFile": null
+    },
+    {
+      "name": "form-data",
+      "version": "4.0.6",
+      "license": "MIT",
+      "homepage": "git://github.com/form-data/form-data.git",
+      "licenseFile": null
+    },
+    {
+      "name": "fs-constants",
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "https://github.com/mafintosh/fs-constants.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/fs-constants/LICENSE"
+    },
+    {
+      "name": "fs-extra",
+      "version": "9.1.0",
+      "license": "MIT",
+      "homepage": "https://github.com/jprichardson/node-fs-extra",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/fuses/node_modules/fs-extra/LICENSE"
+    },
+    {
+      "name": "fs-extra",
+      "version": "11.4.1",
+      "license": "MIT",
+      "homepage": "git+https://github.com/jprichardson/node-fs-extra.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/universal/node_modules/fs-extra/LICENSE"
+    },
+    {
+      "name": "fs-extra",
+      "version": "8.1.0",
+      "license": "MIT",
+      "homepage": "https://github.com/jprichardson/node-fs-extra",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/app-builder-lib/node_modules/@electron/get/node_modules/fs-extra/LICENSE"
+    },
+    {
+      "name": "fs-extra",
+      "version": "7.0.1",
+      "license": "MIT",
+      "homepage": "https://github.com/jprichardson/node-fs-extra",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/electron-winstaller/node_modules/fs-extra/LICENSE"
+    },
+    {
+      "name": "fs-extra",
+      "version": "10.1.0",
+      "license": "MIT",
+      "homepage": "https://github.com/jprichardson/node-fs-extra",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/fs-extra/LICENSE"
+    },
+    {
+      "name": "fs-extra",
+      "version": "11.3.1",
+      "license": "MIT",
+      "homepage": "https://github.com/jprichardson/node-fs-extra",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/unzipper/node_modules/fs-extra/LICENSE"
+    },
+    {
+      "name": "fs.realpath",
+      "version": "1.0.0",
+      "license": "ISC",
+      "homepage": "git+https://github.com/isaacs/fs.realpath.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/fs.realpath/LICENSE"
+    },
+    {
+      "name": "function-bind",
+      "version": "1.1.2",
+      "license": "MIT",
+      "homepage": "https://github.com/Raynos/function-bind.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/function-bind/LICENSE"
+    },
+    {
+      "name": "get-caller-file",
+      "version": "2.0.5",
+      "license": "ISC",
+      "homepage": "git+https://github.com/stefanpenner/get-caller-file.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/get-caller-file/LICENSE.md"
+    },
+    {
+      "name": "get-east-asian-width",
+      "version": "1.7.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/get-east-asian-width",
+      "licenseFile": null
+    },
+    {
+      "name": "get-intrinsic",
+      "version": "1.3.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/ljharb/get-intrinsic.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/get-intrinsic/LICENSE"
+    },
+    {
+      "name": "get-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "homepage": "git+https://github.com/ljharb/get-proto.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/get-proto/LICENSE"
+    },
+    {
+      "name": "get-stream",
+      "version": "5.2.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/get-stream",
+      "licenseFile": null
+    },
+    {
+      "name": "github-from-package",
+      "version": "0.0.0",
+      "license": "MIT",
+      "homepage": "git://github.com/substack/github-from-package.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/github-from-package/LICENSE"
+    },
+    {
+      "name": "glob",
+      "version": "7.2.3",
+      "license": "ISC",
+      "homepage": "git://github.com/isaacs/node-glob.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/glob/LICENSE"
+    },
+    {
+      "name": "global-agent",
+      "version": "3.0.0",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/gajus/global-agent",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/global-agent/LICENSE"
+    },
+    {
+      "name": "global-agent",
+      "version": "4.1.8",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/gajus/global-agent",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/onnxruntime-node/node_modules/global-agent/LICENSE"
+    },
+    {
+      "name": "globalthis",
+      "version": "1.0.4",
+      "license": "MIT",
+      "homepage": "git://github.com/ljharb/System.global.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/globalthis/LICENSE"
+    },
+    {
+      "name": "gopd",
+      "version": "1.2.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/ljharb/gopd.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/gopd/LICENSE"
+    },
+    {
+      "name": "got",
+      "version": "11.8.6",
+      "license": "MIT",
+      "homepage": "sindresorhus/got",
+      "licenseFile": null
+    },
+    {
+      "name": "graceful-fs",
+      "version": "4.2.12",
+      "license": "BlueOak-1.0.0",
+      "homepage": "https://github.com/isaacs/node-graceful-fs",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/graceful-fs/LICENSE.md"
+    },
+    {
+      "name": "guid-typescript",
+      "version": "1.0.9",
+      "license": "ISC",
+      "homepage": "https://github.com/NicolasDeveloper/guid-typescript",
+      "licenseFile": null
+    },
+    {
+      "name": "has-flag",
+      "version": "4.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/has-flag",
+      "licenseFile": null
+    },
+    {
+      "name": "has-property-descriptors",
+      "version": "1.0.2",
+      "license": "MIT",
+      "homepage": "git+https://github.com/inspect-js/has-property-descriptors.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/has-property-descriptors/LICENSE"
+    },
+    {
+      "name": "has-symbols",
+      "version": "1.1.0",
+      "license": "MIT",
+      "homepage": "git://github.com/inspect-js/has-symbols.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/has-symbols/LICENSE"
+    },
+    {
+      "name": "has-tostringtag",
+      "version": "1.0.2",
+      "license": "MIT",
+      "homepage": "git+https://github.com/inspect-js/has-tostringtag.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/has-tostringtag/LICENSE"
+    },
+    {
+      "name": "hasown",
+      "version": "2.0.4",
+      "license": "MIT",
+      "homepage": "git+https://github.com/inspect-js/hasOwn.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/hasown/LICENSE"
+    },
+    {
+      "name": "hosted-git-info",
+      "version": "4.1.0",
+      "license": "ISC",
+      "homepage": "git+https://github.com/npm/hosted-git-info.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/hosted-git-info/LICENSE"
+    },
+    {
+      "name": "http-cache-semantics",
+      "version": "4.3.0",
+      "license": "BSD-2-Clause",
+      "homepage": "git+https://github.com/kornelski/http-cache-semantics.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/http-cache-semantics/LICENSE"
+    },
+    {
+      "name": "http-proxy-agent",
+      "version": "7.0.2",
+      "license": "MIT",
+      "homepage": "https://github.com/TooTallNate/proxy-agents.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/http-proxy-agent/LICENSE"
+    },
+    {
+      "name": "http2-wrapper",
+      "version": "1.0.3",
+      "license": "MIT",
+      "homepage": "git+https://github.com/szmarczak/http2-wrapper.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/http2-wrapper/LICENSE"
+    },
+    {
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "license": "MIT",
+      "homepage": "https://github.com/TooTallNate/proxy-agents.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/https-proxy-agent/LICENSE"
+    },
+    {
+      "name": "ieee754",
+      "version": "1.2.1",
+      "license": "BSD-3-Clause",
+      "homepage": "git://github.com/feross/ieee754.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/ieee754/LICENSE"
+    },
+    {
+      "name": "ignore",
+      "version": "7.0.17",
+      "license": "MIT",
+      "homepage": "https://github.com/kaelzhang/node-ignore.git",
+      "licenseFile": null
+    },
+    {
+      "name": "immediate",
+      "version": "3.0.6",
+      "license": "MIT",
+      "homepage": "git://github.com/calvinmetcalf/immediate.git",
+      "licenseFile": null
+    },
+    {
+      "name": "inflight",
+      "version": "1.0.6",
+      "license": "ISC",
+      "homepage": "https://github.com/npm/inflight.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/inflight/LICENSE"
+    },
+    {
+      "name": "inherits",
+      "version": "2.0.4",
+      "license": "ISC",
+      "homepage": "git://github.com/isaacs/inherits",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/inherits/LICENSE"
+    },
+    {
+      "name": "ini",
+      "version": "1.3.8",
+      "license": "ISC",
+      "homepage": "git://github.com/isaacs/ini.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/ini/LICENSE"
+    },
+    {
+      "name": "ipull",
+      "version": "3.9.5",
+      "license": "MIT",
+      "homepage": "git+https://github.com/ido-pluto/ipull.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/ipull/LICENSE"
+    },
+    {
+      "name": "is-arrayish",
+      "version": "0.3.4",
+      "license": "MIT",
+      "homepage": "https://github.com/qix-/node-is-arrayish.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/is-arrayish/LICENSE"
+    },
+    {
+      "name": "is-fullwidth-code-point",
+      "version": "5.1.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/is-fullwidth-code-point",
+      "licenseFile": null
+    },
+    {
+      "name": "is-fullwidth-code-point",
+      "version": "3.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/is-fullwidth-code-point",
+      "licenseFile": null
+    },
+    {
+      "name": "is-interactive",
+      "version": "2.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/is-interactive",
+      "licenseFile": null
+    },
+    {
+      "name": "is-unicode-supported",
+      "version": "2.1.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/is-unicode-supported",
+      "licenseFile": null
+    },
+    {
+      "name": "isarray",
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "git://github.com/juliangruber/isarray.git",
+      "licenseFile": null
+    },
+    {
+      "name": "isbinaryfile",
+      "version": "4.0.10",
+      "license": "MIT",
+      "homepage": "https://github.com/gjtorikian/isBinaryFile",
+      "licenseFile": null
+    },
+    {
+      "name": "isbinaryfile",
+      "version": "5.0.7",
+      "license": "MIT",
+      "homepage": "https://github.com/gjtorikian/isBinaryFile",
+      "licenseFile": null
+    },
+    {
+      "name": "isexe",
+      "version": "4.0.0",
+      "license": "BlueOak-1.0.0",
+      "homepage": "https://github.com/isaacs/isexe",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/cmake-js/node_modules/isexe/LICENSE.md"
+    },
+    {
+      "name": "isexe",
+      "version": "2.0.0",
+      "license": "ISC",
+      "homepage": "git+https://github.com/isaacs/isexe.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/cross-spawn/node_modules/isexe/LICENSE"
+    },
+    {
+      "name": "isexe",
+      "version": "3.1.5",
+      "license": "BlueOak-1.0.0",
+      "homepage": "https://github.com/isaacs/isexe",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/isexe/LICENSE.md"
+    },
+    {
+      "name": "jake",
+      "version": "10.9.4",
+      "license": "Apache-2.0",
+      "homepage": "git://github.com/jakejs/jake.git",
+      "licenseFile": null
+    },
+    {
+      "name": "jiti",
+      "version": "2.7.0",
+      "license": "MIT",
+      "homepage": "unjs/jiti",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/jiti/LICENSE"
+    },
+    {
+      "name": "js-yaml",
+      "version": "4.3.2",
+      "license": "MIT",
+      "homepage": "nodeca/js-yaml",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/js-yaml/LICENSE"
+    },
+    {
+      "name": "json-buffer",
+      "version": "3.0.1",
+      "license": "MIT",
+      "homepage": "git://github.com/dominictarr/json-buffer.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/json-buffer/LICENSE"
+    },
+    {
+      "name": "json-schema-traverse",
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/epoberezkin/json-schema-traverse.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/json-schema-traverse/LICENSE"
+    },
+    {
+      "name": "json-stringify-safe",
+      "version": "5.0.1",
+      "license": "ISC",
+      "homepage": "git://github.com/isaacs/json-stringify-safe",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/json-stringify-safe/LICENSE"
+    },
+    {
+      "name": "json5",
+      "version": "2.2.3",
+      "license": "MIT",
+      "homepage": "git+https://github.com/json5/json5.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/json5/LICENSE.md"
+    },
+    {
+      "name": "jsonfile",
+      "version": "4.0.0",
+      "license": "MIT",
+      "homepage": "git@github.com:jprichardson/node-jsonfile.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/app-builder-lib/node_modules/jsonfile/LICENSE"
+    },
+    {
+      "name": "jsonfile",
+      "version": "6.2.1",
+      "license": "MIT",
+      "homepage": "git@github.com:jprichardson/node-jsonfile.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/jsonfile/LICENSE"
+    },
+    {
+      "name": "jszip",
+      "version": "3.10.2",
+      "license": "(MIT OR GPL-3.0-or-later)",
+      "homepage": "https://github.com/Stuk/jszip.git",
+      "licenseFile": null
+    },
+    {
+      "name": "keyv",
+      "version": "4.5.4",
+      "license": "MIT",
+      "homepage": "git+https://github.com/jaredwray/keyv.git",
+      "licenseFile": null
+    },
+    {
+      "name": "lazy-val",
+      "version": "1.0.5",
+      "license": "MIT",
+      "homepage": "develar/lazy-val",
+      "licenseFile": null
+    },
+    {
+      "name": "lie",
+      "version": "3.3.0",
+      "license": "MIT",
+      "homepage": "https://github.com/calvinmetcalf/lie.git",
+      "licenseFile": null
+    },
+    {
+      "name": "lifecycle-utils",
+      "version": "2.1.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/giladgd/lifecycle-utils.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/ipull/node_modules/lifecycle-utils/LICENSE"
+    },
+    {
+      "name": "lifecycle-utils",
+      "version": "4.5.2",
+      "license": "MIT",
+      "homepage": "git+https://github.com/giladgd/lifecycle-utils.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/lifecycle-utils/LICENSE"
+    },
+    {
+      "name": "lodash",
+      "version": "4.18.1",
+      "license": "MIT",
+      "homepage": "lodash/lodash",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/lodash/LICENSE"
+    },
+    {
+      "name": "lodash.debounce",
+      "version": "4.0.8",
+      "license": "MIT",
+      "homepage": "lodash/lodash",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/lodash.debounce/LICENSE"
+    },
+    {
+      "name": "log-symbols",
+      "version": "7.0.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/log-symbols",
+      "licenseFile": null
+    },
+    {
+      "name": "long",
+      "version": "4.0.0",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/dcodeIO/long.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/long/LICENSE"
+    },
+    {
+      "name": "lop",
+      "version": "0.4.2",
+      "license": "BSD-2-Clause",
+      "homepage": "https://github.com/mwilliamson/lop.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/lop/LICENSE"
+    },
+    {
+      "name": "lowdb",
+      "version": "7.0.1",
+      "license": "MIT",
+      "homepage": "git+https://github.com/typicode/lowdb.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/lowdb/LICENSE"
+    },
+    {
+      "name": "lowercase-keys",
+      "version": "2.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/lowercase-keys",
+      "licenseFile": null
+    },
+    {
+      "name": "lru-cache",
+      "version": "6.0.0",
+      "license": "ISC",
+      "homepage": "git://github.com/isaacs/node-lru-cache.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/lru-cache/LICENSE"
+    },
+    {
+      "name": "mammoth",
+      "version": "1.13.0",
+      "license": "BSD-2-Clause",
+      "homepage": "https://github.com/mwilliamson/mammoth.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/mammoth/LICENSE"
+    },
+    {
+      "name": "matcher",
+      "version": "3.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/matcher",
+      "licenseFile": null
+    },
+    {
+      "name": "matcher",
+      "version": "4.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/matcher",
+      "licenseFile": null
+    },
+    {
+      "name": "math-intrinsics",
+      "version": "1.1.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/es-shims/math-intrinsics.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/math-intrinsics/LICENSE"
+    },
+    {
+      "name": "mime",
+      "version": "2.6.0",
+      "license": "MIT",
+      "homepage": "https://github.com/broofa/mime",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/mime/LICENSE"
+    },
+    {
+      "name": "mime-db",
+      "version": "1.52.0",
+      "license": "MIT",
+      "homepage": "jshttp/mime-db",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/mime-db/LICENSE"
+    },
+    {
+      "name": "mime-types",
+      "version": "2.1.35",
+      "license": "MIT",
+      "homepage": "jshttp/mime-types",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/mime-types/LICENSE"
+    },
+    {
+      "name": "mimic-function",
+      "version": "5.0.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/mimic-function",
+      "licenseFile": null
+    },
+    {
+      "name": "mimic-response",
+      "version": "3.1.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/mimic-response",
+      "licenseFile": null
+    },
+    {
+      "name": "mimic-response",
+      "version": "1.0.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/mimic-response",
+      "licenseFile": null
+    },
+    {
+      "name": "minimatch",
+      "version": "3.1.5",
+      "license": "ISC",
+      "homepage": "git://github.com/isaacs/minimatch.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/asar/node_modules/minimatch/LICENSE"
+    },
+    {
+      "name": "minimatch",
+      "version": "9.0.9",
+      "license": "ISC",
+      "homepage": "git://github.com/isaacs/minimatch.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/@electron/universal/node_modules/minimatch/LICENSE"
+    },
+    {
+      "name": "minimatch",
+      "version": "5.1.9",
+      "license": "ISC",
+      "homepage": "git://github.com/isaacs/minimatch.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/filelist/node_modules/minimatch/LICENSE"
+    },
+    {
+      "name": "minimatch",
+      "version": "10.2.6",
+      "license": "BlueOak-1.0.0",
+      "homepage": "git@github.com:isaacs/minimatch",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/minimatch/LICENSE.md"
+    },
+    {
+      "name": "minimist",
+      "version": "1.2.8",
+      "license": "MIT",
+      "homepage": "git://github.com/minimistjs/minimist.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/minimist/LICENSE"
+    },
+    {
+      "name": "minipass",
+      "version": "7.1.3",
+      "license": "BlueOak-1.0.0",
+      "homepage": "https://github.com/isaacs/minipass",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/minipass/LICENSE.md"
+    },
+    {
+      "name": "minizlib",
+      "version": "3.1.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/isaacs/minizlib.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/minizlib/LICENSE"
+    },
+    {
+      "name": "mkdirp",
+      "version": "0.5.6",
+      "license": "MIT",
+      "homepage": "https://github.com/substack/node-mkdirp.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/mkdirp/LICENSE"
+    },
+    {
+      "name": "mkdirp-classic",
+      "version": "0.5.3",
+      "license": "MIT",
+      "homepage": "https://github.com/mafintosh/mkdirp-classic.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/mkdirp-classic/LICENSE"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "homepage": "vercel/ms",
+      "licenseFile": null
+    },
+    {
+      "name": "nanoid",
+      "version": "5.1.16",
+      "license": "MIT",
+      "homepage": "ai/nanoid",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/nanoid/LICENSE"
+    },
+    {
+      "name": "napi-build-utils",
+      "version": "2.0.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/inspiredware/napi-build-utils.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/napi-build-utils/LICENSE"
+    },
+    {
+      "name": "node-abi",
+      "version": "4.43.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron/node-abi.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/node-abi/LICENSE"
+    },
+    {
+      "name": "node-abi",
+      "version": "3.104.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/electron/node-abi.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/prebuild-install/node_modules/node-abi/LICENSE"
+    },
+    {
+      "name": "node-addon-api",
+      "version": "6.1.0",
+      "license": "MIT",
+      "homepage": "git://github.com/nodejs/node-addon-api.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/node-addon-api/LICENSE.md"
+    },
+    {
+      "name": "node-addon-api",
+      "version": "8.9.2",
+      "license": "MIT",
+      "homepage": "git://github.com/nodejs/node-addon-api.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/node-llama-cpp/node_modules/node-addon-api/LICENSE.md"
+    },
+    {
+      "name": "node-api-headers",
+      "version": "1.9.0",
+      "license": "MIT",
+      "homepage": "git://github.com/nodejs/node-api-headers.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/node-api-headers/LICENSE"
+    },
+    {
+      "name": "node-api-version",
+      "version": "0.2.1",
+      "license": "MIT",
+      "homepage": "https://github.com/timfish/node-api-version",
+      "licenseFile": null
+    },
+    {
+      "name": "node-gyp",
+      "version": "12.4.0",
+      "license": "MIT",
+      "homepage": "git://github.com/nodejs/node-gyp.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/node-gyp/LICENSE"
+    },
+    {
+      "name": "node-int64",
+      "version": "0.4.0",
+      "license": "MIT",
+      "homepage": "https://github.com/broofa/node-int64",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/node-int64/LICENSE"
+    },
+    {
+      "name": "node-llama-cpp",
+      "version": "3.22.4",
+      "license": "MIT",
+      "homepage": "git+https://github.com/withcatai/node-llama-cpp.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/node-llama-cpp/LICENSE"
+    },
+    {
+      "name": "nopt",
+      "version": "9.0.0",
+      "license": "ISC",
+      "homepage": "git+https://github.com/npm/nopt.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/nopt/LICENSE"
+    },
+    {
+      "name": "normalize-url",
+      "version": "6.1.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/normalize-url",
+      "licenseFile": null
+    },
+    {
+      "name": "object-keys",
+      "version": "1.1.1",
+      "license": "MIT",
+      "homepage": "git://github.com/ljharb/object-keys.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/object-keys/LICENSE"
+    },
+    {
+      "name": "once",
+      "version": "1.4.0",
+      "license": "ISC",
+      "homepage": "git://github.com/isaacs/once",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/once/LICENSE"
+    },
+    {
+      "name": "onetime",
+      "version": "7.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/onetime",
+      "licenseFile": null
+    },
+    {
+      "name": "onnx-proto",
+      "version": "4.0.4",
+      "license": "MIT",
+      "homepage": "git+https://github.com/chaosmail/onnx-proto.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/onnx-proto/LICENSE"
+    },
+    {
+      "name": "onnxruntime-common",
+      "version": "1.14.0",
+      "license": "MIT",
+      "homepage": "https://github.com/Microsoft/onnxruntime.git",
+      "licenseFile": null
+    },
+    {
+      "name": "onnxruntime-common",
+      "version": "1.31.1",
+      "license": "MIT",
+      "homepage": "https://github.com/Microsoft/onnxruntime.git",
+      "licenseFile": null
+    },
+    {
+      "name": "onnxruntime-node",
+      "version": "1.14.0",
+      "license": "MIT",
+      "homepage": "https://github.com/Microsoft/onnxruntime.git",
+      "licenseFile": null
+    },
+    {
+      "name": "onnxruntime-node",
+      "version": "1.31.1",
+      "license": "MIT",
+      "homepage": "https://github.com/Microsoft/onnxruntime.git",
+      "licenseFile": null
+    },
+    {
+      "name": "onnxruntime-web",
+      "version": "1.14.0",
+      "license": "MIT",
+      "homepage": "https://github.com/Microsoft/onnxruntime.git",
+      "licenseFile": null
+    },
+    {
+      "name": "option",
+      "version": "0.2.4",
+      "license": "BSD-2-Clause",
+      "homepage": "https://github.com/mwilliamson/node-options.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/option/LICENSE"
+    },
+    {
+      "name": "ora",
+      "version": "9.4.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/ora",
+      "licenseFile": null
+    },
+    {
+      "name": "p-cancelable",
+      "version": "2.1.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/p-cancelable",
+      "licenseFile": null
+    },
+    {
+      "name": "p-limit",
+      "version": "3.1.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/p-limit",
+      "licenseFile": null
+    },
+    {
+      "name": "pako",
+      "version": "1.0.11",
+      "license": "(MIT AND Zlib)",
+      "homepage": "nodeca/pako",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/pako/LICENSE"
+    },
+    {
+      "name": "parse-ms",
+      "version": "3.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/parse-ms",
+      "licenseFile": null
+    },
+    {
+      "name": "parse-ms",
+      "version": "4.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/parse-ms",
+      "licenseFile": null
+    },
+    {
+      "name": "path-is-absolute",
+      "version": "1.0.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/path-is-absolute",
+      "licenseFile": null
+    },
+    {
+      "name": "path-key",
+      "version": "3.1.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/path-key",
+      "licenseFile": null
+    },
+    {
+      "name": "pdf-parse",
+      "version": "2.4.5",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/mehmet-kozan/pdf-parse.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/pdf-parse/LICENSE"
+    },
+    {
+      "name": "pdfjs-dist",
+      "version": "5.4.296",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/mozilla/pdf.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/pdfjs-dist/LICENSE"
+    },
+    {
+      "name": "pe-library",
+      "version": "0.4.1",
+      "license": "MIT",
+      "homepage": "https://github.com/jet2jet/pe-library-js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/pe-library/LICENSE"
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1",
+      "license": "ISC",
+      "homepage": "alexeyraspopov/picocolors",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/picocolors/LICENSE"
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.7",
+      "license": "MIT",
+      "homepage": "micromatch/picomatch",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/picomatch/LICENSE"
+    },
+    {
+      "name": "pkijs",
+      "version": "3.4.3",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/PeculiarVentures/PKI.js",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/pkijs/LICENSE"
+    },
+    {
+      "name": "platform",
+      "version": "1.3.6",
+      "license": "MIT",
+      "homepage": "bestiejs/platform.js",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/platform/LICENSE"
+    },
+    {
+      "name": "plist",
+      "version": "3.1.0",
+      "license": "MIT",
+      "homepage": "git://github.com/TooTallNate/node-plist.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/plist/LICENSE"
+    },
+    {
+      "name": "postject",
+      "version": "1.0.0-alpha.6",
+      "license": "MIT",
+      "homepage": "git@github.com:nodejs/postject.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/postject/LICENSE"
+    },
+    {
+      "name": "prebuild-install",
+      "version": "7.1.3",
+      "license": "MIT",
+      "homepage": "https://github.com/prebuild/prebuild-install.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/prebuild-install/LICENSE"
+    },
+    {
+      "name": "pretty-bytes",
+      "version": "6.1.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/pretty-bytes",
+      "licenseFile": null
+    },
+    {
+      "name": "pretty-ms",
+      "version": "8.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/pretty-ms",
+      "licenseFile": null
+    },
+    {
+      "name": "pretty-ms",
+      "version": "9.3.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/pretty-ms",
+      "licenseFile": null
+    },
+    {
+      "name": "proc-log",
+      "version": "6.1.0",
+      "license": "ISC",
+      "homepage": "git+https://github.com/npm/proc-log.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/proc-log/LICENSE"
+    },
+    {
+      "name": "process-nextick-args",
+      "version": "2.0.1",
+      "license": "MIT",
+      "homepage": "https://github.com/calvinmetcalf/process-nextick-args.git",
+      "licenseFile": null
+    },
+    {
+      "name": "progress",
+      "version": "2.0.3",
+      "license": "MIT",
+      "homepage": "git://github.com/visionmedia/node-progress",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/progress/LICENSE"
+    },
+    {
+      "name": "promise-retry",
+      "version": "2.0.1",
+      "license": "MIT",
+      "homepage": "git://github.com/IndigoUnited/node-promise-retry.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/promise-retry/LICENSE"
+    },
+    {
+      "name": "proper-lockfile",
+      "version": "4.1.2",
+      "license": "MIT",
+      "homepage": "git@github.com:moxystudio/node-proper-lockfile.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/proper-lockfile/LICENSE"
+    },
+    {
+      "name": "protobufjs",
+      "version": "6.11.6",
+      "license": "BSD-3-Clause",
+      "homepage": "protobufjs/protobuf.js",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/protobufjs/LICENSE"
+    },
+    {
+      "name": "pump",
+      "version": "3.0.4",
+      "license": "MIT",
+      "homepage": "git://github.com/mafintosh/pump.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/pump/LICENSE"
+    },
+    {
+      "name": "pvtsutils",
+      "version": "1.3.6",
+      "license": "MIT",
+      "homepage": "git+https://github.com/PeculiarVentures/pvtsutils",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/pvtsutils/LICENSE"
+    },
+    {
+      "name": "pvutils",
+      "version": "1.2.0",
+      "license": "MIT",
+      "homepage": "https://github.com/PeculiarVentures/pvutils",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/pvutils/LICENSE"
+    },
+    {
+      "name": "quick-lru",
+      "version": "5.1.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/quick-lru",
+      "licenseFile": null
+    },
+    {
+      "name": "rc",
+      "version": "1.2.8",
+      "license": "(BSD-2-Clause OR MIT OR Apache-2.0)",
+      "homepage": "https://github.com/dominictarr/rc.git",
+      "licenseFile": null
+    },
+    {
+      "name": "read-binary-file-arch",
+      "version": "1.0.6",
+      "license": "MIT",
+      "homepage": "git+ssh://git@github.com/samuelmaddock/read-binary-file-arch.git",
+      "licenseFile": null
+    },
+    {
+      "name": "readable-stream",
+      "version": "3.6.2",
+      "license": "MIT",
+      "homepage": "git://github.com/nodejs/readable-stream",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/bl/node_modules/readable-stream/LICENSE"
+    },
+    {
+      "name": "readable-stream",
+      "version": "2.3.8",
+      "license": "MIT",
+      "homepage": "git://github.com/nodejs/readable-stream",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/readable-stream/LICENSE"
+    },
+    {
+      "name": "require-directory",
+      "version": "2.1.1",
+      "license": "MIT",
+      "homepage": "git://github.com/troygoode/node-require-directory.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/require-directory/LICENSE"
+    },
+    {
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "license": "MIT",
+      "homepage": "floatdrop/require-from-string",
+      "licenseFile": null
+    },
+    {
+      "name": "resedit",
+      "version": "1.7.2",
+      "license": "MIT",
+      "homepage": "https://github.com/jet2jet/resedit-js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/resedit/LICENSE"
+    },
+    {
+      "name": "resolve-alpn",
+      "version": "1.2.1",
+      "license": "MIT",
+      "homepage": "git+https://github.com/szmarczak/resolve-alpn.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/resolve-alpn/LICENSE"
+    },
+    {
+      "name": "responselike",
+      "version": "2.0.1",
+      "license": "MIT",
+      "homepage": "https://github.com/sindresorhus/responselike.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/responselike/LICENSE"
+    },
+    {
+      "name": "restore-cursor",
+      "version": "5.1.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/restore-cursor",
+      "licenseFile": null
+    },
+    {
+      "name": "retry",
+      "version": "0.13.1",
+      "license": "MIT",
+      "homepage": "git://github.com/tim-kos/node-retry.git",
+      "licenseFile": null
+    },
+    {
+      "name": "retry",
+      "version": "0.12.0",
+      "license": "MIT",
+      "homepage": "git://github.com/tim-kos/node-retry.git",
+      "licenseFile": null
+    },
+    {
+      "name": "rimraf",
+      "version": "2.6.3",
+      "license": "ISC",
+      "homepage": "git://github.com/isaacs/rimraf.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/rimraf/LICENSE"
+    },
+    {
+      "name": "roarr",
+      "version": "2.15.4",
+      "license": "BSD-3-Clause",
+      "homepage": "git@github.com:gajus/roarr.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/roarr/LICENSE"
+    },
+    {
+      "name": "safe-buffer",
+      "version": "5.1.2",
+      "license": "MIT",
+      "homepage": "git://github.com/feross/safe-buffer.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/safe-buffer/LICENSE"
+    },
+    {
+      "name": "sanitize-filename",
+      "version": "1.6.5",
+      "license": "WTFPL OR ISC",
+      "homepage": "git@github.com:parshap/node-sanitize-filename.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/sanitize-filename/LICENSE.md"
+    },
+    {
+      "name": "sax",
+      "version": "1.6.1",
+      "license": "BlueOak-1.0.0",
+      "homepage": "git+ssh://git@github.com/isaacs/sax-js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/sax/LICENSE.md"
+    },
+    {
+      "name": "semver",
+      "version": "6.3.2",
+      "license": "ISC",
+      "homepage": "git+https://github.com/npm/node-semver.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/app-builder-lib/node_modules/@electron/get/node_modules/semver/LICENSE"
+    },
+    {
+      "name": "semver",
+      "version": "7.7.4",
+      "license": "ISC",
+      "homepage": "git+https://github.com/npm/node-semver.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/app-builder-lib/node_modules/semver/LICENSE"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "license": "ISC",
+      "homepage": "git+https://github.com/npm/node-semver.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/semver/LICENSE"
+    },
+    {
+      "name": "semver",
+      "version": "5.7.3",
+      "license": "ISC",
+      "homepage": "git+https://github.com/npm/node-semver.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/tiny-async-pool/node_modules/semver/LICENSE"
+    },
+    {
+      "name": "semver-compare",
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "git://github.com/substack/semver-compare.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/semver-compare/LICENSE"
+    },
+    {
+      "name": "serialize-error",
+      "version": "8.1.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/serialize-error",
+      "licenseFile": null
+    },
+    {
+      "name": "serialize-error",
+      "version": "7.0.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/serialize-error",
+      "licenseFile": null
+    },
+    {
+      "name": "setimmediate",
+      "version": "1.0.5",
+      "license": "MIT",
+      "homepage": "YuzuJS/setImmediate",
+      "licenseFile": null
+    },
+    {
+      "name": "sharp",
+      "version": "0.32.6",
+      "license": "Apache-2.0",
+      "homepage": "git://github.com/lovell/sharp",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/sharp/LICENSE"
+    },
+    {
+      "name": "shebang-command",
+      "version": "2.0.0",
+      "license": "MIT",
+      "homepage": "kevva/shebang-command",
+      "licenseFile": null
+    },
+    {
+      "name": "shebang-regex",
+      "version": "3.0.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/shebang-regex",
+      "licenseFile": null
+    },
+    {
+      "name": "signal-exit",
+      "version": "4.1.0",
+      "license": "ISC",
+      "homepage": "https://github.com/tapjs/signal-exit.git",
+      "licenseFile": null
+    },
+    {
+      "name": "signal-exit",
+      "version": "3.0.7",
+      "license": "ISC",
+      "homepage": "https://github.com/tapjs/signal-exit.git",
+      "licenseFile": null
+    },
+    {
+      "name": "simple-concat",
+      "version": "1.0.1",
+      "license": "MIT",
+      "homepage": "git://github.com/feross/simple-concat.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/simple-concat/LICENSE"
+    },
+    {
+      "name": "simple-get",
+      "version": "4.0.1",
+      "license": "MIT",
+      "homepage": "git://github.com/feross/simple-get.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/simple-get/LICENSE"
+    },
+    {
+      "name": "simple-git",
+      "version": "4.1.0",
+      "license": "MIT",
+      "homepage": "https://github.com/steveukx/git-js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/simple-git/LICENSE"
+    },
+    {
+      "name": "simple-swizzle",
+      "version": "0.2.4",
+      "license": "MIT",
+      "homepage": "qix-/node-simple-swizzle",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/simple-swizzle/LICENSE"
+    },
+    {
+      "name": "simple-update-notifier",
+      "version": "2.0.0",
+      "license": "MIT",
+      "homepage": "https://github.com/alexbrazier/simple-update-notifier.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/simple-update-notifier/LICENSE"
+    },
+    {
+      "name": "sleep-promise",
+      "version": "9.1.0",
+      "license": "MIT",
+      "homepage": "https://github.com/brummelte/sleep-promise",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/sleep-promise/LICENSE.md"
+    },
+    {
+      "name": "slice-ansi",
+      "version": "7.1.2",
+      "license": "MIT",
+      "homepage": "chalk/slice-ansi",
+      "licenseFile": null
+    },
+    {
+      "name": "slice-ansi",
+      "version": "8.0.0",
+      "license": "MIT",
+      "homepage": "chalk/slice-ansi",
+      "licenseFile": null
+    },
+    {
+      "name": "source-map",
+      "version": "0.6.1",
+      "license": "BSD-3-Clause",
+      "homepage": "http://github.com/mozilla/source-map.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/source-map/LICENSE"
+    },
+    {
+      "name": "source-map-support",
+      "version": "0.5.21",
+      "license": "MIT",
+      "homepage": "https://github.com/evanw/node-source-map-support",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/source-map-support/LICENSE.md"
+    },
+    {
+      "name": "sprintf-js",
+      "version": "1.0.3",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/alexei/sprintf.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/mammoth/node_modules/sprintf-js/LICENSE"
+    },
+    {
+      "name": "sprintf-js",
+      "version": "1.1.3",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/alexei/sprintf.js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/sprintf-js/LICENSE"
+    },
+    {
+      "name": "stat-mode",
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "git://github.com/TooTallNate/stat-mode.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/stat-mode/LICENSE"
+    },
+    {
+      "name": "stdin-discarder",
+      "version": "0.3.2",
+      "license": "MIT",
+      "homepage": "sindresorhus/stdin-discarder",
+      "licenseFile": null
+    },
+    {
+      "name": "stdout-update",
+      "version": "4.0.1",
+      "license": "MIT",
+      "homepage": "https://github.com/keindev/stdout-update.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/stdout-update/LICENSE"
+    },
+    {
+      "name": "steno",
+      "version": "4.0.2",
+      "license": "MIT",
+      "homepage": "git+https://github.com/typicode/steno.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/steno/LICENSE"
+    },
+    {
+      "name": "streamx",
+      "version": "2.28.1",
+      "license": "MIT",
+      "homepage": "https://github.com/mafintosh/streamx.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/streamx/LICENSE"
+    },
+    {
+      "name": "string_decoder",
+      "version": "1.1.1",
+      "license": "MIT",
+      "homepage": "git://github.com/nodejs/string_decoder.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/string_decoder/LICENSE"
+    },
+    {
+      "name": "string-width",
+      "version": "8.3.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/string-width",
+      "licenseFile": null
+    },
+    {
+      "name": "string-width",
+      "version": "7.2.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/string-width",
+      "licenseFile": null
+    },
+    {
+      "name": "string-width",
+      "version": "4.2.3",
+      "license": "MIT",
+      "homepage": "sindresorhus/string-width",
+      "licenseFile": null
+    },
+    {
+      "name": "strip-ansi",
+      "version": "7.2.0",
+      "license": "MIT",
+      "homepage": "chalk/strip-ansi",
+      "licenseFile": null
+    },
+    {
+      "name": "strip-ansi",
+      "version": "6.0.1",
+      "license": "MIT",
+      "homepage": "chalk/strip-ansi",
+      "licenseFile": null
+    },
+    {
+      "name": "strip-json-comments",
+      "version": "2.0.1",
+      "license": "MIT",
+      "homepage": "sindresorhus/strip-json-comments",
+      "licenseFile": null
+    },
+    {
+      "name": "sumchecker",
+      "version": "3.0.1",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/malept/sumchecker.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/sumchecker/LICENSE"
+    },
+    {
+      "name": "supports-color",
+      "version": "7.2.0",
+      "license": "MIT",
+      "homepage": "chalk/supports-color",
+      "licenseFile": null
+    },
+    {
+      "name": "tar",
+      "version": "7.5.24",
+      "license": "BlueOak-1.0.0",
+      "homepage": "https://github.com/isaacs/node-tar.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/tar/LICENSE.md"
+    },
+    {
+      "name": "tar-fs",
+      "version": "2.1.6",
+      "license": "MIT",
+      "homepage": "https://github.com/mafintosh/tar-fs.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/prebuild-install/node_modules/tar-fs/LICENSE"
+    },
+    {
+      "name": "tar-fs",
+      "version": "3.1.4",
+      "license": "MIT",
+      "homepage": "https://github.com/mafintosh/tar-fs.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/tar-fs/LICENSE"
+    },
+    {
+      "name": "tar-stream",
+      "version": "2.2.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/mafintosh/tar-stream.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/prebuild-install/node_modules/tar-stream/LICENSE"
+    },
+    {
+      "name": "tar-stream",
+      "version": "3.3.0",
+      "license": "MIT",
+      "homepage": "git+https://github.com/mafintosh/tar-stream.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/tar-stream/LICENSE"
+    },
+    {
+      "name": "teex",
+      "version": "1.0.1",
+      "license": "MIT",
+      "homepage": "https://github.com/mafintosh/teex.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/teex/LICENSE"
+    },
+    {
+      "name": "temp",
+      "version": "0.9.4",
+      "license": "MIT",
+      "homepage": "git://github.com/bruce/node-temp.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/temp/LICENSE"
+    },
+    {
+      "name": "temp-file",
+      "version": "3.4.0",
+      "license": "MIT",
+      "homepage": "develar/temp-file",
+      "licenseFile": null
+    },
+    {
+      "name": "text-decoder",
+      "version": "1.2.7",
+      "license": "Apache-2.0",
+      "homepage": "git+https://github.com/holepunchto/text-decoder.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/text-decoder/LICENSE"
+    },
+    {
+      "name": "tiny-async-pool",
+      "version": "1.3.0",
+      "license": "MIT",
+      "homepage": "git@github.com:rxaviers/async-pool.git",
+      "licenseFile": null
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "license": "MIT",
+      "homepage": "git+https://github.com/SuperchupuDev/tinyglobby.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/tinyglobby/LICENSE"
+    },
+    {
+      "name": "tmp",
+      "version": "0.2.7",
+      "license": "MIT",
+      "homepage": "https://github.com/raszi/node-tmp.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/tmp/LICENSE"
+    },
+    {
+      "name": "tmp-promise",
+      "version": "3.0.3",
+      "license": "MIT",
+      "homepage": "git://github.com/benjamingr/tmp-promise.git",
+      "licenseFile": null
+    },
+    {
+      "name": "truncate-utf8-bytes",
+      "version": "1.0.2",
+      "license": "WTFPL",
+      "homepage": "git+https://github.com/parshap/truncate-utf8-bytes.git",
+      "licenseFile": null
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "license": "0BSD",
+      "homepage": "https://github.com/Microsoft/tslib.git",
+      "licenseFile": null
+    },
+    {
+      "name": "tunnel-agent",
+      "version": "0.6.0",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/mikeal/tunnel-agent",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/tunnel-agent/LICENSE"
+    },
+    {
+      "name": "type-fest",
+      "version": "0.20.2",
+      "license": "(MIT OR CC0-1.0)",
+      "homepage": "sindresorhus/type-fest",
+      "licenseFile": null
+    },
+    {
+      "name": "type-fest",
+      "version": "0.13.1",
+      "license": "(MIT OR CC0-1.0)",
+      "homepage": "sindresorhus/type-fest",
+      "licenseFile": null
+    },
+    {
+      "name": "underscore",
+      "version": "1.13.8",
+      "license": "MIT",
+      "homepage": "git://github.com/jashkenas/underscore.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/underscore/LICENSE"
+    },
+    {
+      "name": "undici",
+      "version": "6.29.1",
+      "license": "MIT",
+      "homepage": "git+https://github.com/nodejs/undici.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/node-gyp/node_modules/undici/LICENSE"
+    },
+    {
+      "name": "undici",
+      "version": "7.30.2",
+      "license": "MIT",
+      "homepage": "git+https://github.com/nodejs/undici.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/undici/LICENSE"
+    },
+    {
+      "name": "undici-types",
+      "version": "7.24.6",
+      "license": "MIT",
+      "homepage": "git+https://github.com/nodejs/undici.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/undici-types/LICENSE"
+    },
+    {
+      "name": "universalify",
+      "version": "0.1.2",
+      "license": "MIT",
+      "homepage": "git+https://github.com/RyanZim/universalify.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/app-builder-lib/node_modules/universalify/LICENSE"
+    },
+    {
+      "name": "universalify",
+      "version": "2.0.1",
+      "license": "MIT",
+      "homepage": "git+https://github.com/RyanZim/universalify.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/universalify/LICENSE"
+    },
+    {
+      "name": "unzipper",
+      "version": "0.12.5",
+      "license": "MIT",
+      "homepage": "https://github.com/ZJONSSON/node-unzipper.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/unzipper/LICENSE"
+    },
+    {
+      "name": "url-join",
+      "version": "4.0.1",
+      "license": "MIT",
+      "homepage": "git://github.com/jfromaniello/url-join.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/url-join/LICENSE"
+    },
+    {
+      "name": "utf8-byte-length",
+      "version": "1.0.5",
+      "license": "(WTFPL OR MIT)",
+      "homepage": "git+https://github.com/parshap/utf8-byte-length.git",
+      "licenseFile": null
+    },
+    {
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "license": "MIT",
+      "homepage": "git://github.com/TooTallNate/util-deprecate.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/util-deprecate/LICENSE"
+    },
+    {
+      "name": "validate-npm-package-name",
+      "version": "7.0.2",
+      "license": "ISC",
+      "homepage": "git+https://github.com/npm/validate-npm-package-name.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/validate-npm-package-name/LICENSE"
+    },
+    {
+      "name": "webcrypto-core",
+      "version": "1.9.2",
+      "license": "MIT",
+      "homepage": "https://github.com/PeculiarVentures/webcrypto-core",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/webcrypto-core/LICENSE"
+    },
+    {
+      "name": "which",
+      "version": "6.0.1",
+      "license": "ISC",
+      "homepage": "git+https://github.com/npm/node-which.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/cmake-js/node_modules/which/LICENSE"
+    },
+    {
+      "name": "which",
+      "version": "2.0.2",
+      "license": "ISC",
+      "homepage": "git://github.com/isaacs/node-which.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/cross-spawn/node_modules/which/LICENSE"
+    },
+    {
+      "name": "which",
+      "version": "5.0.0",
+      "license": "ISC",
+      "homepage": "git+https://github.com/npm/node-which.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/which/LICENSE"
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "7.0.0",
+      "license": "MIT",
+      "homepage": "chalk/wrap-ansi",
+      "licenseFile": null
+    },
+    {
+      "name": "wrappy",
+      "version": "1.0.2",
+      "license": "ISC",
+      "homepage": "https://github.com/npm/wrappy",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/wrappy/LICENSE"
+    },
+    {
+      "name": "xmlbuilder",
+      "version": "10.1.1",
+      "license": "MIT",
+      "homepage": "git://github.com/oozcitak/xmlbuilder-js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/mammoth/node_modules/xmlbuilder/LICENSE"
+    },
+    {
+      "name": "xmlbuilder",
+      "version": "15.1.1",
+      "license": "MIT",
+      "homepage": "git://github.com/oozcitak/xmlbuilder-js.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/xmlbuilder/LICENSE"
+    },
+    {
+      "name": "y18n",
+      "version": "5.0.8",
+      "license": "ISC",
+      "homepage": "yargs/y18n",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/y18n/LICENSE"
+    },
+    {
+      "name": "yallist",
+      "version": "5.0.0",
+      "license": "BlueOak-1.0.0",
+      "homepage": "git+https://github.com/isaacs/yallist.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/tar/node_modules/yallist/LICENSE.md"
+    },
+    {
+      "name": "yallist",
+      "version": "4.0.0",
+      "license": "ISC",
+      "homepage": "git+https://github.com/isaacs/yallist.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/yallist/LICENSE"
+    },
+    {
+      "name": "yargs",
+      "version": "17.7.3",
+      "license": "MIT",
+      "homepage": "https://github.com/yargs/yargs.git",
+      "licenseFile": "/home/user/book-ai/desktop/node_modules/yargs/LICENSE"
+    },
+    {
+      "name": "yargs-parser",
+      "version": "21.1.1",
+      "license": "ISC",
+      "homepage": "https://github.com/yargs/yargs-parser.git",
+      "licenseFile": null
+    },
+    {
+      "name": "yocto-queue",
+      "version": "0.1.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/yocto-queue",
+      "licenseFile": null
+    },
+    {
+      "name": "yoctocolors",
+      "version": "2.2.0",
+      "license": "MIT",
+      "homepage": "sindresorhus/yoctocolors",
+      "licenseFile": null
+    }
+  ],
+  "modelLicenses": [
+    {
+      "modelId": "midad-models@1",
+      "license": "ملكية مشروع مِداد (أُنشئت محلياً من مراجع الأدوات)",
+      "source": "models/manifest.json"
+    },
+    {
+      "modelId": "Xenova/multilingual-e5-small",
+      "license": "MIT",
+      "source": "Xenova/multilingual-e5-small"
+    }
+  ],
+  "unlicensed": []
+}

@@ -23,7 +23,8 @@ const PLAN_KINDS = Object.freeze({
   OUT_OF_SCOPE: 'out_of_scope',
   SAFETY_REFUSAL: 'safety_refusal',
   INSUFFICIENT: 'insufficient_evidence',
-  SOURCE_QUOTE: 'source_quote'
+  SOURCE_QUOTE: 'source_quote',
+  DEEP_ANALYSIS: 'deep_analysis'
 });
 
 /** هل النية تحتاج دليلاً معرفياً؟ */
@@ -188,7 +189,9 @@ function plan(understanding, pack) {
       break;
     }
     case 'source_question': {
-      const primary = documents[0];
+      // سؤال «ماذا يذكر المرجع…» يجب أن يُقتبس من وثيقة مرجعية (مكتبة الباحث)
+      // لا من سجل أداة/مفهوم — وإلا فالوثيقة الأولى كما هي.
+      const primary = documents.find((doc) => doc.type === 'reference') || documents[0];
       blocks.push({type: PLAN_KINDS.SOURCE_QUOTE, doc: primary, facts: factsOf(primary.id), evidenceRef: cite(primary)});
       break;
     }
