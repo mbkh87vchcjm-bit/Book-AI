@@ -106,6 +106,10 @@ test('follow-up questions resolve pronouns through conversation context', () => 
   const state = QueryUnderstanding.understand('وماذا عن مدخلاتها؟', history);
   assert.equal(state.isFollowUp, true);
   assert.ok(state.entities.tools.some((tool) => tool.id === 'semgrep'));
+
+  const limits = QueryUnderstanding.understand('ما أبرز حدود استخدامها؟', history);
+  assert.equal(limits.isFollowUp, true);
+  assert.ok(limits.entities.tools.some((tool) => tool.id === 'semgrep'));
 });
 
 test('hybrid retrieval finds the right records and passes the coverage gate', () => {

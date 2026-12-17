@@ -1,6 +1,6 @@
 'use strict';
 
-const {app, BrowserWindow, dialog, ipcMain, session} = require('electron');
+const {app, BrowserWindow, dialog, ipcMain, session, shell} = require('electron');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const Policy = require('./cyber/core/cyber-policy.js');
@@ -12,6 +12,9 @@ const AssistantContext = require('./cyber/core/assistant-context.cjs');
 const NativeEngine = require('./cyber/core/native-engine/assistant-engine.cjs');
 const ConversationMemory = require('./cyber/core/conversation-memory.cjs');
 const IpcTrust = require('./cyber/core/ipc-trust.cjs');
+const {SessionManager} = require('./cyber/core/universal-chat/session-manager.cjs');
+const {SourceManager} = require('./cyber/core/universal-chat/source-manager.cjs');
+const {UniversalChatEngine} = require('./cyber/core/universal-chat/universal-chat-engine.cjs');
 const assistantEngine = NativeEngine.createAssistantEngine();
 
 let mainWindow = null;
@@ -21,6 +24,10 @@ let scanRevision = 0;
 let lastAssistantRequestAt = 0;
 let assistantConversation = [];
 let assistantConversationRevision = 0;
+let universalSessions = null;
+let universalSources = null;
+let universalEngine = null;
+const chatRequestTimes = new Map();
 
 function isTrustedRenderer(event) {
   return IpcTrust.isTrustedRenderer(event, mainWindow && mainWindow.webContents);
@@ -31,6 +38,16 @@ function handleTrustedIpc(channel, handler) {
 
 function buildAssistantContext(question) {
   return AssistantContext.buildAssistantContext(question, {toolLimit: 5, conceptLimit: 6});
+}
+
+function validChatSessionId(value) {
+  return typeof value === 'string' && /^[0-9a-f-]{36}$/i.test(value);
+}
+
+function requireUniversalChat() {
+  if (!universalSessions || !universalSources || !universalEngine) {
+    throw new Error('UNIVERSAL_CHAT_NOT_INITIALIZED');
+  }
 }
 
 function policyFilePath() {
@@ -88,6 +105,190 @@ function createWindow() {
   mainWindow.on('closed', () => { mainWindow = null; assistantConversation = []; assistantConversationRevision += 1; });
 }
 
+
+handleTrustedIpc('universal-chat:list-sessions', async (_event, input) => {
+  requireUniversalChat();
+  const query = String(input && input.query || '').trim().slice(0, 200);
+  return {ok: true, sessions: universalSessions.search(query)};
+});
+
+handleTrustedIpc('universal-chat:get-session', async (_event, input) => {
+  requireUniversalChat();
+  const sessionId = input && input.sessionId;
+  if (!validChatSessionId(sessionId)) return {ok: false, error: 'invalid-session-id'};
+  const chatSession = universalSessions.get(sessionId);
+  if (!chatSession) return {ok: false, error: 'session-not-found'};
+  return {
+    ok: true,
+    session: chatSession,
+    attachments: universalSources.listSessionAttachments(sessionId)
+  };
+});
+
+handleTrustedIpc('universal-chat:create-session', async (_event, input) => {
+  requireUniversalChat();
+  return universalSessions.create(input && input.title);
+});
+
+handleTrustedIpc('universal-chat:rename-session', async (_event, input) => {
+  requireUniversalChat();
+  if (!validChatSessionId(input && input.sessionId)) return {ok: false, error: 'invalid-session-id'};
+  return universalSessions.rename(input.sessionId, input && input.title);
+});
+
+handleTrustedIpc('universal-chat:delete-session', async (_event, input) => {
+  requireUniversalChat();
+  const sessionId = input && input.sessionId;
+  if (!validChatSessionId(sessionId)) return {ok: false, error: 'invalid-session-id'};
+  const existing = universalSessions.get(sessionId);
+  if (!existing) return {ok: false, error: 'session-not-found'};
+  await universalSources.removeSessionAttachments(sessionId);
+  universalEngine.invalidateSession(sessionId);
+  chatRequestTimes.delete(sessionId);
+  return universalSessions.remove(sessionId);
+});
+
+handleTrustedIpc('universal-chat:migrate-legacy-sessions', async (_event, input) => {
+  requireUniversalChat();
+  const records = input && input.sessions;
+  if (!Array.isArray(records) || Buffer.byteLength(JSON.stringify(records), 'utf8') > 2 * 1024 * 1024) {
+    return {ok: false, error: 'invalid-legacy-data'};
+  }
+  return universalSessions.migrateLegacy(records);
+});
+
+handleTrustedIpc('universal-chat:send-message', async (_event, input) => {
+  requireUniversalChat();
+  const sessionId = input && input.sessionId;
+  const question = String(input && input.question || '').trim();
+  if (!validChatSessionId(sessionId)) return {ok: false, error: 'invalid-session-id'};
+  if (!question || question.length > 4000) return {ok: false, error: 'question-invalid'};
+  const now = Date.now();
+  const previous = chatRequestTimes.get(sessionId) || 0;
+  if (now - previous < 900) return {ok: false, error: 'request-rate-limited'};
+  chatRequestTimes.set(sessionId, now);
+  const result = await universalEngine.ask(sessionId, question);
+  if (!result.ok) return result;
+  return {
+    ok: true,
+    session: result.session,
+    userMessage: result.userMessage,
+    assistantMessage: result.assistantMessage
+  };
+});
+
+handleTrustedIpc('universal-chat:rate-message', async (_event, input) => {
+  requireUniversalChat();
+  if (!validChatSessionId(input && input.sessionId) ||
+      typeof (input && input.messageId) !== 'string') {
+    return {ok: false, error: 'invalid-message-reference'};
+  }
+  return universalSessions.rateMessage(input.sessionId, input.messageId, input.rating);
+});
+
+handleTrustedIpc('universal-chat:choose-attachments', async (_event, input) => {
+  requireUniversalChat();
+  const sessionId = input && input.sessionId;
+  if (!validChatSessionId(sessionId) || !universalSessions.get(sessionId)) {
+    return {ok: false, error: 'session-not-found'};
+  }
+  const selection = await dialog.showOpenDialog(mainWindow, {
+    title: 'اختر ملفات لإرفاقها بهذه الجلسة',
+    properties: ['openFile', 'multiSelections'],
+    filters: [{
+      name: 'مستندات وملفات نصية مدعومة',
+      extensions: ['pdf', 'txt', 'md', 'html', 'htm', 'json', 'csv', 'docx',
+        'js', 'jsx', 'ts', 'tsx', 'c', 'cc', 'cpp', 'h', 'hpp', 'java',
+        'py', 'php', 'cs', 'go', 'rs', 'sql', 'sh', 'ps1', 'xml', 'yml',
+        'yaml', 'toml', 'ini']
+    }]
+  });
+  if (selection.canceled) return {canceled: true};
+  const result = await universalSources.addAttachments(sessionId, selection.filePaths);
+  if (!result.ok) return result;
+  const ids = result.attachments.map((item) => item.id);
+  await universalSessions.addAttachmentIds(sessionId, ids);
+  universalEngine.invalidateSession(sessionId);
+  return {
+    ok: true,
+    attachments: universalSources.listSessionAttachments(sessionId),
+    failures: result.failures
+  };
+});
+
+handleTrustedIpc('universal-chat:remove-attachment', async (_event, input) => {
+  requireUniversalChat();
+  const sessionId = input && input.sessionId;
+  const attachmentId = input && input.attachmentId;
+  if (!validChatSessionId(sessionId) || !universalSessions.get(sessionId)) {
+    return {ok: false, error: 'session-not-found'};
+  }
+  const result = await universalSources.removeAttachment(sessionId, attachmentId);
+  if (!result.ok) return result;
+  await universalSessions.removeAttachmentId(sessionId, attachmentId);
+  universalEngine.invalidateSession(sessionId);
+  return {ok: true, attachments: universalSources.listSessionAttachments(sessionId)};
+});
+
+handleTrustedIpc('universal-chat:list-sources', async () => {
+  requireUniversalChat();
+  return {ok: true, sources: universalSources.listSources()};
+});
+
+handleTrustedIpc('universal-chat:add-source-folder', async () => {
+  requireUniversalChat();
+  const selection = await dialog.showOpenDialog(mainWindow, {
+    title: 'اختر مجلداً لإضافته إلى مصادر مِداد العامة',
+    properties: ['openDirectory']
+  });
+  if (selection.canceled || !selection.filePaths.length) return {canceled: true};
+  const result = await universalSources.addDirectory(selection.filePaths[0]);
+  universalEngine.invalidateSources();
+  return {...result, sources: universalSources.listSources()};
+});
+
+handleTrustedIpc('universal-chat:refresh-source', async (_event, input) => {
+  requireUniversalChat();
+  if (!input || typeof input.sourceId !== 'string') return {ok: false, error: 'invalid-source-id'};
+  const result = await universalSources.reindexSource(input.sourceId);
+  universalEngine.invalidateSources();
+  return {...result, sources: universalSources.listSources()};
+});
+
+handleTrustedIpc('universal-chat:refresh-sources', async () => {
+  requireUniversalChat();
+  const results = [];
+  for (const source of universalSources.listSources()) {
+    results.push(await universalSources.reindexSource(source.id));
+  }
+  universalEngine.invalidateSources();
+  return {ok: true, results, sources: universalSources.listSources()};
+});
+
+handleTrustedIpc('universal-chat:remove-source', async (_event, input) => {
+  requireUniversalChat();
+  if (!input || typeof input.sourceId !== 'string') return {ok: false, error: 'invalid-source-id'};
+  const result = await universalSources.removeSource(input.sourceId);
+  universalEngine.invalidateSources();
+  return {...result, sources: universalSources.listSources()};
+});
+
+handleTrustedIpc('universal-chat:open-source', async (_event, input) => {
+  requireUniversalChat();
+  if (input && input.attachmentId && validChatSessionId(input.sessionId)) {
+    const resolved = await universalSources.resolveAttachmentFile(input.sessionId, input.attachmentId);
+    if (!resolved.ok) return resolved;
+    const error = await shell.openPath(resolved.path);
+    return error ? {ok: false, error: 'open-source-failed'} : {ok: true};
+  }
+  if (input && typeof input.sourceId === 'string') {
+    const resolved = await universalSources.resolveSourceFile(input.sourceId, input.relativePath);
+    if (!resolved.ok) return resolved;
+    const error = await shell.openPath(resolved.path);
+    return error ? {ok: false, error: 'open-source-failed'} : {ok: true};
+  }
+  return {ok: false, error: 'invalid-source-reference'};
+});
 
 handleTrustedIpc('cyber:list-tool-categories', async (event) => {
   if (!isTrustedRenderer(event)) return {ok: false, error: 'untrusted-renderer'};
@@ -298,7 +499,21 @@ handleTrustedIpc('cyber:export-sbom', async () => {
   }
 });
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
+  try {
+    const userDataPath = app.getPath('userData');
+    universalSessions = await new SessionManager(userDataPath).initialize();
+    universalSources = await new SourceManager(userDataPath).initialize();
+    universalEngine = new UniversalChatEngine({
+      sessions: universalSessions,
+      sources: universalSources
+    });
+  } catch (error) {
+    console.error('Universal Chat initialization failed:', error);
+    dialog.showErrorBox('تعذر تشغيل المحادثة', 'تعذر تحميل بيانات الجلسات والمصادر المحلية.');
+    app.quit();
+    return;
+  }
   session.defaultSession.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false));
   // Deny Chromium network requests entirely. The assistant runs on the built-in local engine only.
   session.defaultSession.webRequest.onBeforeRequest(

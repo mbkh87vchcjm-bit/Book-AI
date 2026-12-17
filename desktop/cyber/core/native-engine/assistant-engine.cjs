@@ -14,6 +14,7 @@
 const path = require('node:path');
 const fs = require('node:fs');
 const Normalizer = require('./text-normalizer.cjs');
+const Tokenizer = require('./tokenizer.cjs');
 const QueryUnderstanding = require('./query-understanding.cjs');
 const SemanticSearch = require('./semantic-search.cjs');
 const FactExtractor = require('./fact-extractor.cjs');
@@ -108,6 +109,15 @@ function createAssistantEngine(options) {
 
     // 1) فهم السؤال (اللغة، النية، الكيانات، المتابعة)
     const understanding = QueryUnderstanding.understand(question, history, {modelsDir});
+    const retrievalQuery = String(input && input.retrievalQuery || question).trim().slice(0, 12000);
+    const retrievalUnderstanding = retrievalQuery === question ? understanding : {
+      ...understanding,
+      text: retrievalQuery,
+      normalized: Normalizer.normalize(retrievalQuery),
+      tokens: Tokenizer.tokenize(retrievalQuery),
+      focus: Tokenizer.significantTokens(retrievalQuery)
+    };
+    if (input && input.sourceQuestion === true) understanding.intent = 'source_question';
 
     // 2) الاسترجاع الهجين (BM25 + TF-IDF + توسعة دلالية) مع إشارات سجل الأدوات المُعدّ يدوياً
     const hintToolIds = {};
@@ -124,7 +134,7 @@ function createAssistantEngine(options) {
         queryEmbedding = (await embeddings.embedder.embed([question], {isQuery: true}))[0];
       } catch (_) { /* التدهور الرشيق: ذراعا BM25 والدلالة يكفيان */ }
     }
-    const retrieval = SemanticSearch.search(understanding, index, {
+    const retrieval = SemanticSearch.search(retrievalUnderstanding, index, {
       limit: 6,
       modelsDir,
       semanticModel,
@@ -230,7 +240,10 @@ function createAssistantEngine(options) {
               documentId: doc.metadata.documentId, docName: doc.metadata.docName,
               page: doc.metadata.page, sectionTitle: doc.metadata.sectionTitle,
               position: doc.metadata.position, chunkId: doc.metadata.chunkId,
-              category: doc.metadata.category, format: doc.metadata.format
+              category: doc.metadata.category, format: doc.metadata.format,
+              source: doc.metadata.source, sourceId: doc.metadata.sourceId,
+              relativePath: doc.metadata.relativePath,
+              attachmentId: doc.metadata.attachmentId
             } : undefined
           }))
         },

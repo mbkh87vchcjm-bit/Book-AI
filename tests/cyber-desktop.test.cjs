@@ -129,8 +129,8 @@ test('Electron entry scripts parse without syntax errors', () => {
 });
 
 test('all Electron IPC registrations use the shared trusted-renderer gate', () => {
-  const registrations = main.split("handleTrustedIpc('cyber:").length - 1;
-  assert.equal(registrations, 11);
+  const registrations = (main.match(/handleTrustedIpc\('/g) || []).length;
+  assert.equal(registrations, 27);
   assert.equal(main.includes("ipcMain.handle('cyber:"), false);
   assert.equal(main.includes("ipcMain.handle(channel, IpcTrust.createTrustedHandler"), true);
 });

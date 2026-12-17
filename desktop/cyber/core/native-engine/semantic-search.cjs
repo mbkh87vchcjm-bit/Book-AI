@@ -185,6 +185,9 @@ function buildIndex(options) {
           documentId: String(doc.documentId || doc.id || ''),
           page: doc.page || null, chunkId: doc.chunkId || null,
           source: doc.source || null,
+          sourceId: doc.sourceId || null,
+          relativePath: doc.relativePath || null,
+          attachmentId: doc.attachmentId || null,
           docName: doc.docName || null, docVersion: doc.docVersion || null,
           category: doc.category || null, format: doc.format || null,
           sectionTitle: doc.sectionTitle || null, position: doc.position || null

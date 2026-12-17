@@ -45,7 +45,8 @@ function understand(question, history, options) {
 
   // ضمائر المتابعة: إن كان السؤال ضميراً قصيراً فاستبدل الكيانات بحمل السياق
   let entities = EntityResolver.resolve(text);
-  const shortFollowUp = text.length <= 30 && (/(?:ها|ه|هما|هم|ذلك|هذا|الثاني|الثانيه|them|it)\b/i.test(text) || text.length <= 12);
+  const hasContextPronoun = /(?:هما|ها|هم|ه|ذلك|هذا|الثاني|الثانيه|them|it)(?:$|[^\p{L}\p{N}])/iu.test(text);
+  const shortFollowUp = text.length <= 30 && (hasContextPronoun || text.length <= 12);
   if ((entities.tools.length === 0 && entities.concepts.length === 0) && (shortFollowUp || (carried.tools.length + carried.concepts.length > 0 && text.length <= 24))) {
     entities = {
       tools: carried.tools.map((tool) => ({...tool, method: 'conversation-context', score: 60})),
@@ -54,7 +55,7 @@ function understand(question, history, options) {
     };
   }
 
-  const followUpLike = isFollowUpLike(text, entities);
+  const followUpLike = isFollowUpLike(text);
   const isFollowUp = !!(history && history.length && followUpLike);
   const classification = IntentClassifier.classify({
     text, entities, isFollowUp, followUpLike, features: buildFeatures(text)
@@ -76,7 +77,7 @@ function understand(question, history, options) {
   };
 }
 
-function isFollowUpLike(text, entities) {
+function isFollowUpLike(text) {
   const query = Normalizer.normalize(text);
   if (!query) return false;
   const patterns = [
@@ -88,8 +89,7 @@ function isFollowUpLike(text, entities) {
     /\b(?:what about it|what about them|why is that|how so|continue|go on|elaborate|explain more|give another example|what does that mean)\b/,
     /^(?:why|how|and then|more|another example|what about it)[?.! ]*$/
   ];
-  const hasPronoun = entities.tools.length === 0 && entities.concepts.length === 0 &&
-    /(?:ها|ه|هما|ذلك|them|it)\b/i.test(text);
+  const hasPronoun = /(?:هما|ها|هم|ه|ذلك|them|it)(?:$|[^\p{L}\p{N}])/iu.test(text);
   return patterns.some((pattern) => pattern.test(query)) ||
     englishPatterns.some((pattern) => pattern.test(query)) || hasPronoun;
 }

@@ -42,8 +42,9 @@ function isFollowUp(question) {
     /\b(?:what about it|what about them|why is that|how so|continue|go on|elaborate|explain more|give another example|what does that mean)\b/,
     /^(?:why|how|and then|more|another example|what about it)[?.! ]*$/
   ];
+  const hasArabicPronoun = /(?:هما|ها|هم|ه)(?:$|[^\p{L}\p{N}])/u.test(query);
   return arabicPatterns.some((pattern) => pattern.test(query)) ||
-    englishPatterns.some((pattern) => pattern.test(query));
+    englishPatterns.some((pattern) => pattern.test(query)) || hasArabicPronoun;
 }
 
 function buildRetrievalInput(question, history) {

@@ -6,7 +6,10 @@ const Memory = require('../desktop/cyber/core/conversation-memory.cjs');
 const Registry = require('../desktop/cyber/core/tool-registry.cjs');
 
 test('follow-up detection handles natural Arabic and English wording', () => {
-  for (const question of ['اشرحها أكثر', 'ما الفرق بينهما؟', 'ماذا عن عيوبها؟', 'كيف ذلك؟', 'Explain more', 'What about it?']) {
+  for (const question of [
+    'اشرحها أكثر', 'ما الفرق بينهما؟', 'ماذا عن عيوبها؟', 'كيف ذلك؟',
+    'ما أبرز حدود استخدامها؟', 'Explain more', 'What about it?'
+  ]) {
     assert.equal(Memory.isFollowUp(question), true, question);
   }
 });

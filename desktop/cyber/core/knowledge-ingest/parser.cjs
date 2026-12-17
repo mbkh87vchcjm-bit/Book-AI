@@ -11,6 +11,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const SUPPORTED = ['.txt', '.md', '.html', '.htm', '.json', '.csv', '.pdf', '.docx'];
+const PLAIN_TEXT_FORMATS = [
+  '.js', '.jsx', '.ts', '.tsx', '.c', '.cc', '.cpp', '.h', '.hpp',
+  '.java', '.py', '.php', '.cs', '.go', '.rs', '.sql', '.sh', '.ps1',
+  '.xml', '.yml', '.yaml', '.toml', '.ini'
+];
 
 function detectFormat(filePath) {
   return path.extname(filePath).toLowerCase();
@@ -174,7 +179,7 @@ async function parseDocx(buffer) {
 async function parseFile(filePath, options) {
   const settings = options || {};
   const format = settings.format || detectFormat(filePath);
-  if (!SUPPORTED.includes(format)) {
+  if (!SUPPORTED.includes(format) && !PLAIN_TEXT_FORMATS.includes(format)) {
     const error = new Error('صيغة غير مدعومة: ' + format);
     error.code = 'UNSUPPORTED_FORMAT';
     throw error;
@@ -187,14 +192,21 @@ async function parseFile(filePath, options) {
     const result = await parseDocx(fs.readFileSync(filePath));
     return {format, pages: result.pages, needsOcr: result.needsOcr};
   }
-  const raw = fs.readFileSync(filePath, 'utf8');
+  const raw = (settings.buffer || fs.readFileSync(filePath)).toString('utf8');
   if (format === '.html' || format === '.htm') return {format, pages: parseHtml(raw), needsOcr: false};
   if (format === '.json') return {format, pages: parseJson(raw), needsOcr: false};
   if (format === '.csv') return {format, pages: parseCsv(raw), needsOcr: false};
   if (format === '.md') return {format, pages: splitByHeadings(raw, /^#{1,6}\s+(.+)$/), needsOcr: false};
-  // txt: قسم واحد بلا عنوان
+  if (PLAIN_TEXT_FORMATS.includes(format)) {
+    return {
+      format,
+      pages: [{page: null, title: null, text: raw, position: {start: 0, end: raw.length}}],
+      needsOcr: false
+    };
+  }
+  // النصوص والشفرة: قسم واحد مع موضع المصدر الأصلي
   const text = raw.replace(/\s+/g, ' ').trim();
   return {format, pages: [{page: null, title: null, text, position: {start: 0, end: text.length}}], needsOcr: false};
 }
 
-module.exports = {SUPPORTED, detectFormat, parseFile, parseHtml, parseJson, parseCsv, splitByHeadings};
+module.exports = {SUPPORTED, PLAIN_TEXT_FORMATS, detectFormat, parseFile, parseHtml, parseJson, parseCsv, splitByHeadings};

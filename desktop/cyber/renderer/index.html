@@ -15,11 +15,18 @@
     <aside class="sidebar">
       <div class="brand"><span class="brand-mark">M</span><div><strong>مِداد Cyber</strong><small>بيئة تحليل محلية</small></div></div>
       <div class="sidebar-label">مساحة العمل</div>
-      <button class="nav-button active" id="nav-dashboard"><span>◈</span> لوحة الفحص</button>
+      <button class="nav-button active" id="nav-chat"><span>＋</span> فتح جلسة</button>
+      <button class="nav-button" id="nav-dashboard"><span>◈</span> لوحة الفحص</button>
       <button class="nav-button" id="nav-glossary"><span>⌘</span> قاموس المفاهيم</button>
       <button class="nav-button" id="nav-tools"><span>▦</span> دليل الأدوات</button>
       <button class="nav-button" id="nav-assistant"><span>✧</span> المساعد المحلي</button>
+      <button class="nav-button" id="nav-chat-sources"><span>▤</span> مصادر المعرفة</button>
       <button class="nav-button" id="nav-settings"><span>⚙</span> سياسات التحكم</button>
+      <div class="chat-sidebar-sessions" id="chat-sidebar-sessions">
+        <div class="sidebar-label">الجلسات السابقة</div>
+        <input class="chat-session-search" id="chat-session-search" type="search" placeholder="البحث في المحادثات">
+        <div class="chat-session-list" id="chat-session-list"></div>
+      </div>
       <div class="sidebar-note">
         <span class="status-dot"></span>
         <div><strong>محلي افتراضياً</strong><small>لا اتصال شبكي ولا تشغيل للمشروع</small></div>
@@ -33,7 +40,64 @@
         <div class="top-actions"><span class="local-pill"><span class="status-dot"></span> محلي</span><button class="button ghost" id="open-settings">الإعدادات</button></div>
       </header>
 
-      <section class="page" id="dashboard-page">
+      <section class="page hidden universal-chat-page" id="chat-page">
+        <div class="universal-chat-layout">
+          <aside class="universal-chat-panel">
+            <div class="chat-panel-heading">
+              <div><div class="eyebrow">MIDAD UNIVERSAL CHAT</div><h2>الجلسات</h2></div>
+              <button class="button primary compact" id="chat-new-session" type="button">＋ جلسة جديدة</button>
+            </div>
+            <input class="chat-session-search" id="chat-session-search-main" type="search" placeholder="البحث في المحادثات">
+            <div class="chat-session-list" id="chat-session-list-main"></div>
+          </aside>
+
+          <section class="chat-workspace">
+            <header class="chat-workspace-header">
+              <div>
+                <span class="chat-status-dot"></span>
+                <strong id="chat-session-title">جلسة جديدة</strong>
+                <small id="chat-session-meta">سياق محلي منفصل؛ المراجع العامة متاحة للمحرك</small>
+              </div>
+              <div class="chat-header-actions">
+                <button class="icon-button mobile-chat-sessions-toggle" id="chat-toggle-sessions" type="button">الجلسات</button>
+                <button class="icon-button" id="chat-rename-session" type="button" title="إعادة تسمية الجلسة">إعادة تسمية</button>
+                <button class="icon-button danger" id="chat-delete-session" type="button" title="حذف الجلسة">حذف</button>
+              </div>
+            </header>
+
+            <div class="chat-messages" id="chat-messages" aria-live="polite">
+              <div class="chat-welcome">
+                <div class="chat-welcome-mark">M</div>
+                <h2>مرحباً بك في مِداد Universal Chat</h2>
+                <p>اطرح سؤالاً مفتوحاً أو تابع سؤالاً سابقاً. يبحث المحرك المحلي في قواعد المعرفة والمراجع المفهرسة ويُظهر الأدلة عند توفرها.</p>
+                <div class="chat-suggestions">
+                  <button type="button" data-chat-suggestion="ما وظيفة Semgrep؟">شرح أداة أمنية</button>
+                  <button type="button" data-chat-suggestion="قارن بين التشفير والتجزئة">مقارنة مفاهيم</button>
+                  <button type="button" data-chat-suggestion="لخص أهم أفكار مرجع الشبكات المتاح">تلخيص مصدر</button>
+                  <button type="button" data-chat-suggestion="حلل الكود المرفق دفاعياً">تحليل برمجي دفاعي</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-composer-wrap">
+              <div class="chat-attachments" id="chat-attachments"></div>
+              <div class="chat-composer">
+                <textarea id="chat-input" rows="2" maxlength="4000" dir="auto" placeholder="اسأل مِداد عن أي موضوع أو تابع سؤالاً سابقاً…"></textarea>
+                <div class="chat-composer-actions">
+                  <div class="chat-composer-tools">
+                    <button class="icon-button" id="chat-attach" type="button" title="إرفاق ملف">📎 إرفاق</button>
+                    <button class="icon-button" id="chat-add-source" type="button" title="إضافة مصدر معرفي">＋ مصدر</button>
+                  </div>
+                  <button class="button primary chat-send" id="chat-send" type="button">إرسال <span>↑</span></button>
+                </div>
+              </div>
+              <input class="hidden" id="chat-file-input" type="file" multiple accept=".pdf,.txt,.md,.html,.htm,.json,.csv,.docx,.js,.jsx,.ts,.tsx,.c,.cpp,.h,.java,.py,.php,.cs,.go,.rs">
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page hidden" id="dashboard-page">
         <div class="intro-card">
           <div><div class="eyebrow">DEFENSIVE CODE REVIEW</div><h2>افحص مشروعك وافهم نتائج المراجعة</h2><p>يقرأ مِداد الملفات النصية ضمن المجلد الذي تختاره، ويعرض مؤشرات تحتاج إلى مراجعة. لا ينفذ شيفرة المشروع ولا يتصل بأهداف خارجية.</p></div>
           <div class="shield-art">⬡</div>
@@ -190,6 +254,19 @@ obj</textarea></label>
       </section>
     </main>
   </div>
+  <dialog class="chat-sources-dialog" id="chat-sources-dialog">
+    <div class="chat-sources-dialog-header">
+      <div><div class="eyebrow">GLOBAL SOURCES</div><h2>مصادر المعرفة العامة</h2></div>
+      <button class="icon-button" id="chat-sources-close" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <p>تُفهرس المجلدات التي تختارها فقط. الملفات الأصلية لا تُعدّل، والمرفقات تبقى معزولة داخل جلساتها.</p>
+    <div class="chat-sources-toolbar">
+      <button class="button primary" id="chat-source-add-folder" type="button">＋ إضافة مجلد</button>
+      <button class="button ghost" id="chat-sources-refresh" type="button">تحديث الفهرس</button>
+      <span id="chat-sources-status" role="status"></span>
+    </div>
+    <div id="chat-sources-list" class="chat-sources-list"></div>
+  </dialog>
   <div class="toast hidden" id="toast" role="status"></div>
 </body>
 </html>
