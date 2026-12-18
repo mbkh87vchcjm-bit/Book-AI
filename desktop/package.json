@@ -1,0 +1,99 @@
+{
+  "name": "midad-cyber-windows",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Midad Cyber — Windows-first local defensive review workspace",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "start:dev": "electron . --enable-logging",
+    "electron:version": "electron --version",
+    "dist:win": "node cyber/core/packaging/licenses-manifest.cjs && electron-builder --win nsis portable --x64",
+    "test:cyber": "node --test ../tests/cyber-ast.test.cjs ../tests/dependency-inventory.test.cjs ../tests/sbom-export.test.cjs ../tests/cyber-phase2-integration.test.cjs ../tests/tool-registry.test.cjs ../tests/cyber-knowledge.test.cjs ../tests/native-engine.test.cjs ../tests/assistant-context.test.cjs ../tests/conversation-memory.test.cjs ../tests/knowledge-ingest.test.cjs ../tests/language-quality.test.cjs ../tests/embeddings.test.cjs ../tests/self-training.test.cjs ../tests/deep-thinking.test.cjs ../tests/self-play.test.cjs ../tests/packaging.test.cjs ../tests/universal-chat.test.cjs ../tests/universal-chat-ui.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.midad.cyber",
+    "productName": "Midad Cyber",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "cyber/**/*",
+      "assets/**/*",
+      "node_modules/@babel/**/*",
+      "package.json"
+    ],
+  "asar": true,
+  "npmRebuild": false,
+  "extraResources": [
+    {
+      "from": "../models",
+      "to": "models",
+      "filter": [
+        "**/*",
+        "!registry/**"
+      ]
+    },
+    {
+      "from": "../datasets",
+      "to": "datasets",
+      "filter": [
+        "**/*",
+        "!feedback/**",
+        "!user-notebooks/**"
+      ]
+    },
+    {
+      "from": "../docs/model-licenses",
+      "to": "licenses/model-licenses"
+    },
+    {
+      "from": "../docs/THIRD_PARTY_LICENSES.md",
+      "to": "licenses/THIRD_PARTY_LICENSES.md"
+    }
+  ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Midad Cyber",
+      "artifactName": "Midad-Cyber-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Midad-Cyber-Portable-${version}-${arch}.${ext}"
+    }
+  },
+  "dependencies": {
+    "@babel/parser": "7.29.15",
+    "@xenova/transformers": "^2.17.2",
+    "mammoth": "^1.13.0",
+    "node-llama-cpp": "^3.22.4",
+    "onnxruntime-node": "^1.31.1",
+    "pdf-parse": "^2.4.5"
+  }
+}

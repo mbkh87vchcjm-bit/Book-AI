@@ -53,6 +53,7 @@ module.exports = {
   }],
   cases: [
     { id: 'dns-ar', language: 'ar', query: 'ما وظيفة نظام أسماء النطاقات DNS؟', relevant: ['network-course:1'] },
+    { id: 'dns-paraphrase-ar', language: 'ar', query: 'ايش الخدمة التي تحول أسماء المواقع إلى عناوين IP؟', relevant: ['network-course:1'] },
     { id: 'dns-en', language: 'en', query: 'How does DNS map domain names to IP addresses?', relevant: ['network-course:1'] },
     { id: 'dhcp-ar', language: 'ar', query: 'ما المعلومات التي يوزعها DHCP تلقائيًا على الجهاز؟', relevant: ['network-course:2'] },
     { id: 'routing-ar', language: 'ar', query: 'كيف يختار الراوتر القفزة التالية من جدول التوجيه؟', relevant: ['network-course:3'] },
@@ -64,5 +65,11 @@ module.exports = {
     { id: 'deadlock-ar', language: 'ar', query: 'ما المقصود بحالة deadlock ولماذا تنتظر العمليات الموارد؟', relevant: ['network-course:8'] },
     { id: 'http-en', language: 'en', query: 'Explain the HTTP request response model and status code.', relevant: ['network-course:9'] },
     { id: 'hash-ar', language: 'ar', query: 'كيف تستخدم دالة hash للتحقق من سلامة البيانات؟', relevant: ['network-course:10'] }
+  ],
+  // Queries deliberately outside the reference domain; these must return no pages.
+  noMatchCases: [
+    { id: 'weather-ar', language: 'ar', query: 'ما حالة الطقس ودرجات الحرارة غدًا؟' },
+    { id: 'geography-ar', language: 'ar', query: 'ما عاصمة اليابان؟' },
+    { id: 'sports-en', language: 'en', query: 'What is the next football match schedule?' }
   ]
 };

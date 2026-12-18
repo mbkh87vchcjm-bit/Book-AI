@@ -66,22 +66,48 @@ function runBenchmark(options) {
     };
   });
 
+  const noMatchCases = (benchmark.noMatchCases || []).map(testCase => {
+    const result = Engine.search(benchmark.documents, testCase.query, k);
+    const rankedKeys = result.references.map(pageKey);
+    return {
+      id: testCase.id,
+      language: testCase.language,
+      query: testCase.query,
+      ranked: rankedKeys,
+      evidence: (result.retrievalDiagnostics || []).map(item => ({
+        page: item.page,
+        fusedScore: item.fusedScore,
+        bm25Rank: item.bm25Rank,
+        characterRank: item.characterRank,
+        phraseRank: item.phraseRank,
+        semanticRank: item.semanticRank,
+        characterScore: item.characterScore
+      })),
+      abstained: rankedKeys.length === 0,
+      falsePositive: rankedKeys.length > 0
+    };
+  });
+
   const aggregate = {
     hitRateAtK: mean(cases.map(item => item.metrics.hitAtK)),
     recallAtK: mean(cases.map(item => item.metrics.recallAtK)),
     precisionAtK: mean(cases.map(item => item.metrics.precisionAtK)),
     mrrAtK: mean(cases.map(item => item.metrics.reciprocalRankAtK)),
-    ndcgAtK: mean(cases.map(item => item.metrics.ndcgAtK))
+    ndcgAtK: mean(cases.map(item => item.metrics.ndcgAtK)),
+    noMatchAccuracy: mean(noMatchCases.map(item => item.abstained ? 1 : 0)),
+    falsePositiveCount: noMatchCases.filter(item => item.falsePositive).length
   };
 
   // Conservative initial quality gates: these measure ranking only on this
   // fixed gold set and are not claims about arbitrary user documents.
-  const thresholds = {recallAtK: 0.80, mrrAtK: 0.70, ndcgAtK: 0.72};
+  const thresholds = {recallAtK: 0.80, mrrAtK: 0.70, ndcgAtK: 0.72, noMatchAccuracy: 1.0};
   const failures = Object.keys(thresholds).filter(key => aggregate[key] < thresholds[key]);
   return {
     name: 'Midad offline bilingual retrieval benchmark',
     k,
     caseCount: cases.length,
+    noMatchCaseCount: noMatchCases.length,
+    noMatchCases,
     thresholds,
     aggregate,
     passed: failures.length === 0,
@@ -112,6 +138,15 @@ function formatReport(report) {
     ' | MRR@' + report.k + ' ' + report.aggregate.mrrAtK.toFixed(3) +
     ' | nDCG@' + report.k + ' ' + report.aggregate.ndcgAtK.toFixed(3)
   );
+  lines.push(
+    'No-match abstention: ' + report.aggregate.noMatchAccuracy.toFixed(3) +
+    ' (' + report.noMatchCases.filter(item => item.abstained).length + '/' + report.noMatchCaseCount + ')'
+  );
+  report.noMatchCases.forEach(item => {
+    lines.push('  ' + item.id + ': ' + (item.abstained
+      ? 'ABSTAIN'
+      : 'FALSE POSITIVE -> ' + item.ranked.join(', ') + ' | evidence=' + JSON.stringify(item.evidence)));
+  });
   lines.push(report.passed ? 'Quality gates: PASS' : 'Quality gates: FAIL (' + report.failures.join(', ') + ')');
   return lines.join('\n');
 }

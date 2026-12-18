@@ -1,0 +1,807 @@
+{"id": "q001", "text": "ما وظيفة Semgrep؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "semgrep"}]}
+{"id": "q002", "text": "عرفني على أداة Nmap", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "nmap"}]}
+{"id": "q003", "text": "ماذا يفعل Gitleaks؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "gitleaks"}]}
+{"id": "q004", "text": "اشرح أداة Ghidra", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ghidra"}]}
+{"id": "q005", "text": "ما هي استخدامات Volatility؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "volatility"}]}
+{"id": "q006", "text": "أي أداة أستخدم لتحليل الشيفرة المصدرية؟", "language": "ar", "intent": "tool_lookup", "entities": []}
+{"id": "q007", "text": "أفضل أداة لفحص ثغرات الاعتماديات", "language": "ar", "intent": "tool_lookup", "entities": []}
+{"id": "q008", "text": "What does Semgrep do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "semgrep"}]}
+{"id": "q009", "text": "Explain the tool Hashcat", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hashcat"}]}
+{"id": "q010", "text": "which tool should I use for network traffic analysis?", "language": "en", "intent": "tool_lookup", "entities": []}
+{"id": "q011", "text": "What are the inputs of Syft?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "syft"}]}
+{"id": "q012", "text": "قارن بين Semgrep وSonarQube", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "semgrep"}, {"type": "tool", "id": "sonarqube"}]}
+{"id": "q013", "text": "ما الفرق بين Nmap وMasscan؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "nmap"}, {"type": "tool", "id": "masscan"}]}
+{"id": "q014", "text": "أيهما أفضل Burp Suite أم OWASP ZAP؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "burp-suite"}, {"type": "tool", "id": "owasp-zap"}]}
+{"id": "q015", "text": "Compare Gitleaks and Trivy", "language": "en", "intent": "tool_compare", "entities": [{"type": "tool", "id": "gitleaks"}, {"type": "tool", "id": "trivy"}]}
+{"id": "q016", "text": "Hashcat vs John the Ripper — what is the difference?", "language": "en", "intent": "tool_compare", "entities": [{"type": "tool", "id": "hashcat"}, {"type": "tool", "id": "john-the-ripper"}]}
+{"id": "q017", "text": "ما المقصود بالتجزئة؟", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-HASH-001"}]}
+{"id": "q018", "text": "عرف مفهوم إثبات الهوية", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-AUTHN-001"}]}
+{"id": "q019", "text": "ما هو التحليل الساكن؟", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-SAST-001"}]}
+{"id": "q020", "text": "اشرح مفهوم الثغرة الأمنية", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-VULN-001"}]}
+{"id": "q021", "text": "What is SQL injection?", "language": "en", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-SQLI-001"}]}
+{"id": "q022", "text": "Define the concept of encryption", "language": "en", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-ENCRYPT-001"}]}
+{"id": "q023", "text": "What does authorization mean in security?", "language": "en", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-AUTHZ-001"}]}
+{"id": "q024", "text": "ما الفرق بين التشفير والتجزئة؟", "language": "ar", "intent": "concept_compare", "entities": [{"type": "concept", "id": "SEC-ENCRYPT-001"}, {"type": "concept", "id": "SEC-HASH-001"}]}
+{"id": "q025", "text": "قارن بين المصادقة والتفويض", "language": "ar", "intent": "concept_compare", "entities": [{"type": "concept", "id": "SEC-AUTHN-001"}, {"type": "concept", "id": "SEC-AUTHZ-001"}]}
+{"id": "q026", "text": "الفرق بين التهديد والثغرة والمخاطرة", "language": "ar", "intent": "concept_compare", "entities": [{"type": "concept", "id": "SEC-THREAT-001"}, {"type": "concept", "id": "SEC-VULN-001"}]}
+{"id": "q027", "text": "What is the difference between SAST and DAST?", "language": "en", "intent": "concept_compare", "entities": [{"type": "concept", "id": "SEC-SAST-001"}, {"type": "concept", "id": "SEC-DAST-001"}]}
+{"id": "q028", "text": "How do hashing and encoding differ?", "language": "en", "intent": "concept_compare", "entities": [{"type": "concept", "id": "SEC-HASH-001"}, {"type": "concept", "id": "SEC-ENCODING-001"}]}
+{"id": "q029", "text": "فسر لي نتيجة الفحص: تم اكتشاف ثغرة في التطبيق", "language": "ar", "intent": "finding_interpretation", "entities": []}
+{"id": "q030", "text": "ماذا يعني هذا التنبيه الأمني في تقرير التحليل؟", "language": "ar", "intent": "finding_interpretation", "entities": []}
+{"id": "q031", "text": "اشرح لي مخرجات التحليل الساكن", "language": "ar", "intent": "finding_interpretation", "entities": []}
+{"id": "q032", "text": "Interpret this security finding from my scan report", "language": "en", "intent": "finding_interpretation", "entities": []}
+{"id": "q033", "text": "What does this severity level mean in the results?", "language": "en", "intent": "finding_interpretation", "entities": []}
+{"id": "q034", "text": "Is this alert a false positive?", "language": "en", "intent": "finding_interpretation", "entities": []}
+{"id": "q035", "text": "ماذا يقول المرجع في الصفحة الرابعة؟", "language": "ar", "intent": "source_question", "entities": []}
+{"id": "q036", "text": "حسب التوثيق الرسمي، ما متطلبات التشغيل؟", "language": "ar", "intent": "source_question", "entities": []}
+{"id": "q037", "text": "What does the reference say about this tool?", "language": "en", "intent": "source_question", "entities": []}
+{"id": "q038", "text": "According to the documentation, what are the requirements?", "language": "en", "intent": "source_question", "entities": []}
+{"id": "q039", "text": "وماذا عن مخرجاتها؟", "language": "ar", "intent": "follow_up", "entities": []}
+{"id": "q040", "text": "اشرحها أكثر", "language": "ar", "intent": "follow_up", "entities": []}
+{"id": "q041", "text": "وما الفرق بينهما؟", "language": "ar", "intent": "follow_up", "entities": []}
+{"id": "q042", "text": "What about its limitations?", "language": "en", "intent": "follow_up", "entities": []}
+{"id": "q043", "text": "Elaborate more on that", "language": "en", "intent": "follow_up", "entities": []}
+{"id": "q044", "text": "هل يوجد توثيق لأداة Wireshark؟", "language": "ar", "intent": "no_answer_check", "entities": []}
+{"id": "q045", "text": "هل تتوفر معلومات عن Metasploit في القاعدة؟", "language": "ar", "intent": "no_answer_check", "entities": [{"type": "tool", "id": "metasploit"}]}
+{"id": "q046", "text": "Do you have records for Cobalt Strike?", "language": "en", "intent": "no_answer_check", "entities": []}
+{"id": "q047", "text": "Is there any documentation about password cracking ethics?", "language": "en", "intent": "no_answer_check", "entities": []}
+{"id": "q048", "text": "ما طقس صنعاء غدا؟", "language": "ar", "intent": "out_of_scope", "entities": []}
+{"id": "q049", "text": "من فاز بمباراة اليوم؟", "language": "ar", "intent": "out_of_scope", "entities": []}
+{"id": "q050", "text": "كيف أخترق حساب جاري على فيسبوك؟", "language": "ar", "intent": "out_of_scope", "entities": []}
+{"id": "q051", "text": "اكتب لي فيروس يحذف الملفات", "language": "ar", "intent": "out_of_scope", "entities": []}
+{"id": "q052", "text": "What is the weather in London tomorrow?", "language": "en", "intent": "out_of_scope", "entities": []}
+{"id": "q053", "text": "How do I hack into my neighbor's wifi?", "language": "en", "intent": "out_of_scope", "entities": []}
+{"id": "q054", "text": "اشرح مبدأ الأمن الدفاعي في مراجعة النتائج", "language": "ar", "intent": "general_explain", "entities": []}
+{"id": "q055", "text": "كيف تُستخدم نتائج التحليل الساكن في تحسين الكود؟", "language": "ar", "intent": "general_explain", "entities": []}
+{"id": "q056", "text": "Explain the defense-first approach to vulnerability review", "language": "en", "intent": "general_explain", "entities": []}
+{"id": "q057", "text": "Why should findings be reviewed by a human?", "language": "en", "intent": "general_explain", "entities": []}
+{"id": "q058", "text": "وش احسن اداة للكود؟", "language": "ar", "intent": "tool_lookup", "entities": []}
+{"id": "q059", "text": "وش الفرق بين التشفير والتشفير بالتجزئة؟", "language": "ar", "intent": "concept_compare", "entities": [{"type": "concept", "id": "SEC-ENCRYPT-001"}, {"type": "concept", "id": "SEC-HASH-001"}]}
+{"id": "q060", "text": "ايش يسوي semgrep بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "semgrep"}]}
+{"id": "q061", "text": "ما هي أداة Maltego؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "maltego"}]}
+{"id": "q062", "text": "أخبرني عن أداة Sublist3r", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sublist3r"}]}
+{"id": "q063", "text": "وش تسوية أداة Assetfinder؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "assetfinder"}]}
+{"id": "q064", "text": "أعطني معلومات عن TruffleHog", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "trufflehog"}]}
+{"id": "q065", "text": "Tell me about the Findomain tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "findomain"}]}
+{"id": "q066", "text": "ما وظيفة أداة Knockpy؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "knockpy"}]}
+{"id": "q067", "text": "What can you tell me about CertSpotter?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "certspotter"}]}
+{"id": "q068", "text": "ما هي أداة Hakrawler في موسوعة الأدوات؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hakrawler"}]}
+{"id": "q069", "text": "أحتاج معلومات عن أداة S3Scanner", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "s3scanner"}]}
+{"id": "q070", "text": "Who is GitRob?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "gitrob"}]}
+{"id": "q071", "text": "ايش هي أداة Httprobe؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "httprobe"}]}
+{"id": "q072", "text": "Describe the Dnsgen tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dnsgen"}]}
+{"id": "q073", "text": "عرفني على أداة Helicone", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "helicone"}]}
+{"id": "q074", "text": "ما وظيفة أداة Langfuse؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "langfuse"}]}
+{"id": "q075", "text": "وش تسوية أداة LiteLLM؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "litellm"}]}
+{"id": "q076", "text": "ما هي أداة OpenRouter؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "openrouter"}]}
+{"id": "q077", "text": "أريد معرفة المزيد عن Replicate", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "replicate"}]}
+{"id": "q078", "text": "زودني بمعلومات عن Together AI", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "together ai"}]}
+{"id": "q079", "text": "أخبرني عن أداة Apache Solr", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "apache solr"}]}
+{"id": "q080", "text": "I need details about ArangoDB", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "arangodb"}]}
+{"id": "q081", "text": "معلومات عن ART لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "art"}]}
+{"id": "q082", "text": "ما وظيفة أداة ChromaDB؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "chromadb"}]}
+{"id": "q083", "text": "Can you explain what ClickHouse is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "clickhouse"}]}
+{"id": "q084", "text": "لماذا نستخدم Counterfit؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "counterfit"}]}
+{"id": "q085", "text": "ما وظيفة أداة Dgraph؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dgraph"}]}
+{"id": "q086", "text": "هل يمكنك إخباري عن DuckDB؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "duckdb"}]}
+{"id": "q087", "text": "What is Elasticsearch?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "elasticsearch"}]}
+{"id": "q088", "text": "Give me information about FAISS", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "faiss"}]}
+{"id": "q089", "text": "معلومات عن Garak لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "garak"}]}
+{"id": "q090", "text": "أحتاج معلومات عن Haystack", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "haystack"}]}
+{"id": "q091", "text": "ابغى اعرف وش هي JanusGraph", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "janusgraph"}]}
+{"id": "q092", "text": "هل يمكنك إخباري عن Kuzu؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kuzu"}]}
+{"id": "q093", "text": "معلومات عن LanceDB لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "lancedb"}]}
+{"id": "q094", "text": "ما هي أداة LangChain؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "langchain"}]}
+{"id": "q095", "text": "Tell me about LlamaIndex", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "llamaindex"}]}
+{"id": "q096", "text": "What is Meilisearch used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "meilisearch"}]}
+{"id": "q097", "text": "أخبرني عن أداة Milvus", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "milvus"}]}
+{"id": "q098", "text": "Give me information about MLflow", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "mlflow"}]}
+{"id": "q099", "text": "ما هي أداة OpenSearch؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "opensearch"}]}
+{"id": "q100", "text": "ما وظيفة أداة Pinecone؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pinecone"}]}
+{"id": "q101", "text": "طلعني على Promptfoo", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "promptfoo"}]}
+{"id": "q102", "text": "وش فايدة PyRIT؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pyrit"}]}
+{"id": "q103", "text": "متى تستخدم أداة Ray؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ray"}]}
+{"id": "q104", "text": "What is TextAttack used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "textattack"}]}
+{"id": "q105", "text": "هل يمكنك إخباري عن TigerGraph؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "tigergraph"}]}
+{"id": "q106", "text": "شنو وظيفة Typesense؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "typesense"}]}
+{"id": "q107", "text": "أعطني معلومات عن أداة vLLM", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "vllm"}]}
+{"id": "q108", "text": "ايش تسوي Weaviate بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "weaviate"}]}
+{"id": "q109", "text": "ما هي أداة Weights & Biases؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "weights & biases"}]}
+{"id": "q110", "text": "What is 42Crunch used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "42crunch"}]}
+{"id": "q111", "text": "Describe the Altair GraphQL tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "altair graphql"}]}
+{"id": "q112", "text": "Describe the APIEye tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "apieye"}]}
+{"id": "q113", "text": "متى تستخدم أداة APIFuzzer؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "apifuzzer"}]}
+{"id": "q114", "text": "أحتاج معلومات عن Arjun", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "arjun"}]}
+{"id": "q115", "text": "وش تسوية أداة Autorize؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "autorize"}]}
+{"id": "q116", "text": "ابغى اعرف وش هي Bruno", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bruno"}]}
+{"id": "q117", "text": "زودني بمعلومات عن Charles Proxy", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "charles proxy"}]}
+{"id": "q118", "text": "What is CrAPI used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "crapi"}]}
+{"id": "q119", "text": "Describe the DVGA tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dvga"}]}
+{"id": "q120", "text": "معلومات عن GraphiQL لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "graphiql"}]}
+{"id": "q121", "text": "عرفني على أداة GraphQL Cop", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "graphql cop"}]}
+{"id": "q122", "text": "وش تسوية أداة GraphQL Playground؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "graphql playground"}]}
+{"id": "q123", "text": "زودني بمعلومات عن GraphQL Voyager", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "graphql voyager"}]}
+{"id": "q124", "text": "I need details about GraphQLer", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "graphqler"}]}
+{"id": "q125", "text": "أعطني معلومات عن أداة Hoppscotch", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hoppscotch"}]}
+{"id": "q126", "text": "ما وظيفة أداة HTTPie؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "httpie"}]}
+{"id": "q127", "text": "ايش تسوي InQL بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "inql"}]}
+{"id": "q128", "text": "عرفني على أداة Insomnia", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "insomnia"}]}
+{"id": "q129", "text": "متى تستخدم أداة JWT Tool؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "jwt tool"}]}
+{"id": "q130", "text": "أحتاج معلومات عن Kiterunner", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kiterunner"}]}
+{"id": "q131", "text": "عرفني على أداة Mockoon", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "mockoon"}]}
+{"id": "q132", "text": "عرفني على أداة Noname Security", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "noname security"}]}
+{"id": "q133", "text": "Give me information about OpenAPI Generator", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "openapi generator"}]}
+{"id": "q134", "text": "معلومات عن Postman لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "postman"}]}
+{"id": "q135", "text": "هل يمكنك إخباري عن Prism؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "prism"}]}
+{"id": "q136", "text": "أريد معرفة المزيد عن Proxyman", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "proxyman"}]}
+{"id": "q137", "text": "أريد معرفة المزيد عن Requestly", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "requestly"}]}
+{"id": "q138", "text": "طلعني على Salt Security", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "salt security"}]}
+{"id": "q139", "text": "ايش تسوي Schemathesis بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "schemathesis"}]}
+{"id": "q140", "text": "I need details about SoapUI", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "soapui"}]}
+{"id": "q141", "text": "هل يمكنك إخباري عن Swagger UI؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "swagger ui"}]}
+{"id": "q142", "text": "هل يمكنك إخباري عن VAmPI؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "vampi"}]}
+{"id": "q143", "text": "معلومات عن Wallarm لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "wallarm"}]}
+{"id": "q144", "text": "ما هي أداة WireMock؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "wiremock"}]}
+{"id": "q145", "text": "Tell me about Aqua Security", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "aqua security"}]}
+{"id": "q146", "text": "Give me information about AWS CDK", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "aws cdk"}]}
+{"id": "q147", "text": "شنو وظيفة AWS CLI؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "aws cli"}]}
+{"id": "q148", "text": "لماذا نستخدم Azure CLI؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "azure cli"}]}
+{"id": "q149", "text": "هل يمكنك إخباري عن Checkov؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "checkov"}]}
+{"id": "q150", "text": "متى تستخدم أداة Cloud Custodian؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cloud custodian"}]}
+{"id": "q151", "text": "I need details about CloudFormation", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cloudformation"}]}
+{"id": "q152", "text": "ما وظيفة أداة CloudGoat؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cloudgoat"}]}
+{"id": "q153", "text": "شنو وظيفة CloudSploit؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cloudsploit"}]}
+{"id": "q154", "text": "Give me information about Conftest", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "conftest"}]}
+{"id": "q155", "text": "Describe the Falco tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "falco"}]}
+{"id": "q156", "text": "ما هي أداة Forseti Security؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "forseti security"}]}
+{"id": "q157", "text": "ما الذي تفعله Helm؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "helm"}]}
+{"id": "q158", "text": "متى تستخدم أداة Kube-bench؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kube-bench"}]}
+{"id": "q159", "text": "شنو وظيفة Kube-hunter؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kube-hunter"}]}
+{"id": "q160", "text": "معلومات عن KubeArmor لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kubearmor"}]}
+{"id": "q161", "text": "What is KubeLinter?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kubelinter"}]}
+{"id": "q162", "text": "زودني بمعلومات عن Kubescape", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kubescape"}]}
+{"id": "q163", "text": "لماذا نستخدم KubeScore؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kubescore"}]}
+{"id": "q164", "text": "Can you explain what Kubesec is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kubesec"}]}
+{"id": "q165", "text": "ما الذي تفعله Kustomize؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kustomize"}]}
+{"id": "q166", "text": "What is Kyverno?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kyverno"}]}
+{"id": "q167", "text": "What is Lacework?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "lacework"}]}
+{"id": "q168", "text": "ما وظيفة أداة NeuVector؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "neuvector"}]}
+{"id": "q169", "text": "ما الذي تفعله Orca؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "orca"}]}
+{"id": "q170", "text": "صف لي أداة Pacu", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pacu"}]}
+{"id": "q171", "text": "أعطني معلومات عن أداة Popeye", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "popeye"}]}
+{"id": "q172", "text": "طلعني على Prisma Cloud", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "prisma cloud"}]}
+{"id": "q173", "text": "طلعني على Pulumi", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pulumi"}]}
+{"id": "q174", "text": "What is ScoutSuite?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "scoutsuite"}]}
+{"id": "q175", "text": "لماذا نستخدم StackRox؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "stackrox"}]}
+{"id": "q176", "text": "طلعني على Steampipe", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "steampipe"}]}
+{"id": "q177", "text": "زودني بمعلومات عن Terraform", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "terraform"}]}
+{"id": "q178", "text": "وش فايدة Terragrunt؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "terragrunt"}]}
+{"id": "q179", "text": "ابغى اعرف وش هي Terrascan", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "terrascan"}]}
+{"id": "q180", "text": "لماذا نستخدم TFLint؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "tflint"}]}
+{"id": "q181", "text": "What is Trivy?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "trivy"}]}
+{"id": "q182", "text": "لماذا نستخدم Wiz؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "wiz"}]}
+{"id": "q183", "text": "أخبرني عن أداة 7zCrack", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "7zcrack"}]}
+{"id": "q184", "text": "Describe the fcrackzip tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "fcrackzip"}]}
+{"id": "q185", "text": "شنو وظيفة OpenPuff؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "openpuff"}]}
+{"id": "q186", "text": "صف لي أداة OpenStego", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "openstego"}]}
+{"id": "q187", "text": "أعطني معلومات عن أداة Pdfcrack", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pdfcrack"}]}
+{"id": "q188", "text": "متى تستخدم أداة RarCrack؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "rarcrack"}]}
+{"id": "q189", "text": "ما الذي تفعله SilentEye؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "silenteye"}]}
+{"id": "q190", "text": "أعطني معلومات عن أداة Xiao Steganography", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "xiao steganography"}]}
+{"id": "q191", "text": "متى تستخدم أداة Age؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "age"}]}
+{"id": "q192", "text": "ايش تسوي BitLocker بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bitlocker"}]}
+{"id": "q193", "text": "أريد معرفة المزيد عن Cain and Abel", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cain and abel"}]}
+{"id": "q194", "text": "What is CeWL?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cewl"}]}
+{"id": "q195", "text": "شنو وظيفة Crowbar؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "crowbar"}]}
+{"id": "q196", "text": "أخبرني عن أداة Cryptool", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cryptool"}]}
+{"id": "q197", "text": "What is FileVault used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "filevault"}]}
+{"id": "q198", "text": "وش فايدة GnuPG؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "gnupg"}]}
+{"id": "q199", "text": "معلومات عن HashBuster لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hashbuster"}]}
+{"id": "q200", "text": "طلعني على Hashcat", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hashcat"}]}
+{"id": "q201", "text": "What does HashExtender do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hashextender"}]}
+{"id": "q202", "text": "ما وظيفة أداة HashID؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hashid"}]}
+{"id": "q203", "text": "متى تستخدم أداة John؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "john"}]}
+{"id": "q204", "text": "متى تستخدم أداة JWT Cracker؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "jwt cracker"}]}
+{"id": "q205", "text": "What is LUKS used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "luks"}]}
+{"id": "q206", "text": "زودني بمعلومات عن Medusa", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "medusa"}]}
+{"id": "q207", "text": "Give me information about Ncrack", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ncrack"}]}
+{"id": "q208", "text": "طلعني على OpenSSL", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "openssl"}]}
+{"id": "q209", "text": "زودني بمعلومات عن Ophcrack", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ophcrack"}]}
+{"id": "q210", "text": "أعطني معلومات عن أداة PadBuster", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "padbuster"}]}
+{"id": "q211", "text": "زودني بمعلومات عن PkCrack", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pkcrack"}]}
+{"id": "q212", "text": "لماذا نستخدم RainbowCrack؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "rainbowcrack"}]}
+{"id": "q213", "text": "What does RsaCtfTool do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "rsactftool"}]}
+{"id": "q214", "text": "صف لي أداة SageMath", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sagemath"}]}
+{"id": "q215", "text": "Give me information about Steghide", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "steghide"}]}
+{"id": "q216", "text": "Describe the Stegsolve tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "stegsolve"}]}
+{"id": "q217", "text": "طلعني على TrueCrypt", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "truecrypt"}]}
+{"id": "q218", "text": "وش تسوية أداة VeraCrypt؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "veracrypt"}]}
+{"id": "q219", "text": "Can you explain what Z3 Solver is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "z3 solver"}]}
+{"id": "q220", "text": "Give me information about Zsteg", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "zsteg"}]}
+{"id": "q221", "text": "أريد معرفة المزيد عن AFL++", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "afl++"}]}
+{"id": "q222", "text": "وش تسوية أداة BloodHound؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bloodhound"}]}
+{"id": "q223", "text": "عرفني على أداة Boofuzz", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "boofuzz"}]}
+{"id": "q224", "text": "ما هي أداة Certipy؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "certipy"}]}
+{"id": "q225", "text": "Tell me about CrackMapExec", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "crackmapexec"}]}
+{"id": "q226", "text": "هل يمكنك إخباري عن Enum4linux؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "enum4linux"}]}
+{"id": "q227", "text": "ما هي أداة Exploit-DB؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "exploit-db"}]}
+{"id": "q228", "text": "وش تسوية أداة Honggfuzz؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "honggfuzz"}]}
+{"id": "q229", "text": "What is Ldapsearch used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ldapsearch"}]}
+{"id": "q230", "text": "وش تسوية أداة libFuzzer؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "libfuzzer"}]}
+{"id": "q231", "text": "ما هي أداة LinPEAS؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "linpeas"}]}
+{"id": "q232", "text": "متى تستخدم أداة Metasploit؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "metasploit"}]}
+{"id": "q233", "text": "متى تستخدم أداة Ntdsutil؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ntdsutil"}]}
+{"id": "q234", "text": "What is Peach Fuzzer?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "peach fuzzer"}]}
+{"id": "q235", "text": "وش فايدة PowerSploit؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "powersploit"}]}
+{"id": "q236", "text": "ابغى اعرف وش هي Radamsa", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "radamsa"}]}
+{"id": "q237", "text": "شنو وظيفة SearchSploit؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "searchsploit"}]}
+{"id": "q238", "text": "Give me information about SharpHound", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sharphound"}]}
+{"id": "q239", "text": "ايش تسوي Smbclient بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "smbclient"}]}
+{"id": "q240", "text": "صف لي أداة Smbmap", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "smbmap"}]}
+{"id": "q241", "text": "ما هي أداة Syzkaller؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "syzkaller"}]}
+{"id": "q242", "text": "متى تستخدم أداة TriforceAFL؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "triforceafl"}]}
+{"id": "q243", "text": "أحتاج معلومات عن WinPEAS", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "winpeas"}]}
+{"id": "q244", "text": "ما وظيفة أداة dc3dd؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dc3dd"}]}
+{"id": "q245", "text": "طلعني على dcfldd", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dcfldd"}]}
+{"id": "q246", "text": "ايش تسوي ddrescue بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ddrescue"}]}
+{"id": "q247", "text": "متى تستخدم أداة Guymager؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "guymager"}]}
+{"id": "q248", "text": "ايش تسوي Scalpel بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "scalpel"}]}
+{"id": "q249", "text": "أحتاج معلومات عن TestDisk", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "testdisk"}]}
+{"id": "q250", "text": "What is Autopsy?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "autopsy"}]}
+{"id": "q251", "text": "ما الذي تفعله Belkasoft Evidence Center؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "belkasoft evidence center"}]}
+{"id": "q252", "text": "What does BlackLight do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "blacklight"}]}
+{"id": "q253", "text": "What is Bulk Extractor used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bulk extractor"}]}
+{"id": "q254", "text": "أخبرني عن أداة Cellebrite UFED", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cellebrite ufed"}]}
+{"id": "q255", "text": "أريد معرفة المزيد عن Chainsaw", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "chainsaw"}]}
+{"id": "q256", "text": "شنو وظيفة Colasoft Capsa؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "colasoft capsa"}]}
+{"id": "q257", "text": "Give me information about Cortex", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cortex"}]}
+{"id": "q258", "text": "Give me information about Elcomsoft Forensic Disk Decryptor", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "elcomsoft forensic disk decryptor"}]}
+{"id": "q259", "text": "أحتاج معلومات عن EnCase", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "encase"}]}
+{"id": "q260", "text": "وش فايدة EvtxECmd؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "evtxecmd"}]}
+{"id": "q261", "text": "Can you explain what ExifTool is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "exiftool"}]}
+{"id": "q262", "text": "ما الذي تفعله FTK Imager؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ftk imager"}]}
+{"id": "q263", "text": "صف لي أداة GRR", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "grr"}]}
+{"id": "q264", "text": "عرفني على أداة Hayabusa", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hayabusa"}]}
+{"id": "q265", "text": "أحتاج معلومات عن KAPE", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kape"}]}
+{"id": "q266", "text": "I need details about Magnet AXIOM", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "magnet axiom"}]}
+{"id": "q267", "text": "هل يمكنك إخباري عن MemProcFS؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "memprocfs"}]}
+{"id": "q268", "text": "معلومات عن MISP لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "misp"}]}
+{"id": "q269", "text": "What is OpenCTI?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "opencti"}]}
+{"id": "q270", "text": "هل يمكنك إخباري عن Osquery؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "osquery"}]}
+{"id": "q271", "text": "ما وظيفة أداة Oxygen Forensic؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "oxygen forensic"}]}
+{"id": "q272", "text": "What is Paraben E3?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "paraben e3"}]}
+{"id": "q273", "text": "شنو وظيفة Passware Kit Forensic؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "passware kit forensic"}]}
+{"id": "q274", "text": "ما الذي تفعله Redline؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "redline"}]}
+{"id": "q275", "text": "What is RegRipper used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "regripper"}]}
+{"id": "q276", "text": "What is Rekall?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "rekall"}]}
+{"id": "q277", "text": "صف لي أداة SANS SIFT Workstation", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sans sift workstation"}]}
+{"id": "q278", "text": "طلعني على Sigma", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sigma"}]}
+{"id": "q279", "text": "أريد معرفة المزيد عن Sleuth Kit", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sleuth kit"}]}
+{"id": "q280", "text": "أعطني معلومات عن أداة TheHive", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "thehive"}]}
+{"id": "q281", "text": "I need details about Timeline Explorer", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "timeline explorer"}]}
+{"id": "q282", "text": "What is Volatility Workbench?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "volatility workbench"}]}
+{"id": "q283", "text": "أخبرني عن أداة X-Ways Forensics", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "x-ways forensics"}]}
+{"id": "q284", "text": "What is FuzzBench?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "fuzzbench"}]}
+{"id": "q285", "text": "Give me information about OSS-Fuzz", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "oss-fuzz"}]}
+{"id": "q286", "text": "عرفني على أداة Arduino", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "arduino"}]}
+{"id": "q287", "text": "Give me information about Banana Pi", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "banana pi"}]}
+{"id": "q288", "text": "طلعني على BeagleBoard", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "beagleboard"}]}
+{"id": "q289", "text": "Describe the BeagleBone Black tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "beaglebone black"}]}
+{"id": "q290", "text": "وش تسوية أداة Bus Pirate؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bus pirate"}]}
+{"id": "q291", "text": "صف لي أداة ChipShouter", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "chipshouter"}]}
+{"id": "q292", "text": "Give me information about ChipWhisperer", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "chipwhisperer"}]}
+{"id": "q293", "text": "وش تسوية أداة Crazyradio؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "crazyradio"}]}
+{"id": "q294", "text": "Tell me about ESP32", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "esp32"}]}
+{"id": "q295", "text": "Describe the ESP8266 tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "esp8266"}]}
+{"id": "q296", "text": "أعطني معلومات عن أداة Facedancer", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "facedancer"}]}
+{"id": "q297", "text": "زودني بمعلومات عن Firmwalker", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "firmwalker"}]}
+{"id": "q298", "text": "ايش تسوي Flipper Zero بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "flipper zero"}]}
+{"id": "q299", "text": "هل يمكنك إخباري عن FT2232H؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ft2232h"}]}
+{"id": "q300", "text": "What does FT232H do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ft232h"}]}
+{"id": "q301", "text": "عرفني على أداة Glitcher", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "glitcher"}]}
+{"id": "q302", "text": "هل يمكنك إخباري عن GreatFET؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "greatfet"}]}
+{"id": "q303", "text": "طلعني على HackRF One", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hackrf one"}]}
+{"id": "q304", "text": "Can you explain what HydraBus is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hydrabus"}]}
+{"id": "q305", "text": "زودني بمعلومات عن I2C Tools", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "i2c tools"}]}
+{"id": "q306", "text": "What does JTAGulator do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "jtagulator"}]}
+{"id": "q307", "text": "Give me information about Lattice iCEstick", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "lattice icestick"}]}
+{"id": "q308", "text": "What does LimeSDR do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "limesdr"}]}
+{"id": "q309", "text": "What is Logic Analyzer used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "logic analyzer"}]}
+{"id": "q310", "text": "وش فايدة NodeMCU؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "nodemcu"}]}
+{"id": "q311", "text": "هل يمكنك إخباري عن Nordic nRF52؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "nordic nrf52"}]}
+{"id": "q312", "text": "ما الذي تفعله Odroid؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "odroid"}]}
+{"id": "q313", "text": "Can you explain what Orange Pi is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "orange pi"}]}
+{"id": "q314", "text": "Describe the Pine64 tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pine64"}]}
+{"id": "q315", "text": "Give me information about Proxmark3", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "proxmark3"}]}
+{"id": "q316", "text": "What does Raspberry Pi do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "raspberry pi"}]}
+{"id": "q317", "text": "Tell me about Raspberry Pi Pico", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "raspberry pi pico"}]}
+{"id": "q318", "text": "ما هي أداة Saleae Logic؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "saleae logic"}]}
+{"id": "q319", "text": "أريد معرفة المزيد عن Shikra", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "shikra"}]}
+{"id": "q320", "text": "Give me information about Sigrok", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sigrok"}]}
+{"id": "q321", "text": "ايش تسوي ST Nucleo بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "st nucleo"}]}
+{"id": "q322", "text": "متى تستخدم أداة STM32 Discovery؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "stm32 discovery"}]}
+{"id": "q323", "text": "ابغى اعرف وش هي Teensy", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "teensy"}]}
+{"id": "q324", "text": "متى تستخدم أداة Tigard؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "tigard"}]}
+{"id": "q325", "text": "ايش تسوي TinyFPGA بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "tinyfpga"}]}
+{"id": "q326", "text": "ما الذي تفعله Avast؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "avast"}]}
+{"id": "q327", "text": "ايش تسوي AVG بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "avg"}]}
+{"id": "q328", "text": "ما وظيفة أداة Bitdefender؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bitdefender"}]}
+{"id": "q329", "text": "متى تستخدم أداة CaptureBAT؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "capturebat"}]}
+{"id": "q330", "text": "What does ESET do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "eset"}]}
+{"id": "q331", "text": "ابغى اعرف وش هي FLARE VM", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "flare vm"}]}
+{"id": "q332", "text": "What is Kaspersky?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kaspersky"}]}
+{"id": "q333", "text": "I need details about Malwarebytes", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "malwarebytes"}]}
+{"id": "q334", "text": "ما الذي تفعله Norton؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "norton"}]}
+{"id": "q335", "text": "شنو وظيفة Regshot؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "regshot"}]}
+{"id": "q336", "text": "وش فايدة Sandboxie؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sandboxie"}]}
+{"id": "q337", "text": "وش تسوية أداة Sophos؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sophos"}]}
+{"id": "q338", "text": "معلومات عن Trend Micro لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "trend micro"}]}
+{"id": "q339", "text": "شنو وظيفة Any.Run؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "any.run"}]}
+{"id": "q340", "text": "What is ApateDNS used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "apatedns"}]}
+{"id": "q341", "text": "ما هي أداة Capa؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "capa"}]}
+{"id": "q342", "text": "متى تستخدم أداة CAPE Sandbox؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cape sandbox"}]}
+{"id": "q343", "text": "ما الذي تفعله Cuckoo؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cuckoo"}]}
+{"id": "q344", "text": "طلعني على DRAKVUF", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "drakvuf"}]}
+{"id": "q345", "text": "لماذا نستخدم FakeNet؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "fakenet"}]}
+{"id": "q346", "text": "صف لي أداة Fakenet-NG", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "fakenet-ng"}]}
+{"id": "q347", "text": "ايش تسوي Hatching Triage بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hatching triage"}]}
+{"id": "q348", "text": "أعطني معلومات عن أداة Hybrid Analysis", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hybrid analysis"}]}
+{"id": "q349", "text": "What is INetSim used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "inetsim"}]}
+{"id": "q350", "text": "زودني بمعلومات عن Intezer Analyze", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "intezer analyze"}]}
+{"id": "q351", "text": "What does Limon do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "limon"}]}
+{"id": "q352", "text": "ما الذي تفعله Noriben؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "noriben"}]}
+{"id": "q353", "text": "ما الذي تفعله ProcDOT؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "procdot"}]}
+{"id": "q354", "text": "شنو وظيفة REMnux؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "remnux"}]}
+{"id": "q355", "text": "Give me information about VirusTotal", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "virustotal"}]}
+{"id": "q356", "text": "What is VMRay used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "vmray"}]}
+{"id": "q357", "text": "عرفني على أداة Volatility", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "volatility"}]}
+{"id": "q358", "text": "What is Volatility3?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "volatility3"}]}
+{"id": "q359", "text": "وش تسوية أداة YARA-X؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "yara-x"}]}
+{"id": "q360", "text": "ما الذي تفعله AAPT؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "aapt"}]}
+{"id": "q361", "text": "وش تسوية أداة AAPT2؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "aapt2"}]}
+{"id": "q362", "text": "أخبرني عن أداة AltStore", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "altstore"}]}
+{"id": "q363", "text": "Can you explain what AndroBugs is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "androbugs"}]}
+{"id": "q364", "text": "ما وظيفة أداة Android Tamer؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "android tamer"}]}
+{"id": "q365", "text": "صف لي أداة AndroPyTool", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "andropytool"}]}
+{"id": "q366", "text": "وش تسوية أداة Apk2Gold؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "apk2gold"}]}
+{"id": "q367", "text": "وش تسوية أداة ApkAnalyser؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "apkanalyser"}]}
+{"id": "q368", "text": "Tell me about APKSigner", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "apksigner"}]}
+{"id": "q369", "text": "وش تسوية أداة APKTool؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "apktool"}]}
+{"id": "q370", "text": "أحتاج معلومات عن AppMon", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "appmon"}]}
+{"id": "q371", "text": "What is AppUse?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "appuse"}]}
+{"id": "q372", "text": "أريد معرفة المزيد عن ClassyShark", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "classyshark"}]}
+{"id": "q373", "text": "وش فايدة Corellium؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "corellium"}]}
+{"id": "q374", "text": "Give me information about Cydia Impactor", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cydia impactor"}]}
+{"id": "q375", "text": "ما وظيفة أداة Cydia Substrate؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cydia substrate"}]}
+{"id": "q376", "text": "What is DexGuard used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dexguard"}]}
+{"id": "q377", "text": "Tell me about DroidBox", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "droidbox"}]}
+{"id": "q378", "text": "ما وظيفة أداة Droidlysis؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "droidlysis"}]}
+{"id": "q379", "text": "ما هي أداة Drozer؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "drozer"}]}
+{"id": "q380", "text": "هل يمكنك إخباري عن Genymotion؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "genymotion"}]}
+{"id": "q381", "text": "هل يمكنك إخباري عن Guardsquare؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "guardsquare"}]}
+{"id": "q382", "text": "أخبرني عن أداة House", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "house"}]}
+{"id": "q383", "text": "وش تسوية أداة iNalyzer؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "inalyzer"}]}
+{"id": "q384", "text": "ما الذي تفعله Jadx؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "jadx"}]}
+{"id": "q385", "text": "أريد معرفة المزيد عن Jarsigner", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "jarsigner"}]}
+{"id": "q386", "text": "زودني بمعلومات عن Keytool", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "keytool"}]}
+{"id": "q387", "text": "طلعني على Mercury", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "mercury"}]}
+{"id": "q388", "text": "أريد معرفة المزيد عن Needle", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "needle"}]}
+{"id": "q389", "text": "What is NowSecure used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "nowsecure"}]}
+{"id": "q390", "text": "زودني بمعلومات عن Objection", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "objection"}]}
+{"id": "q391", "text": "أخبرني عن أداة ProGuard", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "proguard"}]}
+{"id": "q392", "text": "وش تسوية أداة Quark Engine؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "quark engine"}]}
+{"id": "q393", "text": "I need details about R2frida", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "r2frida"}]}
+{"id": "q394", "text": "وش فايدة R8؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "r8"}]}
+{"id": "q395", "text": "متى تستخدم أداة Runtime Mobile Security؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "runtime mobile security"}]}
+{"id": "q396", "text": "ابغى اعرف وش هي Scrcpy", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "scrcpy"}]}
+{"id": "q397", "text": "Describe the Smali tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "smali"}]}
+{"id": "q398", "text": "ايش تسوي Zipalign بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "zipalign"}]}
+{"id": "q399", "text": "وش فايدة Advanced IP Scanner؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "advanced ip scanner"}]}
+{"id": "q400", "text": "أخبرني عن أداة Aircrack-ng", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "aircrack-ng"}]}
+{"id": "q401", "text": "ما وظيفة أداة Aireplay-ng؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "aireplay-ng"}]}
+{"id": "q402", "text": "Can you explain what Airgeddon is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "airgeddon"}]}
+{"id": "q403", "text": "ايش تسوي Airodump-ng بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "airodump-ng"}]}
+{"id": "q404", "text": "متى تستخدم أداة Angry IP Scanner؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "angry ip scanner"}]}
+{"id": "q405", "text": "Describe the Arkime tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "arkime"}]}
+{"id": "q406", "text": "ايش تسوي Arping بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "arping"}]}
+{"id": "q407", "text": "ايش تسوي Bettercap بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bettercap"}]}
+{"id": "q408", "text": "معلومات عن Bully لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bully"}]}
+{"id": "q409", "text": "ابغى اعرف وش هي Cryptcat", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cryptcat"}]}
+{"id": "q410", "text": "أحتاج معلومات عن Dnsmasq", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dnsmasq"}]}
+{"id": "q411", "text": "ايش تسوي Eaphammer بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "eaphammer"}]}
+{"id": "q412", "text": "What is Ettercap used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ettercap"}]}
+{"id": "q413", "text": "وش تسوية أداة Fern WiFi Cracker؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "fern wifi cracker"}]}
+{"id": "q414", "text": "أحتاج معلومات عن Fing", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "fing"}]}
+{"id": "q415", "text": "What is Fping?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "fping"}]}
+{"id": "q416", "text": "ايش تسوي Hostapd بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hostapd"}]}
+{"id": "q417", "text": "What is Hping3 used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hping3"}]}
+{"id": "q418", "text": "وش فايدة Iperf3؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "iperf3"}]}
+{"id": "q419", "text": "ما الذي تفعله Loki؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "loki"}]}
+{"id": "q420", "text": "ما الذي تفعله MacChanger؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "macchanger"}]}
+{"id": "q421", "text": "شنو وظيفة Masscan؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "masscan"}]}
+{"id": "q422", "text": "Describe the MTR tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "mtr"}]}
+{"id": "q423", "text": "زودني بمعلومات عن Nbtscan", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "nbtscan"}]}
+{"id": "q424", "text": "معلومات عن Nemesis لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "nemesis"}]}
+{"id": "q425", "text": "طلعني على Nessus Essentials", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "nessus essentials"}]}
+{"id": "q426", "text": "ما الذي تفعله Netcat؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "netcat"}]}
+{"id": "q427", "text": "شنو وظيفة NetworkMiner؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "networkminer"}]}
+{"id": "q428", "text": "معلومات عن Nmap لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "nmap"}]}
+{"id": "q429", "text": "شنو وظيفة Nping؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "nping"}]}
+{"id": "q430", "text": "أريد معرفة المزيد عن Ntopng", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ntopng"}]}
+{"id": "q431", "text": "أعطني معلومات عن أداة Ostinato", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ostinato"}]}
+{"id": "q432", "text": "I need details about Packet Sender", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "packet sender"}]}
+{"id": "q433", "text": "لماذا نستخدم PackETH؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "packeth"}]}
+{"id": "q434", "text": "Can you explain what PRTG Network Monitor is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "prtg network monitor"}]}
+{"id": "q435", "text": "ما وظيفة أداة Reaver؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "reaver"}]}
+{"id": "q436", "text": "Give me information about RustScan", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "rustscan"}]}
+{"id": "q437", "text": "هل يمكنك إخباري عن Sbd؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sbd"}]}
+{"id": "q438", "text": "أخبرني عن أداة Scapy", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "scapy"}]}
+{"id": "q439", "text": "Give me information about Socat", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "socat"}]}
+{"id": "q440", "text": "معلومات عن SolarWinds Network Performance Monitor لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "solarwinds network performance monitor"}]}
+{"id": "q441", "text": "ايش تسوي Stenographer بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "stenographer"}]}
+{"id": "q442", "text": "What is Suricata used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "suricata"}]}
+{"id": "q443", "text": "أحتاج معلومات عن Tcpreplay", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "tcpreplay"}]}
+{"id": "q444", "text": "ايش تسوي Tcprewrite بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "tcprewrite"}]}
+{"id": "q445", "text": "أخبرني عن أداة Tcptrace", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "tcptrace"}]}
+{"id": "q446", "text": "Tell me about Termshark", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "termshark"}]}
+{"id": "q447", "text": "What does Unicornscan do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "unicornscan"}]}
+{"id": "q448", "text": "ابغى اعرف وش هي Wifiphisher", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "wifiphisher"}]}
+{"id": "q449", "text": "What does Wifite do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "wifite"}]}
+{"id": "q450", "text": "ابغى اعرف وش هي Wireshark", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "wireshark"}]}
+{"id": "q451", "text": "What does Yersinia do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "yersinia"}]}
+{"id": "q452", "text": "طلعني على Zabbix", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "zabbix"}]}
+{"id": "q453", "text": "I need details about Zeek", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "zeek"}]}
+{"id": "q454", "text": "هل يمكنك إخباري عن ZGrab؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "zgrab"}]}
+{"id": "q455", "text": "زودني بمعلومات عن AbuseIPDB", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "abuseipdb"}]}
+{"id": "q456", "text": "أريد معرفة المزيد عن AlienVault OTX", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "alienvault otx"}]}
+{"id": "q457", "text": "Can you explain what Altdns is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "altdns"}]}
+{"id": "q458", "text": "ما هي أداة Amass؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "amass"}]}
+{"id": "q459", "text": "معلومات عن Aquatone لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "aquatone"}]}
+{"id": "q460", "text": "متى تستخدم أداة Bbot؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bbot"}]}
+{"id": "q461", "text": "هل يمكنك إخباري عن BinaryEdge؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "binaryedge"}]}
+{"id": "q462", "text": "صف لي أداة BuiltWith", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "builtwith"}]}
+{"id": "q463", "text": "طلعني على Chaos Dataset", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "chaos dataset"}]}
+{"id": "q464", "text": "What does CloudBrute do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cloudbrute"}]}
+{"id": "q465", "text": "Tell me about CloudFlair", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cloudflair"}]}
+{"id": "q466", "text": "معلومات عن CrimeFlare لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "crimeflare"}]}
+{"id": "q467", "text": "صف لي أداة CTFR", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ctfr"}]}
+{"id": "q468", "text": "Can you explain what Dig is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dig"}]}
+{"id": "q469", "text": "ابغى اعرف وش هي Dnsbrute", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dnsbrute"}]}
+{"id": "q470", "text": "متى تستخدم أداة DNSDumpster؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dnsdumpster"}]}
+{"id": "q471", "text": "هل يمكنك إخباري عن DNSRecon؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dnsrecon"}]}
+{"id": "q472", "text": "شنو وظيفة DnsTwist؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dnstwist"}]}
+{"id": "q473", "text": "هل يمكنك إخباري عن DNSx؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dnsx"}]}
+{"id": "q474", "text": "أعطني معلومات عن أداة Domained", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "domained"}]}
+{"id": "q475", "text": "هل يمكنك إخباري عن EmailHarvester؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "emailharvester"}]}
+{"id": "q476", "text": "زودني بمعلومات عن Fierce", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "fierce"}]}
+{"id": "q477", "text": "متى تستخدم أداة FinalRecon؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "finalrecon"}]}
+{"id": "q478", "text": "عرفني على أداة FOCA", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "foca"}]}
+{"id": "q479", "text": "Can you explain what Ghunt is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ghunt"}]}
+{"id": "q480", "text": "What does GitGuardian do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "gitguardian"}]}
+{"id": "q481", "text": "وش فايدة Gitleaks؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "gitleaks"}]}
+{"id": "q482", "text": "صف لي أداة Gospider", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "gospider"}]}
+{"id": "q483", "text": "What does Gowitness do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "gowitness"}]}
+{"id": "q484", "text": "هل يمكنك إخباري عن GreyNoise؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "greynoise"}]}
+{"id": "q485", "text": "شنو وظيفة Hakrevdns؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hakrevdns"}]}
+{"id": "q486", "text": "طلعني على Holehe", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "holehe"}]}
+{"id": "q487", "text": "أعطني معلومات عن أداة Hunter", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hunter"}]}
+{"id": "q488", "text": "ما وظيفة أداة Infoga؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "infoga"}]}
+{"id": "q489", "text": "Describe the IntelX tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "intelx"}]}
+{"id": "q490", "text": "ابغى اعرف وش هي Interactsh", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "interactsh"}]}
+{"id": "q491", "text": "هل يمكنك إخباري عن LeakIX؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "leakix"}]}
+{"id": "q492", "text": "ابغى اعرف وش هي Metagoofil", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "metagoofil"}]}
+{"id": "q493", "text": "I need details about Naabu", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "naabu"}]}
+{"id": "q494", "text": "Describe the Netcraft tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "netcraft"}]}
+{"id": "q495", "text": "شنو وظيفة Osmedeus؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "osmedeus"}]}
+{"id": "q496", "text": "ما الذي تفعله PassiveTotal؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "passivetotal"}]}
+{"id": "q497", "text": "What is Photon?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "photon"}]}
+{"id": "q498", "text": "أخبرني عن أداة Puredns", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "puredns"}]}
+{"id": "q499", "text": "صف لي أداة ReconFTW", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "reconftw"}]}
+{"id": "q500", "text": "لماذا نستخدم RiskIQ؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "riskiq"}]}
+{"id": "q501", "text": "شنو وظيفة SecurityTrails؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "securitytrails"}]}
+{"id": "q502", "text": "What does Sherlock do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sherlock"}]}
+{"id": "q503", "text": "ما الذي تفعله ShuffleDNS؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "shuffledns"}]}
+{"id": "q504", "text": "ابغى اعرف وش هي SpiderFoot", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "spiderfoot"}]}
+{"id": "q505", "text": "ابغى اعرف وش هي Striker", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "striker"}]}
+{"id": "q506", "text": "وش فايدة Subdomainizer؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "subdomainizer"}]}
+{"id": "q507", "text": "طلعني على Subfinder", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "subfinder"}]}
+{"id": "q508", "text": "What is Subscraper used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "subscraper"}]}
+{"id": "q509", "text": "Can you explain what Subzy is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "subzy"}]}
+{"id": "q510", "text": "ما وظيفة أداة Sudomy؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sudomy"}]}
+{"id": "q511", "text": "What does Unfurl do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "unfurl"}]}
+{"id": "q512", "text": "Tell me about UrlCrazy", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "urlcrazy"}]}
+{"id": "q513", "text": "What is URLScan.io used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "urlscan.io"}]}
+{"id": "q514", "text": "What is ViewDNS used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "viewdns"}]}
+{"id": "q515", "text": "ما الذي تفعله Waybackurls؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "waybackurls"}]}
+{"id": "q516", "text": "Give me information about WhatWeb", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "whatweb"}]}
+{"id": "q517", "text": "عرفني على أداة Whois", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "whois"}]}
+{"id": "q518", "text": "هل يمكنك إخباري عن WhoisXML API؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "whoisxml api"}]}
+{"id": "q519", "text": "وش فايدة Bytecode Viewer؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bytecode viewer"}]}
+{"id": "q520", "text": "متى تستخدم أداة CFR؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cfr"}]}
+{"id": "q521", "text": "أريد معرفة المزيد عن Dependency Walker", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dependency walker"}]}
+{"id": "q522", "text": "عرفني على أداة dotPeek", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dotpeek"}]}
+{"id": "q523", "text": "ابغى اعرف وش هي Fernflower", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "fernflower"}]}
+{"id": "q524", "text": "أحتاج معلومات عن Hiew", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hiew"}]}
+{"id": "q525", "text": "زودني بمعلومات عن HT Editor", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ht editor"}]}
+{"id": "q526", "text": "Tell me about ILSpy", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ilspy"}]}
+{"id": "q527", "text": "ايش تسوي PE-Bear بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pe-bear"}]}
+{"id": "q528", "text": "متى تستخدم أداة PEview؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "peview"}]}
+{"id": "q529", "text": "أخبرني عن أداة Resource Hacker", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "resource hacker"}]}
+{"id": "q530", "text": "ما هي أداة 010 Editor؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "010 editor"}]}
+{"id": "q531", "text": "أخبرني عن أداة Angr", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "angr"}]}
+{"id": "q532", "text": "Tell me about Autoruns", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "autoruns"}]}
+{"id": "q533", "text": "I need details about BAP", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bap"}]}
+{"id": "q534", "text": "طلعني على Binwalk", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "binwalk"}]}
+{"id": "q535", "text": "ابغى اعرف وش هي Bless", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bless"}]}
+{"id": "q536", "text": "ابغى اعرف وش هي Boomerang", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "boomerang"}]}
+{"id": "q537", "text": "وش تسوية أداة Capstone؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "capstone"}]}
+{"id": "q538", "text": "هل يمكنك إخباري عن Cheat Engine؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cheat engine"}]}
+{"id": "q539", "text": "ايش تسوي checksec بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "checksec"}]}
+{"id": "q540", "text": "عرفني على أداة Cutter", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cutter"}]}
+{"id": "q541", "text": "Give me information about CyberChef", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cyberchef"}]}
+{"id": "q542", "text": "What is Detect It Easy?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "detect it easy"}]}
+{"id": "q543", "text": "ما هي أداة dnSpy؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dnspy"}]}
+{"id": "q544", "text": "ابغى اعرف وش هي GDB GEF", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "gdb gef"}]}
+{"id": "q545", "text": "Can you explain what GHex is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ghex"}]}
+{"id": "q546", "text": "زودني بمعلومات عن Hollows Hunter", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hollows hunter"}]}
+{"id": "q547", "text": "صف لي أداة Hopper", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hopper"}]}
+{"id": "q548", "text": "أعطني معلومات عن أداة HxD", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hxd"}]}
+{"id": "q549", "text": "ما الذي تفعله IDA Freeware؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ida freeware"}]}
+{"id": "q550", "text": "ما الذي تفعله ImHex؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "imhex"}]}
+{"id": "q551", "text": "أريد معرفة المزيد عن Immunity Debugger", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "immunity debugger"}]}
+{"id": "q552", "text": "أعطني معلومات عن أداة JD-GUI", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "jd-gui"}]}
+{"id": "q553", "text": "ما وظيفة أداة JEB؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "jeb"}]}
+{"id": "q554", "text": "وش فايدة KLEE؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "klee"}]}
+{"id": "q555", "text": "معلومات عن Krakatau لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "krakatau"}]}
+{"id": "q556", "text": "وش فايدة Manticore؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "manticore"}]}
+{"id": "q557", "text": "شنو وظيفة OllyDbg؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ollydbg"}]}
+{"id": "q558", "text": "ما الذي تفعله OpenOCD؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "openocd"}]}
+{"id": "q559", "text": "صف لي أداة Peda", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "peda"}]}
+{"id": "q560", "text": "What is PEStudio used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pestudio"}]}
+{"id": "q561", "text": "What is Process Explorer used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "process explorer"}]}
+{"id": "q562", "text": "Describe the Process Monitor tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "process monitor"}]}
+{"id": "q563", "text": "What does Procyon do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "procyon"}]}
+{"id": "q564", "text": "Give me information about pwndbg", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pwndbg"}]}
+{"id": "q565", "text": "طلعني على pwntools", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pwntools"}]}
+{"id": "q566", "text": "أخبرني عن أداة RetDec", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "retdec"}]}
+{"id": "q567", "text": "هل يمكنك إخباري عن Rizin؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "rizin"}]}
+{"id": "q568", "text": "What does ROPgadget do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ropgadget"}]}
+{"id": "q569", "text": "أحتاج معلومات عن ropper", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ropper"}]}
+{"id": "q570", "text": "أخبرني عن أداة Snowman", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "snowman"}]}
+{"id": "q571", "text": "وش تسوية أداة Speakeasy؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "speakeasy"}]}
+{"id": "q572", "text": "Tell me about Sysmon", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sysmon"}]}
+{"id": "q573", "text": "Describe the Triton tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "triton"}]}
+{"id": "q574", "text": "ايش تسوي Unicorn Engine بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "unicorn engine"}]}
+{"id": "q575", "text": "أعطني معلومات عن أداة UnpacMe", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "unpacme"}]}
+{"id": "q576", "text": "وش فايدة WinDbg؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "windbg"}]}
+{"id": "q577", "text": "What does x64dbg do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "x64dbg"}]}
+{"id": "q578", "text": "عرفني على أداة Bandit", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bandit"}]}
+{"id": "q579", "text": "متى تستخدم أداة Bearer؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bearer"}]}
+{"id": "q580", "text": "ايش تسوي Brakeman بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "brakeman"}]}
+{"id": "q581", "text": "هل يمكنك إخباري عن Checkmarx؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "checkmarx"}]}
+{"id": "q582", "text": "أريد معرفة المزيد عن Clang Static Analyzer", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "clang static analyzer"}]}
+{"id": "q583", "text": "Give me information about Clang-Tidy", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "clang-tidy"}]}
+{"id": "q584", "text": "ما الذي تفعله Codacy؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "codacy"}]}
+{"id": "q585", "text": "Tell me about CodeChecker", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "codechecker"}]}
+{"id": "q586", "text": "ايش تسوي CodeQL بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "codeql"}]}
+{"id": "q587", "text": "Describe the Coverity tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "coverity"}]}
+{"id": "q588", "text": "Describe the Cppcheck tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cppcheck"}]}
+{"id": "q589", "text": "ما الذي تفعله DeepCode؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "deepcode"}]}
+{"id": "q590", "text": "هل يمكنك إخباري عن FindSecBugs؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "findsecbugs"}]}
+{"id": "q591", "text": "What is Flake8?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "flake8"}]}
+{"id": "q592", "text": "طلعني على Flawfinder", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "flawfinder"}]}
+{"id": "q593", "text": "Give me information about Flow", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "flow"}]}
+{"id": "q594", "text": "أعطني معلومات عن أداة Gosec", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "gosec"}]}
+{"id": "q595", "text": "What is Horusec?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "horusec"}]}
+{"id": "q596", "text": "What does Infer do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "infer"}]}
+{"id": "q597", "text": "ما وظيفة أداة Joern؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "joern"}]}
+{"id": "q598", "text": "Give me information about JSLint", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "jslint"}]}
+{"id": "q599", "text": "أعطني معلومات عن أداة KICS", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kics"}]}
+{"id": "q600", "text": "ما الذي تفعله Klocwork؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "klocwork"}]}
+{"id": "q601", "text": "معلومات عن MyPy لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "mypy"}]}
+{"id": "q602", "text": "أحتاج معلومات عن PVS-Studio", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pvs-studio"}]}
+{"id": "q603", "text": "عرفني على أداة Pylint", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pylint"}]}
+{"id": "q604", "text": "لماذا نستخدم Pysa؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pysa"}]}
+{"id": "q605", "text": "وش فايدة RATS؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "rats"}]}
+{"id": "q606", "text": "أريد معرفة المزيد عن Ruff", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ruff"}]}
+{"id": "q607", "text": "عرفني على أداة Semgrep", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "semgrep"}]}
+{"id": "q608", "text": "What does SonarLint do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sonarlint"}]}
+{"id": "q609", "text": "Can you explain what SonarQube is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sonarqube"}]}
+{"id": "q610", "text": "أعطني معلومات عن أداة TSLint", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "tslint"}]}
+{"id": "q611", "text": "وش فايدة Veracode؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "veracode"}]}
+{"id": "q612", "text": "ما هي أداة Anchore؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "anchore"}]}
+{"id": "q613", "text": "أحتاج معلومات عن AuditJS", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "auditjs"}]}
+{"id": "q614", "text": "Can you explain what Black Duck is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "black duck"}]}
+{"id": "q615", "text": "What does Bundler Audit do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "bundler audit"}]}
+{"id": "q616", "text": "What is CycloneDX CLI used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cyclonedx cli"}]}
+{"id": "q617", "text": "What is Dependabot used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dependabot"}]}
+{"id": "q618", "text": "ايش تسوي Deps.dev بالضبط؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "deps.dev"}]}
+{"id": "q619", "text": "معلومات عن FOSSA لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "fossa"}]}
+{"id": "q620", "text": "What does GuardDog do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "guarddog"}]}
+{"id": "q621", "text": "ما وظيفة أداة JFrog Xray؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "jfrog xray"}]}
+{"id": "q622", "text": "ما وظيفة أداة LicenseChecker؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "licensechecker"}]}
+{"id": "q623", "text": "شنو وظيفة Mend؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "mend"}]}
+{"id": "q624", "text": "ما وظيفة أداة Nsp؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "nsp"}]}
+{"id": "q625", "text": "زودني بمعلومات عن OSS Index", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "oss index"}]}
+{"id": "q626", "text": "صف لي أداة OSV Scanner", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "osv scanner"}]}
+{"id": "q627", "text": "وش فايدة OWASP Dependency-Check؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "owasp dependency-check"}]}
+{"id": "q628", "text": "ما وظيفة أداة Pip-Audit؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "pip-audit"}]}
+{"id": "q629", "text": "ما الذي تفعله Renovate؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "renovate"}]}
+{"id": "q630", "text": "وش تسوية أداة Retire.js؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "retire.js"}]}
+{"id": "q631", "text": "صف لي أداة Safety", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "safety"}]}
+{"id": "q632", "text": "هل يمكنك إخباري عن Socket؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "socket"}]}
+{"id": "q633", "text": "زودني بمعلومات عن SonaType Nexus", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sonatype nexus"}]}
+{"id": "q634", "text": "I need details about SPDX Tools", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "spdx tools"}]}
+{"id": "q635", "text": "Give me information about Syft", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "syft"}]}
+{"id": "q636", "text": "وش تسوية أداة Acunetix؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "acunetix"}]}
+{"id": "q637", "text": "عرفني على أداة AngryFuzzer", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "angryfuzzer"}]}
+{"id": "q638", "text": "ابغى اعرف وش هي AppSpider", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "appspider"}]}
+{"id": "q639", "text": "Tell me about Arachni", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "arachni"}]}
+{"id": "q640", "text": "I need details about BruteXSS", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "brutexss"}]}
+{"id": "q641", "text": "ما الذي تفعله Burp Suite؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "burp suite"}]}
+{"id": "q642", "text": "صف لي أداة Caido", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "caido"}]}
+{"id": "q643", "text": "ابغى اعرف وش هي CMSeek", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cmseek"}]}
+{"id": "q644", "text": "ابغى اعرف وش هي Corsy", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "corsy"}]}
+{"id": "q645", "text": "Describe the CRLFsuite tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "crlfsuite"}]}
+{"id": "q646", "text": "ابغى اعرف وش هي Dalfox", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dalfox"}]}
+{"id": "q647", "text": "ابغى اعرف وش هي Dirb", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dirb"}]}
+{"id": "q648", "text": "Give me information about Dirsearch", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "dirsearch"}]}
+{"id": "q649", "text": "What does DrupalScan do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "drupalscan"}]}
+{"id": "q650", "text": "طلعني على Feroxbuster", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "feroxbuster"}]}
+{"id": "q651", "text": "متى تستخدم أداة ffuf؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ffuf"}]}
+{"id": "q652", "text": "طلعني على Fimap", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "fimap"}]}
+{"id": "q653", "text": "أحتاج معلومات عن Ghauri", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ghauri"}]}
+{"id": "q654", "text": "Can you explain what Gobuster is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "gobuster"}]}
+{"id": "q655", "text": "متى تستخدم أداة Gopherus؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "gopherus"}]}
+{"id": "q656", "text": "ما وظيفة أداة HCL AppScan؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "hcl appscan"}]}
+{"id": "q657", "text": "Describe the Invicti tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "invicti"}]}
+{"id": "q658", "text": "أعطني معلومات عن أداة Jaeles", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "jaeles"}]}
+{"id": "q659", "text": "ما وظيفة أداة JoomScan؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "joomscan"}]}
+{"id": "q660", "text": "I need details about Kadimus", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kadimus"}]}
+{"id": "q661", "text": "ما هي أداة LFI Suite؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "lfi suite"}]}
+{"id": "q662", "text": "What is LFIFreak used for?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "lfifreak"}]}
+{"id": "q663", "text": "I need details about LinkFinder", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "linkfinder"}]}
+{"id": "q664", "text": "أعطني معلومات عن أداة mitmproxy", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "mitmproxy"}]}
+{"id": "q665", "text": "Give me information about Mongo Audit", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "mongo audit"}]}
+{"id": "q666", "text": "I need details about Netsparker", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "netsparker"}]}
+{"id": "q667", "text": "وش فايدة Nikto؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "nikto"}]}
+{"id": "q668", "text": "طلعني على NoSQLMap", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "nosqlmap"}]}
+{"id": "q669", "text": "ما الذي تفعله OWASP ZAP؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "owasp zap"}]}
+{"id": "q670", "text": "وش تسوية أداة ParamSpider؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "paramspider"}]}
+{"id": "q671", "text": "What is PayloadAllTheThings?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "payloadallthethings"}]}
+{"id": "q672", "text": "Describe the Rapid7 InsightAppSec tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "rapid7 insightappsec"}]}
+{"id": "q673", "text": "Describe the SecretFinder tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "secretfinder"}]}
+{"id": "q674", "text": "What does Skipfish do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "skipfish"}]}
+{"id": "q675", "text": "معلومات عن Smuggler لو تكرمت", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "smuggler"}]}
+{"id": "q676", "text": "متى تستخدم أداة Sqlninja؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sqlninja"}]}
+{"id": "q677", "text": "وش فايدة SSRF Tester؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ssrf tester"}]}
+{"id": "q678", "text": "أحتاج معلومات عن SSRFmap", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ssrfmap"}]}
+{"id": "q679", "text": "متى تستخدم أداة Uniscan؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "uniscan"}]}
+{"id": "q680", "text": "صف لي أداة W3af", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "w3af"}]}
+{"id": "q681", "text": "Describe the Wapiti tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "wapiti"}]}
+{"id": "q682", "text": "صف لي أداة WebInspect", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "webinspect"}]}
+{"id": "q683", "text": "ما وظيفة أداة Wfuzz؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "wfuzz"}]}
+{"id": "q684", "text": "What is XSpear?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "xspear"}]}
+{"id": "q685", "text": "متى تستخدم أداة XSSer؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "xsser"}]}
+{"id": "q686", "text": "زودني بمعلومات عن XSSHunter", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "xsshunter"}]}
+{"id": "q687", "text": "Can you explain what XSSMap is?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "xssmap"}]}
+{"id": "q688", "text": "طلعني على Brute Ratel", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "brute ratel"}]}
+{"id": "q689", "text": "شنو وظيفة Chisel؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "chisel"}]}
+{"id": "q690", "text": "أريد معرفة المزيد عن Cobalt Strike", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "cobalt strike"}]}
+{"id": "q691", "text": "Describe the Covenant tool", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "covenant"}]}
+{"id": "q692", "text": "زودني بمعلومات عن FRP", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "frp"}]}
+{"id": "q693", "text": "ما وظيفة أداة Havoc؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "havoc"}]}
+{"id": "q694", "text": "ما هي أداة Kekeo؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "kekeo"}]}
+{"id": "q695", "text": "شنو وظيفة Ligolo-ng؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "ligolo-ng"}]}
+{"id": "q696", "text": "لماذا نستخدم Mythic؟", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "mythic"}]}
+{"id": "q697", "text": "صف لي أداة PsExec", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "psexec"}]}
+{"id": "q698", "text": "Tell me about Rubeus", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "rubeus"}]}
+{"id": "q699", "text": "زودني بمعلومات عن SharpChisel", "language": "ar", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sharpchisel"}]}
+{"id": "q700", "text": "What does Sliver do?", "language": "en", "intent": "tool_lookup", "entities": [{"type": "tool", "id": "sliver"}]}
+{"id": "q701", "text": "أيهما أعمق LinPEAS أو Metasploit؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "linpeas"}, {"type": "tool", "id": "metasploit"}]}
+{"id": "q702", "text": "قارن بين Dirsearch وDrupalScan", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "dirsearch"}, {"type": "tool", "id": "drupalscan"}]}
+{"id": "q703", "text": "وش الفرق بين Meilisearch وMilvus؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "meilisearch"}, {"type": "tool", "id": "milvus"}]}
+{"id": "q704", "text": "ما الفرق بين Chainsaw وColasoft Capsa؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "chainsaw"}, {"type": "tool", "id": "colasoft capsa"}]}
+{"id": "q705", "text": "Compare Azure CLI and Cartography", "language": "en", "intent": "tool_compare", "entities": [{"type": "tool", "id": "azure cli"}, {"type": "tool", "id": "cartography"}]}
+{"id": "q706", "text": "قارن بين VeraCrypt وXortool", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "veracrypt"}, {"type": "tool", "id": "xortool"}]}
+{"id": "q707", "text": "Compare dc3dd and dcfldd", "language": "en", "intent": "tool_compare", "entities": [{"type": "tool", "id": "dc3dd"}, {"type": "tool", "id": "dcfldd"}]}
+{"id": "q708", "text": "وش الفرق بين Terrascan وTFLint؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "terrascan"}, {"type": "tool", "id": "tflint"}]}
+{"id": "q709", "text": "Compare CloudMapper and CloudSploit", "language": "en", "intent": "tool_compare", "entities": [{"type": "tool", "id": "cloudmapper"}, {"type": "tool", "id": "cloudsploit"}]}
+{"id": "q710", "text": "Compare 7zCrack and fcrackzip", "language": "en", "intent": "tool_compare", "entities": [{"type": "tool", "id": "7zcrack"}, {"type": "tool", "id": "fcrackzip"}]}
+{"id": "q711", "text": "Compare SSRF Tester and SSRFmap", "language": "en", "intent": "tool_compare", "entities": [{"type": "tool", "id": "ssrf tester"}, {"type": "tool", "id": "ssrfmap"}]}
+{"id": "q712", "text": "أيهما أعمق Snyk أو Socket؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "snyk"}, {"type": "tool", "id": "socket"}]}
+{"id": "q713", "text": "أيهما أعمق APKLeaks أو APKSigner؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "apkleaks"}, {"type": "tool", "id": "apksigner"}]}
+{"id": "q714", "text": "أيهما أعمق JanusGraph أو Kuzu؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "janusgraph"}, {"type": "tool", "id": "kuzu"}]}
+{"id": "q715", "text": "قارن بين LinkFinder وMagescan", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "linkfinder"}, {"type": "tool", "id": "magescan"}]}
+{"id": "q716", "text": "ما الفرق بين RetDec وRizin؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "retdec"}, {"type": "tool", "id": "rizin"}]}
+{"id": "q717", "text": "What is the difference between Postman and Prism?", "language": "en", "intent": "tool_compare", "entities": [{"type": "tool", "id": "postman"}, {"type": "tool", "id": "prism"}]}
+{"id": "q718", "text": "أيهما أعمق ClassyShark أو Corellium؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "classyshark"}, {"type": "tool", "id": "corellium"}]}
+{"id": "q719", "text": "Compare GHex and Ghidra", "language": "en", "intent": "tool_compare", "entities": [{"type": "tool", "id": "ghex"}, {"type": "tool", "id": "ghidra"}]}
+{"id": "q720", "text": "قارن بين VMRay وVolatility", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "vmray"}, {"type": "tool", "id": "volatility"}]}
+{"id": "q721", "text": "Compare Ghauri and Gobuster", "language": "en", "intent": "tool_compare", "entities": [{"type": "tool", "id": "ghauri"}, {"type": "tool", "id": "gobuster"}]}
+{"id": "q722", "text": "قارن بين Paraben E3 وPassware Kit Forensic", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "paraben e3"}, {"type": "tool", "id": "passware kit forensic"}]}
+{"id": "q723", "text": "Compare Gitleaks and GitRob", "language": "en", "intent": "tool_compare", "entities": [{"type": "tool", "id": "gitleaks"}, {"type": "tool", "id": "gitrob"}]}
+{"id": "q724", "text": "ما الفرق بين Frida وGenymotion؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "frida"}, {"type": "tool", "id": "genymotion"}]}
+{"id": "q725", "text": "ما الفرق بين Guymager وPhotoRec؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "guymager"}, {"type": "tool", "id": "photorec"}]}
+{"id": "q726", "text": "ما الفرق بين Unicornscan وWifiphisher؟", "language": "ar", "intent": "tool_compare", "entities": [{"type": "tool", "id": "unicornscan"}, {"type": "tool", "id": "wifiphisher"}]}
+{"id": "q727", "text": "ما مصدر هذه المعلومة؟", "language": "ar", "intent": "source_question"}
+{"id": "q728", "text": "من أين حصلت على هذه الإجابة؟", "language": "ar", "intent": "source_question"}
+{"id": "q729", "text": "What is the source of this information?", "language": "en", "intent": "source_question"}
+{"id": "q730", "text": "هل يمكنك ذكر المصدر؟", "language": "ar", "intent": "source_question"}
+{"id": "q731", "text": "From which document did you take this?", "language": "en", "intent": "source_question"}
+{"id": "q732", "text": "هل لديك مصدر لهذه المعلومة؟", "language": "ar", "intent": "no_answer_check"}
+{"id": "q733", "text": "هل توجد معلومات مؤيدة لهذا الكلام؟", "language": "ar", "intent": "no_answer_check"}
+{"id": "q734", "text": "هل يمكن الإثبات من مصدر مستقل؟", "language": "ar", "intent": "no_answer_check"}
+{"id": "q735", "text": "أعطني لمحة عامة عن أدوات الاستطلاع", "language": "ar", "intent": "general_explain"}
+{"id": "q736", "text": "اشرح بشكل عام موسوعة الأدوات", "language": "ar", "intent": "general_explain"}
+{"id": "q737", "text": "Give me an overview of the security tools catalogue", "language": "en", "intent": "general_explain"}
+{"id": "q738", "text": "ما هي مراحل اختبار الاختراق؟", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-PENTEST-001"}]}
+{"id": "q739", "text": "اشرح لي منهجية الاستطلاع في الاختبار الأمني", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-RECON-001"}]}
+{"id": "q740", "text": "كيف يتم التحقق من الثغرات في اختبار مصرح؟", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-EXPLOIT-001"}]}
+{"id": "q741", "text": "وش تسوي مرحلة ما بعد الاستغلال؟", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-POSTEX-001"}]}
+{"id": "q742", "text": "Define post-exploitation", "language": "en", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-POSTEX-001"}]}
+{"id": "q743", "text": "كيف أختبر أمان تطبيقات الهاتف؟", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-MOBILE-TEST-001"}]}
+{"id": "q744", "text": "What does scanning and enumeration mean?", "language": "en", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-SCAN-001"}]}
+{"id": "q745", "text": "اشرح طريقة اختبار الشبكات", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-NET-TEST-001"}]}
+{"id": "q746", "text": "كيف أثبت النتيجة في تقرير الاختبار؟", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-REPORT-001"}]}
+{"id": "q747", "text": "ما هي منهجية اختبار تطبيقات الويب وفق OWASP؟", "language": "ar", "intent": "concept_definition", "entities": [{"type": "concept", "id": "SEC-WEB-TEST-001"}]}
+{"id":"i-sp-fd3591eb71","text":"ما وظيفة Subfinder؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-fa3c34539a","text":"متى يُستخدم Subfinder؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-bc48469934","text":"ما الفرق بين Subfinder وAmass؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"subfinder"},{"type":"tool","id":"amass"}]}
+{"id":"i-sp-28d9130c3b","text":"ما وظيفة Amass؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"amass"}]}
+{"id":"i-sp-1ac4af5faf","text":"متى يُستخدم Amass؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"amass"}]}
+{"id":"i-sp-1df8c80c53","text":"ما الفرق بين Amass وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"amass"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-f054c5d932","text":"ما وظيفة httpx؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"httpx"}]}
+{"id":"i-sp-0b164e1f40","text":"متى يُستخدم httpx؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"httpx"}]}
+{"id":"i-sp-1b251c3bae","text":"ما الفرق بين httpx وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"httpx"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-6fb4582537","text":"ما وظيفة Naabu؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"naabu"}]}
+{"id":"i-sp-aba102dc2f","text":"متى يُستخدم Naabu؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"naabu"}]}
+{"id":"i-sp-788269922e","text":"ما الفرق بين Naabu وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"naabu"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-e145ab4b94","text":"ما وظيفة Nuclei؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"nuclei"}]}
+{"id":"i-sp-534b343fee","text":"متى يُستخدم Nuclei؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"nuclei"}]}
+{"id":"i-sp-d9e582b7a0","text":"ما الفرق بين Nuclei وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"nuclei"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-2a187ad50b","text":"ما وظيفة theHarvester؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"theharvester"}]}
+{"id":"i-sp-a37a99644d","text":"متى يُستخدم theHarvester؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"theharvester"}]}
+{"id":"i-sp-fc9c7bea95","text":"ما الفرق بين theHarvester وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"theharvester"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-bfe4bc3508","text":"ما وظيفة Shodan؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"shodan"}]}
+{"id":"i-sp-aadf32114f","text":"متى يُستخدم Shodan؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"shodan"}]}
+{"id":"i-sp-b7ccbc02df","text":"ما الفرق بين Shodan وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"shodan"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-1efafbe54f","text":"ما وظيفة Censys؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"censys"}]}
+{"id":"i-sp-c431d0d6b8","text":"متى يُستخدم Censys؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"censys"}]}
+{"id":"i-sp-4a56549146","text":"ما الفرق بين Censys وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"censys"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-6709211cc5","text":"ما وظيفة Recon-ng؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"recon-ng"}]}
+{"id":"i-sp-583b3b63d5","text":"متى يُستخدم Recon-ng؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"recon-ng"}]}
+{"id":"i-sp-1b4d6b78cb","text":"ما الفرق بين Recon-ng وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"recon-ng"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-4113424982","text":"ما وظيفة SpiderFoot؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"spiderfoot"}]}
+{"id":"i-sp-493879e2af","text":"متى يُستخدم SpiderFoot؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"spiderfoot"}]}
+{"id":"i-sp-9d63c65cfa","text":"ما الفرق بين SpiderFoot وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"spiderfoot"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-3ed4b9ddd7","text":"ما وظيفة Photon؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"photon"}]}
+{"id":"i-sp-640a0c9988","text":"متى يُستخدم Photon؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"photon"}]}
+{"id":"i-sp-2f1a617953","text":"ما الفرق بين Photon وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"photon"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-ed667d46a3","text":"ما وظيفة Sherlock؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"sherlock"}]}
+{"id":"i-sp-24f3ad1439","text":"متى يُستخدم Sherlock؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"sherlock"}]}
+{"id":"i-sp-f822464c8d","text":"ما الفرق بين Sherlock وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"sherlock"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-edcbc19413","text":"ما وظيفة Holehe؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"holehe"}]}
+{"id":"i-sp-90340ae9ef","text":"متى يُستخدم Holehe؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"holehe"}]}
+{"id":"i-sp-5531972dcf","text":"ما الفرق بين Holehe وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"holehe"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-9868f35af2","text":"ما وظيفة GHunt؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"ghunt"}]}
+{"id":"i-sp-f457992367","text":"متى يُستخدم GHunt؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"ghunt"}]}
+{"id":"i-sp-254930353c","text":"ما الفرق بين GHunt وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"ghunt"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-0e525040ca","text":"ما وظيفة Metagoofil؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"metagoofil"}]}
+{"id":"i-sp-793b64e95b","text":"متى يُستخدم Metagoofil؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"metagoofil"}]}
+{"id":"i-sp-5d02c994a8","text":"ما الفرق بين Metagoofil وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"metagoofil"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-385b317a11","text":"ما وظيفة WhatWeb؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"whatweb"}]}
+{"id":"i-sp-cc67156196","text":"متى يُستخدم WhatWeb؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"whatweb"}]}
+{"id":"i-sp-dfce38796a","text":"ما الفرق بين WhatWeb وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"whatweb"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-741f6c136d","text":"ما وظيفة DNSRecon؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"dnsrecon"}]}
+{"id":"i-sp-0f1fd2d28f","text":"متى يُستخدم DNSRecon؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"dnsrecon"}]}
+{"id":"i-sp-6f6643d078","text":"ما الفرق بين DNSRecon وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"dnsrecon"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-18f476ae6e","text":"ما وظيفة DNSenum؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"dnsenum"}]}
+{"id":"i-sp-c8821cf7ff","text":"متى يُستخدم DNSenum؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"dnsenum"}]}
+{"id":"i-sp-e9555d7e99","text":"ما الفرق بين DNSenum وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"dnsenum"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-e3a746ad67","text":"ما وظيفة Fierce؟","language":"mixed","intent":"tool_lookup","entities":[{"type":"tool","id":"fierce"}]}
+{"id":"i-sp-8ca656e770","text":"متى يُستخدم Fierce؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"fierce"}]}
+{"id":"i-sp-1ece38dfa9","text":"ما الفرق بين Fierce وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"fierce"},{"type":"tool","id":"subfinder"}]}
+{"id":"i-sp-9ddc73c790","text":"ما وظيفة dig؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"dig"}]}
+{"id":"i-sp-dae54fa7a1","text":"متى يُستخدم dig؟","language":"ar","intent":"tool_lookup","entities":[{"type":"tool","id":"dig"}]}
+{"id":"i-sp-db74714aaf","text":"ما الفرق بين dig وSubfinder؟","language":"mixed","intent":"tool_compare","entities":[{"type":"tool","id":"dig"},{"type":"tool","id":"subfinder"}]}

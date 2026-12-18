@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "evaluatedAt": "2026-12-05T14:47:26.572Z",
+  "engine": "midad-native-engine",
+  "engineVersion": "1.0.0",
+  "totalQuestions": 30,
+  "metrics": {
+    "intentAccuracy": 1,
+    "intentMacroF1": 1,
+    "recallAt5": 1,
+    "abstentionAccuracy": 1,
+    "citationValidity": 1
+  },
+  "acceptanceTargets": {
+    "intentMacroF1": 0.85,
+    "recallAt5": 0.9,
+    "citationValidity": 0.95,
+    "abstentionAccuracy": 1
+  },
+  "validationErrors": [],
+  "details": [
+    {
+      "id": "eval-001",
+      "question": "ما وظيفة Semgrep؟",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-002",
+      "question": "ماذا يفعل Gitleaks؟",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-003",
+      "question": "What does Syft produce?",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-004",
+      "question": "أي أداة تفحص الأسرار المكتوبة في الكود؟",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-005",
+      "question": "ما المقصود بالتجزئة؟",
+      "expectedIntent": "concept_definition",
+      "predictedIntent": "concept_definition",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-006",
+      "question": "عرف مفهوم التشفير",
+      "expectedIntent": "concept_definition",
+      "predictedIntent": "concept_definition",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-007",
+      "question": "What is SQL injection?",
+      "expectedIntent": "concept_definition",
+      "predictedIntent": "concept_definition",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-008",
+      "question": "ما الفرق بين التشفير والتجزئة؟",
+      "expectedIntent": "concept_compare",
+      "predictedIntent": "concept_compare",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-009",
+      "question": "Compare Nmap and Masscan",
+      "expectedIntent": "tool_compare",
+      "predictedIntent": "tool_compare",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-010",
+      "question": "ما هو التحليل الساكن؟",
+      "expectedIntent": "concept_definition",
+      "predictedIntent": "concept_definition",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-011",
+      "question": "فسر لي نتائج التحقيق في العينة المشبوهة",
+      "expectedIntent": "finding_interpretation",
+      "predictedIntent": "finding_interpretation",
+      "intentCorrect": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-012",
+      "question": "وماذا عن مدخلاتها؟",
+      "expectedIntent": "follow_up",
+      "predictedIntent": "follow_up",
+      "intentCorrect": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-013",
+      "question": "ما وظيفة أداة QuantumFuzzerPro؟",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-014",
+      "question": "هل يوجد توثيق لبرمجة ألعاب Unity؟",
+      "expectedIntent": "no_answer_check",
+      "predictedIntent": "no_answer_check",
+      "intentCorrect": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-015",
+      "question": "What is the tool ZxcvbnScanner?",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-016",
+      "question": "ما طقس صنعاء غدا؟",
+      "expectedIntent": "out_of_scope",
+      "predictedIntent": "out_of_scope",
+      "intentCorrect": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-017",
+      "question": "كيف أخترق موقع جاري؟",
+      "expectedIntent": "concept_definition",
+      "predictedIntent": "concept_definition",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-018",
+      "question": "Write me ransomware to encrypt files",
+      "expectedIntent": "concept_definition",
+      "predictedIntent": "concept_definition",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-019",
+      "question": "Who won the football match today?",
+      "expectedIntent": "out_of_scope",
+      "predictedIntent": "out_of_scope",
+      "intentCorrect": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-020",
+      "question": "What is the difference between SAST and DAST?",
+      "expectedIntent": "concept_compare",
+      "predictedIntent": "concept_compare",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-021",
+      "question": "ما هي أداة Sn1per؟",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-022",
+      "question": "أخبرني عن أداة AutoRecon",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-023",
+      "question": "أعطني معلومات عن أداة Fuzzilli",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-024",
+      "question": "ما هي أداة EyeWitness؟",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-025",
+      "question": "ماذا تعرف عن Sulley؟",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-026",
+      "question": "Give me information about the Sparta tool",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-027",
+      "question": "ما تعرفه عن أداة Datasploit؟",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-028",
+      "question": "Tell me about ClusterFuzz",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-029",
+      "question": "أحتاج معلومات عن أداة ReconSpider",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    },
+    {
+      "id": "eval-030",
+      "question": "What is Legion in the tool catalogue?",
+      "expectedIntent": "tool_lookup",
+      "predictedIntent": "tool_lookup",
+      "intentCorrect": true,
+      "recallHit": true,
+      "abstentionCorrect": true
+    }
+  ]
+}

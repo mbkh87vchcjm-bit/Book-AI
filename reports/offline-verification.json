@@ -1,0 +1,42 @@
+{
+  "verifiedAt": "2026-12-04T16:14:48.405Z",
+  "questions": [
+    {
+      "question": "ما وظيفة Semgrep؟",
+      "ok": true,
+      "hasAnswer": true,
+      "intent": "tool_lookup",
+      "citations": "full",
+      "localOnly": true
+    },
+    {
+      "question": "قارن بين Semgrep وGitleaks",
+      "ok": true,
+      "hasAnswer": true,
+      "intent": "tool_compare",
+      "citations": "full",
+      "localOnly": true
+    },
+    {
+      "question": "ما هو مفهوم التشفير؟",
+      "ok": true,
+      "hasAnswer": true,
+      "intent": "concept_definition",
+      "citations": "full",
+      "localOnly": true
+    }
+  ],
+  "blockedAttempts": [],
+  "ok": true,
+  "status": {
+    "localOnly": true,
+    "networkAccess": false,
+    "modelsTrained": 3,
+    "documents": 865
+  },
+  "abstention": {
+    "asked": true,
+    "enforced": true,
+    "noFabrication": true
+  }
+}

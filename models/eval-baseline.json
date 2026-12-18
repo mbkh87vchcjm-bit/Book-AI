@@ -1,0 +1,15 @@
+{
+  "acceptedAt": "2026-12-04T14:48:29.427Z",
+  "acceptedBy": "midad-plan-p2",
+  "battery": {
+    "passed": 88,
+    "total": 88
+  },
+  "evaluation": {
+    "intentAccuracy": 1,
+    "intentMacroF1": 1,
+    "recallAt5": 1,
+    "abstentionAccuracy": 1,
+    "citationValidity": 1
+  }
+}

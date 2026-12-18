@@ -6,3 +6,10 @@ local.properties
 *.keystore
 .DS_Store
 node_modules/
+
+# نموذج التضمينات (P1): يُجلب محلياً عبر fetch-embeddings-model.cjs — 113MB
+# (البصمات في models/embeddings/fetch-manifest.json بعد الجلب؛ المتجهات المبنية تُرتبَط)
+models/embeddings/
+
+# لقطات سجل النماذج (P2): نسخ محلية للتراجع — تُبنى بالسجل لا بالgit
+models/registry/

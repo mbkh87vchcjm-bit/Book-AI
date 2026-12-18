@@ -1,0 +1,43 @@
+{
+  "profiledAt": "2026-12-04T16:14:41.548Z",
+  "node": "v20.20.2",
+  "platform": "linux",
+  "startup": {
+    "ms": 425,
+    "rssMB": 27.7,
+    "heapMB": 12.6
+  },
+  "perQuestion": [
+    {
+      "question": "ما وظيفة Semgrep؟",
+      "ms": 2414,
+      "cpuMs": 3065,
+      "rssMB": 673.6
+    },
+    {
+      "question": "ما الفرق بين Semgrep وGitleaks؟",
+      "ms": 374,
+      "cpuMs": 418,
+      "rssMB": 677.6
+    },
+    {
+      "question": "ما هو مفهوم التشفير؟",
+      "ms": 359,
+      "cpuMs": 399,
+      "rssMB": 678.6
+    }
+  ],
+  "totals": {
+    "questions": 3,
+    "avgMs": 1049,
+    "peakRssMB": 678.6,
+    "totalCpuMs": 4435,
+    "systemRamMB": 1982.8
+  },
+  "restore": {
+    "engineRestarted": true,
+    "answerPreserved": true,
+    "modelsReloaded": true,
+    "networkIsolated": true
+  }
+}

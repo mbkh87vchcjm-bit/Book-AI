@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {rankingMetrics, runBenchmark} = require('../scripts/retrieval-benchmark.cjs');
+const benchmarkFixture = require('./fixtures/retrieval-benchmark.cjs');
 
 test('ranking metrics compute recall, precision, reciprocal rank and nDCG', () => {
   const result = rankingMetrics(['doc:3', 'doc:1', 'doc:2'], ['doc:1', 'doc:2'], 3);
@@ -25,7 +26,7 @@ test('ranking metrics handle no relevant hit without fabricating a score', () =>
 test('benchmark dataset is deterministic and meets the initial retrieval quality gates', () => {
   const first = runBenchmark();
   const second = runBenchmark();
-  assert.equal(first.caseCount, 12);
+  assert.equal(first.caseCount, benchmarkFixture.cases.length);
   assert.deepEqual(first.cases.map(item => item.ranked), second.cases.map(item => item.ranked));
   assert.ok(first.aggregate.recallAtK >= first.thresholds.recallAtK,
     'Recall@K below threshold: ' + first.aggregate.recallAtK.toFixed(3));
@@ -43,4 +44,15 @@ test('every benchmark result retains source page identifiers', () => {
     assert.ok(item.ranked.every(key => /^network-course:\d+$/.test(key)));
     assert.ok(item.expected.length > 0);
   });
+});
+
+
+test('benchmark measures abstention on questions outside the reference domain', () => {
+  const report = runBenchmark();
+  assert.equal(report.noMatchCaseCount, benchmarkFixture.noMatchCases.length);
+  assert.ok(report.noMatchCases.every(item => item.abstained && item.ranked.length === 0),
+    'The retriever returned pages for an unrelated query: ' +
+      JSON.stringify(report.noMatchCases.filter(item => !item.abstained), null, 2));
+  assert.equal(report.aggregate.noMatchAccuracy, 1);
+  assert.equal(report.thresholds.noMatchAccuracy, 1);
 });

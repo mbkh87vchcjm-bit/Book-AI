@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "engine": "midad-native-engine",
+  "artifacts": {
+    "intent-model.v1.json": {
+      "trainedAt": "2026-12-04T11:54:20.724Z",
+      "bytes": 73868,
+      "stats": {
+        "rows": 747,
+        "classes": 10
+      },
+      "datasetSources": [
+        "datasets/intents/intent_examples.jsonl"
+      ]
+    },
+    "semantic-model.v1.json": {
+      "trainedAt": "2026-12-04T11:54:20.615Z",
+      "bytes": 656070,
+      "stats": {
+        "vocabulary": 2151,
+        "pairs": 91390,
+        "sentences": 3118
+      },
+      "datasetSources": [
+        "desktop/cyber/core/tool-registry.cjs (سجلات الأدوات)",
+        "desktop/cyber/core/researcher-catalogue.cjs (موسوعة الباحث 798)",
+        "desktop/cyber/core/cyber-knowledge.js (قاعدة المفاهيم)",
+        "datasets/references/ (مراجع الباحث)"
+      ]
+    },
+    "knowledge-index.v1.json": {
+      "trainedAt": "2026-12-04T11:54:17.572Z",
+      "bytes": 1382,
+      "stats": {
+        "chunks": 1
+      },
+      "datasetSources": [
+        "datasets/references/ (مراجع الباحث — مصنّفة حسب المجال)"
+      ]
+    }
+  },
+  "updatedAt": "2026-12-04T11:54:20.724Z"
+}
